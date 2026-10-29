@@ -45,6 +45,7 @@ const editMode = args.edits || scopedEdits;
 assert.ok(!args['guided-repair'] || (args['resource-pair'] && !args['raw-guided'] && !args.repair), '--guided-repair requires --resource-pair without --raw-guided or --repair');
 assert.ok(!args['raw-guided'] || (args['resource-pair'] && args['include-raw-response'] && args['include-generated']), '--raw-guided requires --resource-pair --include-raw-response --include-generated');
 const freshEvaluation = args['evaluation-lane'] === 'fresh-7b';
+const fresh3bEvaluation = args['evaluation-lane'] === 'fresh-3b';
 const v2Evaluation = args['evaluation-lane'] === 'v2-7b';
 const pairedRepair = args['evaluation-lane'] === 'paired-repair-7b';
 const pairedGrammar = args['evaluation-lane'] === 'paired-grammar-7b';
@@ -55,14 +56,14 @@ assert.ok(!pairedGrammar || (args['resource-pair'] && args.task === 'cart-member
 assert.ok(!v2Evaluation || (args['resource-pair'] && !args['guided-repair'] && !args['raw-guided'] && !args.repair && !editMode && !args.diagnostic), 'V2 evaluation requires --resource-pair without generation overrides');
 const asyncControlPair = pinnedAsyncControl && args['task-relevant']
   && !args['verified-controls'] && !args['sampling-control'] && !args['guided-repair'] && !args['raw-guided'];
-assert.ok(!freshEvaluation || (args['resource-pair'] && !args['guided-repair'] && !args['raw-guided']), 'Fresh evaluation requires --resource-pair without diagnostic repair/raw-guided modes');
+assert.ok(!(freshEvaluation || fresh3bEvaluation) || (args['resource-pair'] && !args['guided-repair'] && !args['raw-guided']), 'Fresh evaluation requires --resource-pair without diagnostic repair/raw-guided modes');
 assert.ok(!args['resource-pair'] || ((args.task === 'stock-filter' || scopedEdits) && args['evaluation-lane'] === '7b')
-  || pairedFeature || scopedCart || v2Evaluation || (freshEvaluation && args.task === 'orders-refresh-race') || asyncControlPair || (scopedEdits && pinnedAsyncControl), '--resource-pair requires a supported frozen guarded evaluation or diagnostic');
-assert.ok(args['evaluation-lane'] === undefined || ['3b', '7b', 'fresh-7b', 'v2-7b', 'paired-repair-7b', 'paired-grammar-7b', 'scoped-cart-7b'].includes(args['evaluation-lane']), 'Unknown evaluation lane');
+  || pairedFeature || scopedCart || v2Evaluation || (freshEvaluation && args.task === 'orders-refresh-race') || (fresh3bEvaluation && args.task === 'notifications-preserve-on-failure') || asyncControlPair || (scopedEdits && pinnedAsyncControl), '--resource-pair requires a supported frozen guarded evaluation or diagnostic');
+assert.ok(args['evaluation-lane'] === undefined || ['3b', '7b', 'fresh-7b', 'fresh-3b', 'v2-7b', 'paired-repair-7b', 'paired-grammar-7b', 'scoped-cart-7b'].includes(args['evaluation-lane']), 'Unknown evaluation lane');
 assert.ok(args['evaluation-lane'] === undefined || args.task !== undefined, '--evaluation-lane requires --task');
-const freezeFile = scopedCart ? 'one-app-evaluation-scoped-cart-7b.json' : pairedGrammar ? 'one-app-evaluation-paired-grammar-7b.json' : pairedRepair ? 'one-app-evaluation-paired-repair-7b.json' : v2Evaluation ? 'one-app-evaluation-v2-7b.json' : freshEvaluation ? 'one-app-evaluation-fresh-7b.json' : args['evaluation-lane'] === '7b' ? 'one-app-evaluation-7b.json' : 'one-app-evaluation.json';
+const freezeFile = scopedCart ? 'one-app-evaluation-scoped-cart-7b.json' : pairedGrammar ? 'one-app-evaluation-paired-grammar-7b.json' : pairedRepair ? 'one-app-evaluation-paired-repair-7b.json' : v2Evaluation ? 'one-app-evaluation-v2-7b.json' : freshEvaluation ? 'one-app-evaluation-fresh-7b.json' : fresh3bEvaluation ? 'one-app-evaluation-fresh-3b.json' : args['evaluation-lane'] === '7b' ? 'one-app-evaluation-7b.json' : 'one-app-evaluation.json';
 const freeze = require(`./${freezeFile}`);
-const taskDefinitionsFile = pairedFeature || scopedCart ? 'one-app-paired-repair-tasks.cjs' : v2Evaluation ? 'one-app-v2-tasks.cjs' : freshEvaluation ? 'one-app-fresh-tasks.cjs' : 'one-app-tasks.cjs';
+const taskDefinitionsFile = pairedFeature || scopedCart ? 'one-app-paired-repair-tasks.cjs' : v2Evaluation ? 'one-app-v2-tasks.cjs' : freshEvaluation ? 'one-app-fresh-tasks.cjs' : fresh3bEvaluation ? 'one-app-fresh-3b-tasks.cjs' : 'one-app-tasks.cjs';
 const { taskDefinition } = require(`./${taskDefinitionsFile}`);
 assert.equal(args.model !== undefined, args['artifact-sha256'] !== undefined, '--model and --artifact-sha256 must be supplied together');
 assert.ok(args['artifact-sha256'] === undefined || /^[a-f0-9]{64}$/.test(args['artifact-sha256']), 'Expected a lowercase SHA-256 artifact hash');

@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "appRevision": "7da3f6e52049980f53460d0ccfce35130e1763aa",
+  "model": "qwen2.5-coder-3b",
+  "artifactSha256": "724fb256bec1ff062b2f65e4569e871ad2e95ab2a3989723d1769c54294730b7",
+  "tasks": ["notifications-preserve-on-failure"],
+  "repetitions": 3,
+  "settings": { "temperature": 0.2, "maxTokens": 2048, "maxAttempts": 1, "providerCallLimit": 1 },
+  "conditions": ["task-only", "vectalon"],
+  "timeoutMs": 180000,
+  "inputs": {
+    "one-app-fresh-3b-tasks.cjs": "9da818648cd592daa3c2e34f7d2fb8ea80b9df7aad8bbe38be7d089cfe95c0db",
+    "notifications-preserve.acceptance.tsx": "856749b576f80471a32bf526b2e5e7f4744ea2c98ecc8303d7d473436286b2ac"
+  },
+  "limitations": [
+    "New public fix task in one installed Expo app; not private held-out or launch qualification",
+    "Only one paired repetition initially authorized; remaining planned repetitions are not-run",
+    "Direct native inference in both conditions with equal output/call/time caps; input lengths and actual costs differ",
+    "Acceptance and assistant-authored positive control excluded from both inference prompts",
+    "No native build/device evidence for generated candidates; Expo official tools baseline not included"
+  ]
+}
