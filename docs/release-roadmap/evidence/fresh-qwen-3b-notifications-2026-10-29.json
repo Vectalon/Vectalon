@@ -1,0 +1,67 @@
+{
+  "kind": "bounded-public-development-pair",
+  "startedAt": "2026-10-29T06:21:48.889Z",
+  "revision": "ee90b2f6ae22294485e0069f9d9399446b6c11e0",
+  "appRevision": "7da3f6e52049980f53460d0ccfce35130e1763aa",
+  "appArchiveSha256": "85f494af47a4d19013fbae471533281db459a859317ce86f7778f4c768716fb2",
+  "freezeSha256": "1bc624e36671af3a8583f8b3652c2d50b9df2e365c19bae714f6673edd3793c9",
+  "taskDefinitionsSha256": "9da818648cd592daa3c2e34f7d2fb8ea80b9df7aad8bbe38be7d089cfe95c0db",
+  "acceptanceSha256": "856749b576f80471a32bf526b2e5e7f4744ea2c98ecc8303d7d473436286b2ac",
+  "runnerSha256": "0aca6a2919673692bb214eb21287582afef822ce0cf428275fd3132565c7d791",
+  "localRawReportSha256": "969bd001f106b9ab56b30784d43c0c1318f1a489a0b60add0dda0ea598ff4dc1",
+  "model": "qwen2.5-coder-3b",
+  "artifactSha256": "724fb256bec1ff062b2f65e4569e871ad2e95ab2a3989723d1769c54294730b7",
+  "task": "notifications-preserve-on-failure",
+  "settings": { "temperature": 0.2, "maxOutputTokens": 2048, "maxAttempts": 1, "providerCallLimit": 1, "deadlineMsPerRow": 180000 },
+  "controls": {
+    "original": { "typecheck": "pass", "appTests": "fail" },
+    "assistantAuthoredPositive": { "typecheck": "pass", "appTests": "pass" }
+  },
+  "runs": [
+    {
+      "repetition": 1,
+      "condition": "task-only",
+      "status": "failed",
+      "artifactMatched": true,
+      "durationMs": 20150,
+      "inputTokens": 1611,
+      "outputStopReason": "eogToken",
+      "candidateSha256": "f2f14d4480ca79532a9d38d445a857d13a72d6ad419f8de736195a1e0d232d94",
+      "attempt": "parsed-initial",
+      "adherence": 1,
+      "testedGuardrails": 0.9444444444444444,
+      "typecheck": "fail",
+      "appTests": "fail",
+      "compilerErrorCode": "TS2304",
+      "compilerFailure": "References prev outside a state updater"
+    },
+    {
+      "repetition": 1,
+      "condition": "vectalon",
+      "status": "failed",
+      "artifactMatched": true,
+      "durationMs": 18543,
+      "inputTokens": 2605,
+      "outputStopReason": "eogToken",
+      "candidateSha256": "2527f61bd8e3a332e5835d87463ad4ffef103dc7e5c5782e35da7e94af85ffde",
+      "attempt": "parsed-initial",
+      "adherence": 1,
+      "testedGuardrails": 0.9444444444444444,
+      "typecheck": "fail",
+      "appTests": "fail",
+      "compilerErrorCode": "TS2304",
+      "compilerFailure": "References prev outside a state updater"
+    },
+    { "repetition": 2, "condition": "vectalon", "status": "not-run" },
+    { "repetition": 2, "condition": "task-only", "status": "not-run" },
+    { "repetition": 3, "condition": "task-only", "status": "not-run" },
+    { "repetition": 3, "condition": "vectalon", "status": "not-run" }
+  ],
+  "limits": [
+    "Public development task in one installed Expo app, not held-out five-task or customer acceptance",
+    "Official Expo-tools baseline and native candidate checks were not run",
+    "Input-token counts differ; output limits match, but this is not equal-compute causal evidence",
+    "No repair, human correction time, cost or complete output-token accounting",
+    "Candidate source and raw responses are retained only in an opted-in temporary local report; this durable record is source-free"
+  ]
+}
