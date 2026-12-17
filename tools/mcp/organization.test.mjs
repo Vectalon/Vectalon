@@ -22,6 +22,7 @@ function fixture(id=42) {
   const rule = {version:1,minimumRevision:3,base:'main',repositoryId:id,organizationId:10,sourceRepositoryId:11,workflowId:50,jobs:['verify']}
   const pr = {number:7,head:{sha:revision,repo:{id}},base:{repo:{id,owner:{id:10},full_name:repo},ref:'main',sha:base},
     user:{id:12},state:'open',draft:false}
+  const ref = {ref:'refs/heads/main',object:{type:'commit',sha:base}}
   const run = {id:101,run_attempt:2,status:'completed',conclusion:'success',workflow_id:50,path:org.ciPath,
     event:'pull_request',head_sha:revision,head_repository:{id},repository:{id},pull_requests:[{number:7,head:{sha:revision},base:{ref:'main',sha:base}}]}
   const job = {id:102,name:'verify',run_id:101,head_sha:revision,run_attempt:2,status:'completed',conclusion:'success'}
@@ -33,6 +34,7 @@ function fixture(id=42) {
     if (path==='org/policy/contents/.github/vectalon-policy.json?ref=main') return signed('organization',org)
     if (!path.startsWith(repo+'/')) throw Error('unexpected repo')
     if (path.includes('/contents/.github/vectalon-assignment.json')) return signed('assignment',rule)
+    if (path===repo+'/git/ref/heads/main') return ref
     if (path.endsWith('/pulls/7')) return pr
     if (path.includes('/pulls?state=open&base=main&per_page=50&page=')) return [pr]
     if (path.includes('/comments?')) return rows
@@ -44,7 +46,7 @@ function fixture(id=42) {
     throw Error('unexpected read '+path)
   }
   const open = () => managed(scope,read)
-  return {org,rule,pr,scope,open,read,rows,permission,comment,run,job}
+  return {org,rule,pr,ref,scope,open,read,rows,permission,comment,run,job}
 }
 
 test('approval must be explicit even for the owner and gates both reads and moves',async()=>{
@@ -164,7 +166,8 @@ test('base movement requires fresh CI and approval before handoff', async () => 
   const original = await f.open()
   f.rows.push(f.comment((await original.evaluate()).approval.command))
   assert.equal((await original.evaluate()).passed, true)
-  f.pr.base.sha = 'c'.repeat(40)
+  f.ref.object.sha = 'c'.repeat(40)
+  assert.equal(f.pr.base.sha, base)
   await assert.rejects(original.evaluate())
   const updated = await f.open()
   const stale = await updated.evaluate()
@@ -172,7 +175,7 @@ test('base movement requires fresh CI and approval before handoff', async () => 
   assert.equal(stale.ci.status, 'missing')
   f.rows.push({...f.comment(stale.approval.command), id: 2})
   assert.equal((await updated.evaluate()).passed, false)
-  f.run.pull_requests[0].base.sha = f.pr.base.sha
+  f.run.pull_requests[0].base.sha = f.ref.object.sha
   assert.equal((await updated.evaluate()).passed, true)
 })
 
@@ -188,4 +191,19 @@ test('a second open PR sharing the approved head or incomplete listings prevent 
   const gate = await managed(f.scope, path => path.includes('/pulls?')
     ? (path.endsWith('page=1') ? full : []) : f.read(path))
   assert.equal((await gate.evaluate()).passed, true)
+})
+
+test('reject missing or substituted branch refs and movement during a successful check', async () => {
+  const f = fixture()
+  for (const ref of [null, {}, {...f.ref,ref:'refs/heads/other'},
+    {...f.ref,object:{type:'tag',sha:base}}, {...f.ref,object:{type:'commit',sha:'bad'}}]) {
+    await assert.rejects(managed(f.scope, path => path.includes('/git/ref/') ? ref : f.read(path)))
+  }
+  f.rows.push(f.comment((await (await f.open()).evaluate()).approval.command))
+  const control = await managed(f.scope, async path => {
+    const value = await f.read(path)
+    if (path.endsWith('/runs/101')) f.ref.object.sha = 'd'.repeat(40)
+    return value
+  })
+  await assert.rejects(control.evaluate(), /Untrusted or incomplete/)
 })
