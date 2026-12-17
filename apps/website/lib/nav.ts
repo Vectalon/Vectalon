@@ -1,7 +1,6 @@
 export const NAV = [
-  { href: '/demo', label: 'Workflow' },
-  { href: '/sdk/react-native', label: 'React Native' },
-  { href: '/benchmarks', label: 'Evidence' },
-  { href: '/docs', label: 'Docs' },
+  { href: '/demo', label: 'Workflow builder' },
+  { href: '/docs', label: 'MCP setup' },
   { href: '/pricing', label: 'Pricing' },
+  { href: '/existing', label: 'Existing products' },
 ]

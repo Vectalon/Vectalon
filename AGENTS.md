@@ -4,22 +4,16 @@ Before choosing work, read [the canonical product goal and execution plan](docs/
 
 ## Goal
 
-Product principle for every SDK: **make the customer's chosen supported model measurably more effective at developing their app.** Read **Product principle — every SDK** in the canonical roadmap. Choose/check the model → understand approved app context → guide/verify/repair → show same-model improvement → disclose limitations. Do not promise any model becomes a master, silently switch models, or transfer RN qualification to future SDKs.
-
-Reduce the developer effort needed to complete verified engineering tasks with supported AI models. Prove this in React Native/Expo first, expand across mobile, then qualify other development ecosystems individually. Do not advertise future SDKs or universal model training as working capabilities.
+Vectalon is an MCP-first platform for configurable software development lifecycles (SDLC). Give an existing coding agent the team’s workflow without adding a language SDK to the project. A workflow can describe an Angular UI, JavaScript package, TypeScript service, Swift app, Ruby library or another repository.
 
 ## Current execution order
 
-Start with the advisory GitHub pilot in the canonical roadmap. Core owns shared policy and evidence contracts for the planned PR readiness pilot. Vectalon owns repository discovery, stack checks and GitHub reporting. Admin handles licensing and operations. PR outcomes do not change customer grants.
+1. Deliver reviewed, configurable, project-independent workflows through MCP.
+2. Add organization minimums, repository overrides, approvals and resumable runs.
+3. Validate trusted evidence for the exact revision before offering advisory GitHub checks. Evaluate Code Mode separately.
+4. Measure developer effort and same-model outcomes on independent tasks. Keep failure, skip, retry and repair results visible. Never silently switch models.
 
-### RN qualification order
-
-1. Record initial, retry, repair and selected benchmark outcomes separately.
-2. Compare the same model on unseen tasks in one installed RN app, with and without Vectalon, under comparable budgets.
-3. Extend existing reports into a visible improvement matrix; retain failures, skips, cost/time and evidence.
-4. Fix measured weaknesses, scale evaluation to ten installed apps, and qualify the customer journey before a consolidated launch.
-
-Core owns reusable contracts/context/safety primitives. This repo owns RN and future SDK adapters, verification, reports and the website. Admin owns authorized access and commercial lifecycle. Do not duplicate responsibilities or modify unrelated repo changes.
+Core owns versioned workflow, policy and evidence contracts. Vectalon owns MCP delivery, repository integrations, verification, reporting and the website. Admin owns authorized organization settings, licensing and operations. Hosted workflow configuration is planned. A workflow never confers a customer entitlement or proves a check passed. Preserve existing SDK grants, documentation and historical evidence. Pause standalone SDK expansion.
 
 ## Non-negotiable evidence rules
 

@@ -12,9 +12,9 @@ const mono = JetBrains_Mono({ subsets: ['latin'], variable: '--font-mono', displ
 
 export const metadata: Metadata = {
   icons: { icon: [{ url: '/assets/favicon-32.png', sizes: '32x32' }, { url: '/favicon.svg', type: 'image/svg+xml', sizes: 'any' }], apple: '/assets/apple-touch-icon.png' },
-  title: 'Vectalon — AI-assisted development and code review',
+  title: 'Vectalon — Configurable SDLC workflows for MCP agents',
   description:
-    'Explore local React Native and Expo checks and the planned GitHub workflow for reviewing AI-assisted changes across repositories.',
+    'Configure a development workflow for your coding agent. Try the read-only MCP preview with any project language.',
 }
 
 const themeScript = `
@@ -166,7 +166,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <span aria-hidden="true" className="brand-symbol" />Vectalon
             </Link>
             <SiteNav />
-            <div className="tools"><ThemeToggle /><MobileMenu /><Link className="btn-primary" href="/trial">Start trial</Link></div>
+            <div className="tools"><ThemeToggle /><MobileMenu /><Link className="btn-primary" href="/demo">Configure</Link></div>
           </div>
         </header>
         <main id="main" className="flex-1">{children}</main>
@@ -174,10 +174,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <div>
             <div><Link className="wordmark" href="/">Vectalon</Link><a href="mailto:support@vectalon.in">support@vectalon.in</a></div>
             {[
-              ['Product', ['/demo', 'Workflow'], ['/sdk/react-native', 'React Native'], ['/pricing', 'Pricing'], ['/trial', 'Trial']],
-              ['Developers', ['/docs', 'Documentation'], ['/agents', 'Commands'], ['/reports', 'Reports'], ['/changelog', 'Changelog']],
-              ['Evidence', ['/benchmarks', 'Benchmarks'], ['/outcomes', 'Outcome ledger'], ['https://github.com/Vectalon/Vectalon', 'GitHub']],
-              ['Planned SDKs', ['/sdk/ios', 'iOS'], ['/sdk/android', 'Android'], ['/sdk/flutter', 'Flutter']],
+              ['Workflows', ['/demo', 'Configure'], ['/docs', 'Connect an agent']],
+              ['Architecture', ['/docs#trust', 'Permissions'], ['/docs#code-mode', 'Code Mode']],
+              ['Source', ['https://github.com/Vectalon/Vectalon', 'GitHub']],
+              ['Support', ['/existing', 'Existing products'], ['/pricing', 'SDK billing']],
               ['Legal', ['/legal', 'Policy center'], ['/legal/privacy.html', 'Privacy'], ['/legal/terms.html', 'Terms'], ['/legal/refunds.html', 'Refunds']],
             ].map(([heading, ...links]) => (
               <div key={String(heading)}>

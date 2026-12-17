@@ -185,7 +185,7 @@ export default async function AgentsPage(props: { searchParams: Promise<{ repo?:
         <Link href="/reports" className="text-sm text-brand transition hover:text-brand-strong hover:underline">
           See real generated documents — crash briefs, DX scorecards, release trains →
         </Link>
-        <Link href="/docs" className="text-sm text-slate-500 transition hover:text-brand-strong hover:underline">
+        <Link href="/docs/legacy" className="text-sm text-slate-500 transition hover:text-brand-strong hover:underline">
           Full CLI reference — every command, every flag →
         </Link>
       </div>

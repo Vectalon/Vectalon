@@ -2,7 +2,7 @@
   "name": "vectalon",
   "private": true,
   "version": "0.6.0-beta.1",
-  "description": "Vectalon monorepo — the adaptive AI harness for React Native and beyond",
+  "description": "Vectalon — configurable SDLC workflows for MCP clients",
   "workspaces": [
     "apps/*",
     "packages/*",

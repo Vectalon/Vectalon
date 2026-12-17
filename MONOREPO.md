@@ -12,14 +12,15 @@
 
 ```
 vectalon/
+├── tools/mcp/            # Local workflow server for MCP agents
 ├── apps/
 │   └── website/          # vectalon.in landing page (Next.js)
 ├── packages/
 │   ├── core/             # @vectalon-dev/core — auth, licensing, telemetry, platform interfaces
 │   ├── rn/               # @vectalon-dev/rn — React Native tools
-│   ├── ios/              # @vectalon-dev/ios — iOS / Swift (coming soon)
-│   ├── android/          # @vectalon-dev/android — Android / Kotlin (coming soon)
-│   ├── python/           # @vectalon-dev/python — Python / AI (coming soon)
+│   ├── ios/              # @vectalon-dev/ios — iOS / Swift (inactive scaffold)
+│   ├── android/          # @vectalon-dev/android — Android / Kotlin (inactive scaffold)
+│   ├── python/           # @vectalon-dev/python — Python / AI (inactive scaffold)
 │   └── ts-config/        # Shared TypeScript configuration
 ├── .github/workflows/    # CI/CD pipelines
 ├── turbo.json            # Turborepo configuration

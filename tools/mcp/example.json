@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "name": "feature",
+  "steps": [
+    { "phase": "requirements", "instruction": "Agree on acceptance criteria and exclusions." },
+    { "phase": "plan", "instruction": "Identify affected files, risks and a rollback plan." },
+    { "phase": "approval", "instruction": "Ask the owner to approve the plan before editing." },
+    { "phase": "implementation", "instruction": "Implement the approved scope with regression tests." },
+    { "phase": "verification", "instruction": "Request independent results for this revision.", "checks": ["project tests", "lint"] },
+    { "phase": "review", "instruction": "List missing evidence and request human review." }
+  ]
+}

@@ -80,12 +80,12 @@ export function MobileMenu() {
             </Link>
           ))}
           <Link
-            href="/trial"
+            href="/demo"
             role="menuitem"
-            onClick={(e) => { e.preventDefault(); navigate('/trial') }}
+            onClick={(e) => { e.preventDefault(); navigate('/demo') }}
             className="mt-1.5 block bg-brand px-2.5 py-2 text-center text-[13px] font-semibold text-on-brand transition hover:bg-brand-strong [touch-action:manipulation]"
           >
-            Get started
+            Configure workflow
           </Link>
         </div>
         </div>

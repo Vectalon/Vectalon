@@ -1,10 +1,18 @@
 # Vectalon
 
-**Different AI agents. One engineering standard.**
+**Bring your agent. Configure your workflow.**
 
-Vectalon is building a shared software development lifecycle (SDLC) for teams using AI agents. The first planned GitHub pilot will show reviewers what was requested, why the change was made, which checks ran and what still needs approval on the exact commit under review.
+Vectalon is an MCP-first platform for configurable software development lifecycles (SDLC). Give an existing coding agent the team’s workflow without adding a language SDK to the project. A workflow can describe an Angular UI, JavaScript package, TypeScript service, Swift app, Ruby library or another repository.
 
-Available today for React Native/Expo — project context, local checks and experimental model workflows. Cross-repo PR checks are planned. Each SDK must earn its own [model improvement evidence](docs/release-roadmap/README.md).
+## Try the local MCP preview
+
+Run `npm ci --prefix tools/mcp --ignore-scripts` from this checkout with Node 22+. Follow the [connection guide](tools/mcp/README.md) to select a workflow file and request `workflow_step` from a stdio MCP client. The agent sees the requested phase, instructions, checks and next position. Approval, command execution and verification remain independent.
+
+See the [canonical roadmap](docs/release-roadmap/README.md) for organization rules, trusted evidence and the Code Mode evaluation.
+
+## Existing release reference
+
+The following release facts apply only to the existing SDK. They do not describe MCP preview coverage.
 
 Current RN release: <!-- product-fact:rn-version -->0.22.5<!-- /product-fact --> ·
 benchmark scenarios: <!-- product-fact:benchmark-scenarios -->43<!-- /product-fact --> ·
@@ -13,23 +21,6 @@ MCP tools: <!-- product-fact:mcp-tools -->64<!-- /product-fact -->
 
 [![BSL License](https://img.shields.io/badge/license-BSL--1.1-blue.svg)](LICENSE)
 [![npm version](https://img.shields.io/npm/v/@vectalon-dev/rn)](https://www.npmjs.com/package/@vectalon-dev/rn)
-
----
-
-## What is Vectalon?
-
-Vectalon is an open-core developer tool for project-aware React Native assistance. Beta onboarding and policy capabilities are separated from experimental model, analysis, upgrade, and distribution previews in the released catalog. The package currently registers 44 deterministic commands; lifecycle, evidence, opt-in, and network requirements vary by capability, and results require human review.
-
-> **📌 This is a public repository.** The source code is available under the Business Source License 1.1 (BSL-1.1). Commercial use by teams with >3 developers requires a paid license. The admin dashboard and internal operations tools are maintained in a separate private repository.
-
-### Products
-
-| Product | Package | Status |
-|---|---|---|
-| **React Native** | `@vectalon-dev/rn` | Available |
-| **iOS (Swift)** | `@vectalon-dev/ios` | Coming soon |
-| **Android (Kotlin)** | `@vectalon-dev/android` | Coming soon |
-| **Python** | `@vectalon-dev/python` | Coming soon |
 
 ---
 
@@ -53,14 +44,15 @@ remainder of this repository stay under BSL-1.1.
 
 ```
 vectalon/
+├── tools/mcp/            # Local workflow server for MCP agents
 ├── apps/
 │   └── website/          # vectalon.in landing page
 ├── packages/
 │   ├── core/             # @vectalon-dev/core — auth, licensing, telemetry, platform interfaces
 │   ├── rn/               # @vectalon-dev/rn — React Native tools
-│   ├── ios/              # @vectalon-dev/ios — iOS / Swift (coming soon)
-│   ├── android/          # @vectalon-dev/android — Android / Kotlin (coming soon)
-│   └── python/           # @vectalon-dev/python — Python / AI (coming soon)
+│   ├── ios/              # @vectalon-dev/ios — iOS / Swift (inactive scaffold)
+│   ├── android/          # @vectalon-dev/android — Android / Kotlin (inactive scaffold)
+│   └── python/           # @vectalon-dev/python — Python / AI (inactive scaffold)
 └── ...
 ```
 
@@ -127,7 +119,7 @@ pnpm publish:rn
 
 ---
 
-## Getting Started
+## Existing package setup
 
 ### React Native
 

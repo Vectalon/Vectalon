@@ -119,3 +119,13 @@ html:root {
 #main :is(li, p, h2, h3, dd) {overflow-wrap:anywhere}
 #main .console-head, #main .card > .flex {flex-wrap:wrap}
 #main .term-body {overflow-x:auto}
+.builder label {display:block;margin-top:20px;font-size:14px;font-weight:600}
+.builder label:first-letter {text-transform:uppercase}
+.builder :is(input:not([type=checkbox]),select,textarea) {display:block;width:100%;margin-top:6px;padding:10px 12px;border:1px solid rgb(var(--border-strong));border-radius:7px;background:rgb(var(--surface));color:rgb(var(--fg));font:400 16px/1.5 var(--font-sans)}
+.builder input[type=checkbox] {accent-color:rgb(var(--brand));margin-right:5px}
+.builder summary {cursor:pointer;color:rgb(var(--brand))}
+.builder pre,.guide pre {margin:18px 0;padding:18px;background:#102349;color:#e0ebff;white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;border-radius:9px}
+.guide h2 {font-size:1.55rem;font-weight:650;margin-top:2em}
+.guide p,.guide blockquote {margin:1em 0;line-height:1.75;overflow-wrap:anywhere}
+.guide blockquote {border-left:3px solid rgb(var(--brand));padding:12px 20px;background:rgb(var(--surface-deep))}
+.guide a {color:rgb(var(--brand));text-decoration:underline}

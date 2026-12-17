@@ -109,14 +109,15 @@ export default function PricingPage() {
   return (
     <div className="mx-auto max-w-7xl px-4 py-16">
       <div className="text-center">
-        <div className="mx-auto mb-5 w-fit">
-          <span className="chip font-mono">
-            vectalon pricing — <span className="text-brand">three plans</span> — free means free
-          </span>
-        </div>
-        <h1 className="text-4xl font-bold text-slate-50">React Native plans</h1>
+        <h1 className="text-4xl font-bold text-fg">MCP workflow preview</h1>
+        <p className="mx-auto mt-4 max-w-2xl text-fg-muted">
+          Try the local server for evaluation under the <a className="underline" href="https://github.com/Vectalon/Vectalon/blob/main/LICENSE">source license</a>.
+          No account is needed to run the preview. For commercial licensing questions, <a href="mailto:vectalon@gmail.com" className="underline">contact Vectalon</a>.
+        </p>
+        <Link href="/docs" className="btn-primary mt-6">Connect an agent</Link>
+        <h2 className="mt-16 border-t border-frame pt-12 text-3xl font-bold">Existing React Native plans</h2>
         <p className="mx-auto mt-4 max-w-2xl text-slate-400">
-          Choose access for yourself or your team. Trials require GitHub sign-in and no payment card. Experimental features remain opt-in. The planned GitHub check is outside these plans. Review the <a className="underline" href="/legal/terms.html">terms</a> and <a className="underline" href="/legal/refunds.html">cancellation and refund policy</a> before buying.
+          These plans cover the existing package only. Trials require GitHub sign-in and no payment card. Experimental features remain opt-in. The planned GitHub check is outside these plans. Review the <a className="underline" href="/legal/terms.html">terms</a> and <a className="underline" href="/legal/refunds.html">cancellation and refund policy</a> before buying.
         </p>
       </div>
 

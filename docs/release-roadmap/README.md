@@ -1,20 +1,33 @@
-# Vectalon: step-by-step product and launch plan
+# Vectalon — MCP-first SDLC workflows
 
-**Different AI agents. One engineering standard.**
+Vectalon is an MCP-first platform for configurable software development lifecycles (SDLC). Give an existing coding agent the team’s workflow without adding a language SDK to the project. A workflow can describe an Angular UI, JavaScript package, TypeScript service, Swift app, Ruby library or another repository.
 
-Vectalon is building a shared software development lifecycle (SDLC) for teams using AI agents. The first planned GitHub pilot will show reviewers what was requested, why the change was made, which checks ran and what still needs approval on the exact commit under review.
+## Product direction and expansion gates
 
-Core owns reusable contracts, entitlement policy, and harness primitives. Vectalon owns the RN package, adapters, website, checkout/webhook ingress, and deployed `vectalon.in/admin` routes. Admin owns canonical lifecycle/operator policy, migrations, trials, and private projections; the website executes an explicitly pinned copy of that server-only source in-process. Do not create a second writer or duplicate admin deployment.
+**17 December 2026.** This section supersedes the SDK expansion sequence and PR-first pilot. Start with configurable guidance inside the customer’s existing agent. Preserve released packages, grants, customer data, licenses, evidence and support. Pause new standalone SDKs. Each integration and outcome claim needs its own evidence.
 
-## Product direction and expansion gates — agreed 2026-10-14
+Core owns versioned workflow, policy and evidence contracts. Vectalon owns MCP delivery, repository integrations, verification, reporting and the website. Admin owns authorized organization settings, licensing and operations. Hosted workflow configuration is planned. A workflow never confers a customer entitlement or proves a check passed. The existing website remains the deployment surface for operator routes. Keep the canonical Admin lifecycle writer.
 
-### First pilot — PR readiness, proposed 2026-12-17
+1. **Guide.** Deliver a reviewed file through a local MCP server. The v1 preview supports ordered, repeatable steps with check labels. No target-project dependencies, repository scanning, automatic execution or progress claims. Verify connection in representative real clients before advertising compatibility.
+2. **Configure.** Introduce signed, versioned organization minimums and authorized repository additions. Reject weakened rules and conflicting versions. Support required, optional and conditional steps. Persist resumable runs bound to policy version and revision. A human approval must come from an authenticated reviewer.
+3. **Validate.** Import independent CI evidence with provenance. Test docs-only, API changes, failures, skips, stale approvals and new commits. Pilot on two different repositories. Show advisory GitHub results before considering required checks. Never equate an agent’s step selection with verification.
+4. **Measure.** Compare fixed-model, matched-budget held-out tasks with and without guidance. Report effort, time, costs, false readiness, skipped work, initial attempts and repair outcomes. Qualify each client and toolchain independently before making claims. Do not release or change existing paid scope from fixture success.
 
-Issue → acceptance criteria → plan and rationale → change → CI evidence → human review. An engineering lead sets the minimum. Each repository maps requirements to commands and owners and can add stricter rules. A docs typo can take a lightweight path. An API change needs compatibility tests and owner approval. Agents can propose work. Only trusted CI and human reviewers supply verification and approval respectively. Show failed, skipped, missing and stale evidence separately. A new head SHA invalidates prior readiness.
+### Code Mode evaluation
 
-Core owns shared policy and evidence contracts for the planned PR readiness pilot. Vectalon owns repository discovery, stack checks and GitHub reporting. Admin handles licensing and operations. PR outcomes do not change customer grants. Reuse RN workflow execution and local state. Testing a backend CI command does not qualify a backend SDK.
+[Cloudflare’s design](https://blog.cloudflare.com/code-mode/) uses MCP for discovery and authorized calls behind a sandboxed TypeScript API. Keep direct MCP for single-step guidance. Compare it with a sandbox for multi-call evidence aggregation using identical tasks, permissions, models and budgets. Measure context tokens, latency, cost, errors and audit completeness. Deny network, filesystem, credentials and process access by default. Broker only approved operations, enforce per-call permissions, cap time, memory and output, log provenance and keep approvals outside generated code. No sandbox ships in this preview. Adopt only with measurable benefit and equivalent controls.
 
-Start internally with one GitHub organization, one RN/Expo app and one TypeScript backend. Offer one fixed-fee pilot after internal validation. Compare reviewer time and the share of PRs returned for missing checks against similar changes before adoption. Track incorrect readiness decisions before considering required checks. Look for paid continuation and a request to add a repo.
+## Next action and audit boundary
+
+Test the local preview in actual coding agents with reviewed configurations in Angular, JavaScript, TypeScript, Swift and Ruby repositories. Record client versions, config digest, requested steps and missed approvals without customer code. Then implement policy composition and revision-bound state. The current SDK-client stdio tests use sample labels. They establish protocol behavior only. No app builds, model improvement, enforcement or enterprise readiness are established.
+
+### Local verification · 17 December 2026
+
+Six tests in `tools/mcp` passed using the official MCP SDK client and a child process over stdio. The website builder exported all five named presets and a custom option. A browser-generated Ruby example round-tripped through the server with six steps and the expected check labels. All six responses retained unverified status. Website production build, typechecks, product manifest and contract projections passed. Website tests passed with one skip. The existing capability inventory and stale RN inspection evidence remain unresolved. No model, application build or real client qualification is inferred.
+
+## Historical SDK plan and evidence
+
+The remaining dated plans, next actions, release checklists and observations below are retained as historical records. They do not set current priorities.
 
 ### Product principle — every SDK, agreed 2026-10-20
 
@@ -431,7 +444,7 @@ Bhishak owns the release decision. Each checked item needs an artifact or report
 - [ ] Run an internal canary followed by a small external cohort. Proposed minimum: observe 48 hours and review every activation/purchase because low volume makes aggregate percentages misleading. Hold for unexplained failures; immediately pause new sales for license misissuance, data loss, secret exposure, or payment without recoverable fulfillment.
 - [ ] Expand promotion only after canary findings are resolved and repeated successfully. Review customer outcomes after the first week. GA and supported training integrations require separate evidence, not merely more commands.
 
-## Next action and audit boundary
+## Archived next actions and audit history
 
 **2026-12-17 — next implementation.** Produce an advisory GitHub check on an internal RN PR. Show the issue, criteria, decision, head SHA, linked CI runs and missing owner review. Test a docs change, a failing contract check and a new commit after a pass. Then apply the same minimum to the TypeScript repo. This positioning update does not deliver the check or establish launch readiness.
 

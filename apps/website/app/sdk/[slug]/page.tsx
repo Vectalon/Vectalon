@@ -1,6 +1,5 @@
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import { WaitlistForm } from '../../../components/WaitlistForm'
 import { checkoutUrlFor, type ProductId } from '../../../lib/lemon-squeezy'
 import { PRODUCT_MANIFEST } from '../../../lib/product-manifest'
 
@@ -37,70 +36,26 @@ const SDK_DATA: Record<string, SdkData> = {
     install: 'npx --yes --package=@vectalon-dev/rn@latest vectalon init',
     note: 'Free includes the qualified capabilities listed by the released catalog. Experimental commands require opt-in and are not guaranteed plan outcomes.',
   },
-  ios: {
-    name: 'iOS',
-    status: 'soon',
-    statusLabel: 'Planned SDK · Waitlist only',
-    tagline: 'Swift + SwiftUI harness — Figma-accurate codegen, safe-area linting, Xcode healing.',
-    description:
-      'The iOS harness brings the same living knowledge base and MCP agent to Swift. Design-accurate SwiftUI codegen, Auto Layout and safe-area linting, Xcode build healing, and VoiceOver verification — with the simulator control loop from the CLI.',
-    features: [
-      { title: 'SwiftUI codegen from Figma', body: 'Sizes, spacing, colors, and radius map 1:1 from the design file — no guesswork.' },
-      { title: 'Auto Layout & safe-area linting', body: 'Catch constraint breakage and safe-area violations in code review before they ship.' },
-      { title: 'Xcode build healing', body: 'Compiler-error-driven fixes with the same compile-checked loop as the RN harness.' },
-      { title: 'Dependency health', body: 'CocoaPods / SPM manifest health with maintenance and swap signals.' },
-      { title: 'Simulator control', body: 'Boot, screenshot, tap, swipe, deep links, and VoiceOver tree dumps.' },
-      { title: 'New Architecture templates', body: 'Deterministic TurboModule scaffolding with codegen wiring.' },
-    ],
-    install: 'npx --package @vectalon-dev/rn vectalon init --platform ios',
-    note: 'On the waitlist? We’ll email the moment the beta opens.',
-  },
-  android: {
-    name: 'Android',
-    status: 'soon',
-    statusLabel: 'Planned SDK · Waitlist only',
-    tagline: 'Kotlin + Compose harness — Gradle health, manifest linting, emulator control.',
-    description:
-      'The Android harness applies the Vectalon loop to Kotlin and Jetpack Compose: manifest and permission linting, Gradle/AGP upgrade mapping, emulator control, TalkBack verification, and deterministic native-module scaffolding.',
-    features: [
-      { title: 'Compose codegen', body: 'Design-accurate Kotlin components with theme-token extraction from the design file.' },
-      { title: 'Gradle & AGP health', body: 'Dependency drift, maintenance signals, and version mapping for safe upgrades.' },
-      { title: 'Manifest & permission linting', body: 'Missing permissions, exported components, and cleartext-traffic hazards in review.' },
-      { title: 'Emulator control', body: 'Boot AVDs, capture screenshots, tap/swipe, and read logcat from the CLI.' },
-      { title: 'TalkBack verification', body: 'Dump the accessibility tree and verify announcements end-to-end.' },
-      { title: 'New Architecture templates', body: 'Deterministic TurboModule + codegen scaffolding in Kotlin.' },
-    ],
-    install: 'npx --package @vectalon-dev/rn vectalon init --platform android',
-    note: 'On the waitlist? We’ll email the moment the beta opens.',
-  },
-  flutter: {
-    name: 'Flutter',
-    status: 'soon',
-    statusLabel: 'Planned SDK · Waitlist only',
-    tagline: 'Dart + Widget harness — pub.dev health, widget-test generation, golden checks.',
-    description:
-      'The Flutter harness brings the Vectalon loop to Dart: pub.dev dependency health with swap candidates, widget-test generation from acceptance criteria, golden-file visual checks, and hot-reload-safe refactor suggestions.',
-    features: [
-      { title: 'Widget codegen', body: 'Design-accurate Dart widgets from Figma frames with extracted tokens.' },
-      { title: 'pub.dev dependency health', body: 'Version drift, maintenance signals, and weekly-download context per package.' },
-      { title: 'Widget-test generation', body: 'Given/When/Then acceptance criteria turned into deterministic widget tests.' },
-      { title: 'Golden visual checks', body: 'Baseline screenshots diffed in CI — regressions flagged before merge.' },
-      { title: 'Hot-reload-safe refactors', body: 'Refactor suggestions scoped so the running app stays consistent.' },
-      { title: 'Accessibility checks', body: 'Semantics tree verification against the a11y ruleset.' },
-    ],
-    install: 'npx --package @vectalon-dev/rn vectalon init --platform flutter',
-    note: 'On the waitlist? We’ll email the moment the beta opens.',
-  },
+
 }
 
 export function generateStaticParams() {
-  return Object.keys(SDK_DATA).map(slug => ({ slug }))
+  return ['react-native', 'ios', 'android', 'flutter'].map(slug => ({ slug }))
 }
 
 export default async function SdkPage(props: { params: Promise<{ slug: string }> }) {
   const params = await props.params
   const sdk = SDK_DATA[params.slug]
-  if (!sdk) notFound()
+  if (['ios', 'android', 'flutter'].includes(params.slug)) {
+    return (
+      <section className="guide mx-auto max-w-3xl px-5 py-16">
+        <h1>Use your existing toolchain</h1>
+        <p>Standalone SDK expansion is paused. Configure the steps and checks for your project and connect the local MCP server to your coding agent.</p>
+        <Link href="/demo">Build a workflow</Link>
+      </section>
+    )
+  }
+  if (!Object.hasOwn(SDK_DATA, params.slug)) notFound()
 
   const proUrl = checkoutUrlFor('pro', params.slug as ProductId)
   const teamUrl = checkoutUrlFor('team')
@@ -125,8 +80,7 @@ export default async function SdkPage(props: { params: Promise<{ slug: string }>
 
       {/* Install / waitlist */}
       <section className="mt-10 flex flex-col items-center gap-5">
-        {sdk.status === 'live' ? (
-          <>
+        <>
             <div className="term w-full max-w-xl">
               <div className="term-head">
                 <span className="text-xs text-term-meta">terminal</span>
@@ -138,12 +92,6 @@ export default async function SdkPage(props: { params: Promise<{ slug: string }>
             </div>
             <p className="max-w-xl text-center text-xs text-slate-500">{sdk.note}</p>
           </>
-        ) : (
-          <>
-            <WaitlistForm product={params.slug} />
-            <p className="max-w-xl text-center text-xs text-slate-500">{sdk.note}</p>
-          </>
-        )}
       </section>
 
       {/* Features */}
