@@ -31,6 +31,11 @@ jobs:
       - name: Install contract validator dependencies
         run: pnpm install --frozen-lockfile
 
+      - name: Verify standalone MCP guidance and policy composition
+        run: |
+          npm ci --prefix tools/mcp --ignore-scripts
+          npm test --prefix tools/mcp
+
       - name: Validate product manifest
         run: pnpm product:check
 

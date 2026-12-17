@@ -8,6 +8,8 @@ Vectalon is an MCP-first platform for configurable software development lifecycl
 
 Run `npm ci --prefix tools/mcp --ignore-scripts` from this checkout with Node 22+. Follow the [connection guide](tools/mcp/README.md) to select a workflow file and request `workflow_step` from a stdio MCP client. The agent sees the requested phase, instructions, checks and next position. Approval, command execution and verification remain independent.
 
+The [browser builder](https://vectalon.in/demo) exports workflow JSON and an optional team minimum. Pin a reviewed policy in the client launcher to reject missing or reordered required phases and omitted check labels at startup. [Setup and limits](tools/mcp/README.md#local-team-minimum).
+
 See the [canonical roadmap](docs/release-roadmap/README.md) for organization rules, trusted evidence and the Code Mode evaluation.
 
 ## Existing release reference

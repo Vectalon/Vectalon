@@ -15,11 +15,23 @@ export default function Connect() {
       <h2>3. Register the local server</h2>
       <p>Use absolute paths for both files. Adapt the settings key to your client. For multiple workflows, register each file under a different server name. Restart after changes.</p>
       <pre>{JSON.stringify({mcpServers:{vectalon:{command:'node',args:['/absolute/Vectalon/tools/mcp/server.mjs','/absolute/project/.vectalon/workflow.json']}}}, null, 2)}</pre>
+      <details className="mt-4">
+        <summary className="cursor-pointer text-brand">Codex configuration example</summary>
+        <pre>{'[mcp_servers.vectalon]\ncommand = "node"\nargs = ["/absolute/Vectalon/tools/mcp/server.mjs", "/absolute/project/.vectalon/workflow.json"]'}</pre>
+        <p>Tested through the Codex CLI 0.172.0 app server with sample data. Tool discovery and calls were verified. Model adherence was not tested.</p>
+      </details>
       <h2>4. Ask for the first step</h2>
       <blockquote>Call workflow_step with an empty object. Follow the instructions for this issue. Request each next step by number. Pause for human approval when asked and report any checks you could not verify.</blockquote>
       <p>For the second step, send <code>{'{"step":2}'}</code>. A null next value means you reached the end of the list. It says nothing about test results.</p>
+      <h2 id="minimum">Optional team minimum</h2>
+      <p>In the <Link href="/demo">workflow builder</Link>, expand “Draft a team minimum”. An owner should review the required phases and check labels, verify the downloaded bytes and distribute the approved SHA-256 fingerprint independently. Increase the revision for each update.</p>
+      <pre>shasum -a 256 /absolute/team/minimum.json</pre>
+      <p>Append these three arguments to the server arguments above. Keep the launcher and approved fingerprint outside the editable repository.</p>
+      <pre>{JSON.stringify(['--minimum', '/absolute/team/minimum.json', 'replace-with-approved-64-character-sha256'], null, 2)}</pre>
+      <p>The server refuses to start if the fingerprint or workflow name differs, a required phase is absent, duplicated or out of order, or verification omits an exact check label. Extra ungoverned phases and additional checks are allowed. Review instruction text separately.</p>
+      <p>The minimum applies only to this configured server. Someone who controls the launcher can omit it. A fingerprint alone cannot prove authorship or prevent rollback.</p>
       <h2 id="trust">Permissions and evidence</h2>
-      <p>The server reads one file up to 64 KiB at startup. It cannot run commands, verify approval or remember progress. Your agent may independently run tools and share instructions with its model. Keep execution permissions separate and verify CI against the exact change.</p>
+      <p>The server reads the selected workflow and optional minimum at startup, up to 64 KiB each. It cannot run commands, verify approval or remember progress. Your agent may independently run tools and share instructions with its model. Keep execution permissions separate and verify CI against the exact change.</p>
       <h2 id="code-mode">Where Code Mode fits</h2>
       <p><a href="https://blog.cloudflare.com/code-mode/">Cloudflare’s Code Mode</a> lets an agent combine MCP calls through TypeScript in a sandbox. We’re evaluating that approach for collecting evidence across tools. The preview uses direct MCP calls and runs no generated code.</p>
       <p><Link href="/existing">Existing SDK documentation and billing</Link></p>

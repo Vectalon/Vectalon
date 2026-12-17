@@ -1,3 +1,5 @@
+import { createHash } from 'node:crypto'
+import { configure } from './config.mjs'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { spawnSync } from 'node:child_process'
@@ -8,6 +10,7 @@ import { fileURLToPath } from 'node:url'
 import { Client } from '@modelcontextprotocol/sdk/client/index.js'
 import { StdioClientTransport } from '@modelcontextprotocol/sdk/client/stdio.js'
 
+const hash = path => createHash('sha256').update(readFileSync(path)).digest('hex')
 const server = fileURLToPath(new URL('./server.mjs', import.meta.url))
 const example = JSON.parse(readFileSync(new URL('./example.json', import.meta.url)))
 function fixture(t, value) {
@@ -51,4 +54,51 @@ test('rejects unsupported configs and links without echoing content', t => {
     assert.equal(result.status, 1)
     assert.doesNotMatch(result.stderr, /private-value/)
   }
+})
+
+test('managed stdio returns the pinned policy and workflow identities', async t => {
+  const path = fixture(t, example)
+  const minimum = fileURLToPath(new URL('./minimum.example.json', import.meta.url))
+  const pin = hash(minimum)
+  const client = new Client({ name: 'policy-test', version: '1' })
+  t.after(() => client.close())
+  await client.connect(new StdioClientTransport({ command: process.execPath, args: [server, path, '--minimum', minimum, pin] }))
+  const step = async () => JSON.parse((await client.callTool({name:'workflow_step', arguments:{step:5}})).content[0].text)
+  const result = await step()
+  assert.deepEqual(result.policy, {revision:1, digest:pin})
+  assert.equal(result.workflowDigest, hash(path))
+  assert.equal(result.evidence, 'unverified')
+  writeFileSync(path, '{}')
+  assert.deepEqual(await step(), result)
+})
+
+test('rejects weakening, reordering and pin errors before serving any step', t => {
+  const minimum = JSON.parse(readFileSync(new URL('./minimum.example.json', import.meta.url)))
+  function load(workflow, rules = minimum) {
+    const path = fixture(t, rules)
+    return configure([fixture(t, workflow), '--minimum', path, hash(path)])
+  }
+  assert.ok(load(example).policy)
+  assert.throws(() => load({...example, name:'other'}))
+  const steps = example.steps
+  for (const changed of [
+    steps.filter(s => s.phase !== 'approval'),
+    [...steps, steps[2]],
+    steps.toReversed(),
+    steps.map(s => s.checks ? {...s, checks:['PROJECT TESTS']} : s),
+  ]) assert.throws(() => load({...example, steps:changed}))
+  for (const change of [
+    {revision:0}, {version:2}, {requiredPhases:['review']},
+    {requiredPhases:['verification','verification']}, {extra:true},
+  ]) assert.throws(() => load(example, {...minimum,...change}))
+  const path = fixture(t, minimum)
+  const flow = fixture(t, example)
+  for (const args of [['--minimum'], ['--minimum',path], ['--minimum',path,'a'.repeat(64)], ['--other',path,hash(path)]]) {
+    assert.throws(() => configure([flow,...args]))
+  }
+  assert.equal(configure([flow]).policy, null)
+  const failed = spawnSync(process.execPath,[server,flow,'--minimum',path,'b'.repeat(64)],{encoding:'utf8'})
+  assert.equal(failed.status, 1)
+  assert.equal(failed.stdout, '')
+  assert.ok(!failed.stderr.includes(path))
 })

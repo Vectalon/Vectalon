@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import example from '../../../tools/mcp/example.json'
 
 const presets = {
@@ -10,6 +10,45 @@ const presets = {
   Swift: 'Swift tests, Build',
   Ruby: 'Ruby tests, Style checks',
   Custom: 'Project tests',
+}
+
+function MinimumDownload({ phases, checks }: { phases: string[]; checks: string[] }) {
+  const [revision, setRevision] = useState('1')
+  const [fingerprint, setFingerprint] = useState({ text: '', digest: '' })
+  const number = Number(revision)
+  const valid = Number.isInteger(number) && number > 0 && number <= 2147483647
+  const text = JSON.stringify({
+    version: 1, revision: number, workflow: example.name, requiredPhases: phases, requiredChecks: checks,
+  }, null, 2) + '\n'
+
+  useEffect(() => {
+    if (!valid || !globalThis.crypto?.subtle) return
+    let active = true
+    crypto.subtle.digest('SHA-256', new TextEncoder().encode(text)).then(bytes => {
+      const digest = Array.from(new Uint8Array(bytes), value => value.toString(16).padStart(2, '0')).join('')
+      if (active) setFingerprint({ text, digest })
+    }).catch(() => { if (active) setFingerprint({ text, digest: '' }) })
+    return () => { active = false }
+  }, [text, valid])
+
+  return (
+    <details className="mt-5">
+      <summary>Draft a team minimum</summary>
+      <p className="mt-3 text-sm">Require the phases above in order and keep all selected check labels. Instruction text stays out of the minimum. A team owner must review the draft and distribute the fingerprint separately.</p>
+      <label>Policy revision
+        <input type="number" min={1} max={2147483647} value={revision} onChange={event => setRevision(event.target.value)} />
+      </label>
+      {valid ? (
+        <>
+          <pre>{text}</pre>
+          <a className="text-brand underline" download="minimum.json" href={'data:application/json;charset=utf-8,' + encodeURIComponent(text)}>Download minimum.json</a>
+          <p className="mt-3 text-sm">SHA-256 fingerprint</p>
+          <code className="block break-all text-xs">{fingerprint.text === text && fingerprint.digest || 'Verify the downloaded file locally.'}</code>
+          <a className="mt-3 block text-brand underline" href="/docs#minimum">Configure a trusted minimum</a>
+        </>
+      ) : <p role="alert">Choose an integer between 1 and 2147483647.</p>}
+    </details>
+  )
 }
 
 export function WorkflowBuilder({ compact = false }: { compact?: boolean }) {
@@ -60,6 +99,7 @@ export function WorkflowBuilder({ compact = false }: { compact?: boolean }) {
         ) : (
           <p role="alert">Fill in each instruction and provide 1–12 check labels of up to 120 characters each.</p>
         )}
+        {!compact && valid && <MinimumDownload phases={steps.map(step => step.phase)} checks={checks} />}
         {!compact && <details className="mt-5"><summary>Inspect JSON</summary><pre>{json}</pre></details>}
       </div>
     </div>

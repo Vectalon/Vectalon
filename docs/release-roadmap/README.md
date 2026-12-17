@@ -19,11 +19,13 @@ Core owns versioned workflow, policy and evidence contracts. Vectalon owns MCP d
 
 ## Next action and audit boundary
 
-Test the local preview in actual coding agents with reviewed configurations in Angular, JavaScript, TypeScript, Swift and Ruby repositories. Record client versions, config digest, requested steps and missed approvals without customer code. Then implement policy composition and revision-bound state. The current SDK-client stdio tests use sample labels. They establish protocol behavior only. No app builds, model improvement, enforcement or enterprise readiness are established.
+Test model adherence on reviewed tasks in real repositories with human approval stops. Use Angular, JavaScript, TypeScript, Swift and Ruby as initial examples. Record client versions, configuration digests, missed steps, check results and user effort without exporting customer code. In parallel, add resumable state bound to the policy digest, workflow digest and exact revision. Preserve stale evidence separately. Do not treat an agent’s bookmark as verification.
 
 ### Local verification · 17 December 2026
 
-Six tests in `tools/mcp` passed using the official MCP SDK client and a child process over stdio. The website builder exported all five named presets and a custom option. A browser-generated Ruby example round-tripped through the server with six steps and the expected check labels. All six responses retained unverified status. Website production build, typechecks, product manifest and contract projections passed. Website tests passed with one skip. The existing capability inventory and stale RN inspection evidence remain unresolved. No model, application build or real client qualification is inferred.
+- **Guidance.** Eight standalone MCP tests passed, including configuration errors, tool boundaries and policy rejection. The Codex CLI 0.172.0 app server discovered the tool in an isolated temporary home. The six browser exports (five named examples and Custom) completed 36 direct tool calls with matching workflow digest, policy digest, phase order and check labels. Responses retained unverified status. No model turns, app builds or approvals occurred in this test.
+- **Configuration.** Core owns v1 workflow and minimum schemas. Admin exports an offline draft from a reviewed workflow. A revision 3 export was exercised through Codex. The browser builder can draft a minimum and compute its fingerprint locally. A launcher can pin the policy outside the project. A missing or altered configured file, weakened check labels and invalid phase order block startup. An operator who controls the launcher can omit the policy. Signature verification, rollback prevention, enforced enrollment and hosted policy distribution remain open.
+- **Regression evidence.** Core 612 passed, Admin 111 passed and one skipped, website 133 passed and one skipped. Typechecks, product manifest and contract projections passed. Existing capability inventory drift and stale RN inspection evidence remain unresolved. These results do not qualify model performance or a commercial release.
 
 ## Historical SDK plan and evidence
 

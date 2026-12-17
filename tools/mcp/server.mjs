@@ -1,37 +1,17 @@
-import { constants, openSync, readSync, closeSync, fstatSync, readFileSync } from 'node:fs'
-import { isAbsolute } from 'node:path'
+import { configure } from './config.mjs'
 import Ajv from 'ajv'
 import { Server } from '@modelcontextprotocol/sdk/server/index.js'
 import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js'
 import { CallToolRequestSchema, ListToolsRequestSchema } from '@modelcontextprotocol/sdk/types.js'
 
 const ajv = new Ajv()
-const valid = ajv.compile(JSON.parse(readFileSync(new URL('./workflow-v1.schema.json', import.meta.url))))
-
-// Pin one explicitly selected file for the session. No tool accepts a path or command.
-function load(path) {
-  if (!path || !isAbsolute(path) || !path.endsWith('.json')) throw Error()
-  const fd = openSync(path, constants.O_RDONLY | constants.O_NOFOLLOW | constants.O_NONBLOCK)
-  try {
-    const stat = fstatSync(fd)
-    if (!stat.isFile() || stat.size > 65536) throw Error()
-    const bytes = Buffer.alloc(stat.size)
-    if (readSync(fd, bytes, 0, bytes.length, 0) !== bytes.length) throw Error()
-    const config = JSON.parse(bytes.toString())
-    if (!valid(config)) throw Error()
-    return config
-  } finally {
-    closeSync(fd)
-  }
-}
-
 const inputSchema = {
   type: 'object', additionalProperties: false,
   properties: { step: { type: 'integer', minimum: 1, description: 'One-based position. Defaults to the first step.' } }
 }
 const validRequest = ajv.compile(inputSchema)
 
-async function start(config) {
+async function start({ config, digest, policy }) {
   const server = new Server({ name: 'vectalon-workflow', version: '0.1.0' }, { capabilities: { tools: {} } })
   server.setRequestHandler(ListToolsRequestSchema, () => ({
     tools: [{
@@ -48,7 +28,7 @@ async function start(config) {
       return { isError: true, content: [{ type: 'text', text: 'Unknown tool or invalid workflow step.' }] }
     }
     const data = {
-      workflow: config.name, step: position, total: config.steps.length,
+      workflow: config.name, workflowDigest: digest, policy, step: position, total: config.steps.length,
       ...config.steps[position - 1], next: position < config.steps.length ? position + 1 : null,
       mode: 'guidance-only', evidence: 'unverified'
     }
@@ -58,8 +38,8 @@ async function start(config) {
 }
 
 try {
-  await start(load(process.argv[2]))
+  await start(configure(process.argv.slice(2)))
 } catch {
-  console.error('Cannot start Vectalon. Supply an absolute path to an approved, regular workflow JSON file (v1, max 64 KiB).')
+  console.error('Cannot start Vectalon. Check workflow v1, absolute file paths, minimum policy and digest.')
   process.exitCode = 1
 }

@@ -19,6 +19,14 @@ Source preview for Node.js 22+ with npm. No SDK installation in the target proje
 
 Ask the agent to call `workflow_step` with `{}`, follow the instructions within its permissions, and request each next position with e.g. `{"step":2}`. Pause at approval steps for human input. Only report evidence you actually observed. A null next position means the end of the list.
 
-The read-only tool loads a single regular JSON file up to 64 KiB. It never executes commands or fetches repository contents. An agent may independently use other tools, so review its permissions. Step numbers are navigational. No authentication of approvers, progress storage, check runner, enforced minimum or GitHub status is included.
+The read-only tool loads an explicit workflow and optional minimum, each a regular JSON file up to 64 KiB. It never executes commands or fetches repository contents. An agent may independently use other tools, so review its permissions. Step numbers are navigational. No authentication of approvers, progress storage, check runner, mandatory enrollment or GitHub status is included.
 
 The pinned [v1 schema](workflow-v1.schema.json) comes from Core at `workflows/workflow-v1.schema.json`. Keep it byte-identical when updating the projection. Check with `cmp ../core/workflows/workflow-v1.schema.json tools/mcp/workflow-v1.schema.json` from the Vectalon root with sibling checkouts. A workflow has a lowercase identifier and 1–32 ordered steps. Repeat a phase as needed. Check labels are descriptive data.
+
+## Local team minimum
+
+Optionally append `--minimum /absolute/team/minimum.json <approved-sha256>` to the server arguments. See [example minimum](minimum.example.json). Use a team-reviewed policy and a fingerprint obtained from the owner through a trusted channel. Keep the launcher settings and fingerprint outside the editable repository. Do not automatically derive a trusted pin from an unreviewed file. Increment the revision and update the pin on each approved change.
+
+At startup the server checks the exact file digest, schema and workflow name. Required phases must each appear once and in order. Additional phases and checks are allowed. The verification step must contain every required check label verbatim. The tool returns a workflow digest and, when configured, the policy revision and digest. Review phase text independently. These checks cannot prevent someone with control over the launcher from removing the minimum, selecting an older configuration or skipping guidance.
+
+For an optional Codex app-server transport smoke test, run `node tools/mcp/codex-smoke.mjs` from the repository root with Codex CLI installed. This uses an isolated temporary home and does not submit a model turn. The same minimum arguments can be supplied for the bundled example workflow. To exercise a browser export, put `--fixture /absolute/workflow.json` before those arguments. Use only reviewed sample data. The smoke test checks phase, check labels, sequence and file identities without making any model call.
