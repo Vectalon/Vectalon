@@ -2944,7 +2944,7 @@
     "kind": "claims",
     "name": "apps/website/app/agents/page.tsx",
     "source": "apps/website/app/agents/page.tsx",
-    "digest": "sha256:d4a08c44510709871cc3b2ba5180ea62f27f1295f9e1156f5b1e4074ac661989",
+    "digest": "sha256:b185efa162598598bccb440070975c33172ce4ef5276320c7afadd36493d5566",
     "historical": false,
     "capabilityId": "rn.analysis",
     "capabilityLifecycle": "experimental",
@@ -2957,7 +2957,7 @@
     "kind": "claims",
     "name": "apps/website/app/benchmarks/page.tsx",
     "source": "apps/website/app/benchmarks/page.tsx",
-    "digest": "sha256:69588ddea312d4ed54e9001eec707b4108738274bed68562450208f96ab01ea7",
+    "digest": "sha256:b68db29e96e20734f26a64a955df7d19fc26359a14bcb5a227ade8ee3c18c74c",
     "historical": false,
     "capabilityId": "rn.evaluation",
     "capabilityLifecycle": "experimental",
@@ -2970,8 +2970,21 @@
     "kind": "claims",
     "name": "apps/website/app/changelog/page.tsx",
     "source": "apps/website/app/changelog/page.tsx",
-    "digest": "sha256:a2dbd0a9acdf2726d37d3fe1b3216f57efbc2fd8a7b8b2defd3343fe837a78cb",
+    "digest": "sha256:ac19f711c55d48826144351b807f78c3e67f7b7cadbc088e5e59defcdbfee1cf",
     "historical": true,
+    "capabilityId": "rn.evaluation",
+    "capabilityLifecycle": "experimental",
+    "capabilityEvidence": [
+      "capabilities/evidence/rn.evaluation.1.0.46.0.22.5.implementation.json"
+    ]
+  },
+  {
+    "key": "claims:apps/website/app/demo/legacy/page.tsx",
+    "kind": "claims",
+    "name": "apps/website/app/demo/legacy/page.tsx",
+    "source": "apps/website/app/demo/legacy/page.tsx",
+    "digest": "sha256:b1a7d5da302f9d3d6a78d58607a498e02bb4f5d7882f797f896cd1aa43d7fb65",
+    "historical": false,
     "capabilityId": "rn.evaluation",
     "capabilityLifecycle": "experimental",
     "capabilityEvidence": [
@@ -2983,7 +2996,7 @@
     "kind": "claims",
     "name": "apps/website/app/demo/page.tsx",
     "source": "apps/website/app/demo/page.tsx",
-    "digest": "sha256:03d8e8f412abb628ccb0d4eb7da42632a1bfb40073a9a43a903b9285ffa989be",
+    "digest": "sha256:cc49315e44bbef48237c6efec31bc95f6a697bad7182aff7f9eeff7c7193ac71",
     "historical": false,
     "capabilityId": "rn.evaluation",
     "capabilityLifecycle": "experimental",
@@ -2992,17 +3005,57 @@
     ]
   },
   {
-    "key": "claims:apps/website/app/docs/page.tsx",
+    "key": "claims:apps/website/app/docs/legacy/page.tsx",
     "kind": "claims",
-    "name": "apps/website/app/docs/page.tsx",
-    "source": "apps/website/app/docs/page.tsx",
-    "digest": "sha256:c33c8ed57595868cd0e5113f2e0183124e3943508b3f273cf4028c0b361bb7f0",
+    "name": "apps/website/app/docs/legacy/page.tsx",
+    "source": "apps/website/app/docs/legacy/page.tsx",
+    "digest": "sha256:b185efa162598598bccb440070975c33172ce4ef5276320c7afadd36493d5566",
     "historical": false,
     "capabilityId": "rn.project.inspect",
     "capabilityLifecycle": "beta",
     "capabilityEvidence": [
-      "capabilities/evidence/rn.project.inspect.1.0.34.0.22.5.customer-workflow.json",
-      "capabilities/evidence/rn.project.inspect.1.0.34.0.22.5.implementation.json"
+      "capabilities/evidence/rn.project.inspect.1.0.35.0.22.5.customer-workflow.json",
+      "capabilities/evidence/rn.project.inspect.1.0.35.0.22.5.implementation.json"
+    ]
+  },
+  {
+    "key": "claims:apps/website/app/docs/page.tsx",
+    "kind": "claims",
+    "name": "apps/website/app/docs/page.tsx",
+    "source": "apps/website/app/docs/page.tsx",
+    "digest": "sha256:165720fd41d9f24baee28f33027685c279e10b5989cdb118433345df5db26757",
+    "historical": false,
+    "capabilityId": "rn.project.inspect",
+    "capabilityLifecycle": "beta",
+    "capabilityEvidence": [
+      "capabilities/evidence/rn.project.inspect.1.0.35.0.22.5.customer-workflow.json",
+      "capabilities/evidence/rn.project.inspect.1.0.35.0.22.5.implementation.json"
+    ]
+  },
+  {
+    "key": "claims:apps/website/app/existing/page.tsx",
+    "kind": "claims",
+    "name": "apps/website/app/existing/page.tsx",
+    "source": "apps/website/app/existing/page.tsx",
+    "digest": "sha256:1d4ff231cbdb13aa5ef3a78d5bfce549aa36784f3e9f58a777922d0e30c62bc2",
+    "historical": false,
+    "capabilityId": "rn.commercial-information",
+    "capabilityLifecycle": "experimental",
+    "capabilityEvidence": [
+      "capabilities/evidence/rn.commercial-information.1.2.5.0.22.5.implementation.json"
+    ]
+  },
+  {
+    "key": "claims:apps/website/app/legal/page.tsx",
+    "kind": "claims",
+    "name": "apps/website/app/legal/page.tsx",
+    "source": "apps/website/app/legal/page.tsx",
+    "digest": "sha256:6892dbfcfcf00ecced8bc5016539b188ff3f1e021226d01e1cf69e0bd46527c3",
+    "historical": false,
+    "capabilityId": "rn.commercial-information",
+    "capabilityLifecycle": "experimental",
+    "capabilityEvidence": [
+      "capabilities/evidence/rn.commercial-information.1.2.5.0.22.5.implementation.json"
     ]
   },
   {
@@ -3010,7 +3063,7 @@
     "kind": "claims",
     "name": "apps/website/app/outcomes/page.tsx",
     "source": "apps/website/app/outcomes/page.tsx",
-    "digest": "sha256:3312b64d6ca4d646033b14d85864c9fc38e3f2cf2c136c6e5322d9570e6d3cb1",
+    "digest": "sha256:ac19f711c55d48826144351b807f78c3e67f7b7cadbc088e5e59defcdbfee1cf",
     "historical": false,
     "capabilityId": "rn.analysis",
     "capabilityLifecycle": "experimental",
@@ -3023,13 +3076,13 @@
     "kind": "claims",
     "name": "apps/website/app/page.tsx",
     "source": "apps/website/app/page.tsx",
-    "digest": "sha256:4ae27833eacc716a24f9b0d55cdd69d2ff4f966d7f627c93a0cca4395314cb6c",
+    "digest": "sha256:e5f39ffa2a302cd26525c974d18f5cdce062b754c5e9c8bf861e081b738b55dc",
     "historical": false,
     "capabilityId": "rn.project.inspect",
     "capabilityLifecycle": "beta",
     "capabilityEvidence": [
-      "capabilities/evidence/rn.project.inspect.1.0.34.0.22.5.customer-workflow.json",
-      "capabilities/evidence/rn.project.inspect.1.0.34.0.22.5.implementation.json"
+      "capabilities/evidence/rn.project.inspect.1.0.35.0.22.5.customer-workflow.json",
+      "capabilities/evidence/rn.project.inspect.1.0.35.0.22.5.implementation.json"
     ]
   },
   {
@@ -3037,7 +3090,7 @@
     "kind": "claims",
     "name": "apps/website/app/pricing/page.tsx",
     "source": "apps/website/app/pricing/page.tsx",
-    "digest": "sha256:a51b9fc1ece45a6c56d306f64335f364d70bf81aa65a298fa66ec5d2cad53ad7",
+    "digest": "sha256:4abc6c18daf7d25c037235f6f5bfe6161542f64bd7e4fe1f0d2e3cffaa331a1f",
     "historical": false,
     "capabilityId": "rn.commercial-information",
     "capabilityLifecycle": "experimental",
@@ -3050,7 +3103,7 @@
     "kind": "claims",
     "name": "apps/website/app/reports/page.tsx",
     "source": "apps/website/app/reports/page.tsx",
-    "digest": "sha256:cd19baf41c1838ec8cebb98b74fa57341f404c757b7b43e7ccfafbb783a84475",
+    "digest": "sha256:ac19f711c55d48826144351b807f78c3e67f7b7cadbc088e5e59defcdbfee1cf",
     "historical": false,
     "capabilityId": "rn.analysis",
     "capabilityLifecycle": "experimental",
@@ -3063,7 +3116,7 @@
     "kind": "claims",
     "name": "apps/website/app/sdk/[slug]/page.tsx",
     "source": "apps/website/app/sdk/[slug]/page.tsx",
-    "digest": "sha256:4ffd60e911543c9026fd4dfda38d18c9ad748e9cbfc7a53b3636401444ad358f",
+    "digest": "sha256:b1a7d5da302f9d3d6a78d58607a498e02bb4f5d7882f797f896cd1aa43d7fb65",
     "historical": false,
     "capabilityId": "rn.commercial-information",
     "capabilityLifecycle": "experimental",
@@ -3076,7 +3129,7 @@
     "kind": "claims",
     "name": "apps/website/app/trial/page.tsx",
     "source": "apps/website/app/trial/page.tsx",
-    "digest": "sha256:d589837648dc8c5486520e508b053310d775550fdb5443ad0280875be0467828",
+    "digest": "sha256:b185efa162598598bccb440070975c33172ce4ef5276320c7afadd36493d5566",
     "historical": false,
     "capabilityId": "rn.commercial-information",
     "capabilityLifecycle": "experimental",
@@ -3120,8 +3173,8 @@
     "capabilityId": "rn.project.inspect",
     "capabilityLifecycle": "beta",
     "capabilityEvidence": [
-      "capabilities/evidence/rn.project.inspect.1.0.34.0.22.5.customer-workflow.json",
-      "capabilities/evidence/rn.project.inspect.1.0.34.0.22.5.implementation.json"
+      "capabilities/evidence/rn.project.inspect.1.0.35.0.22.5.customer-workflow.json",
+      "capabilities/evidence/rn.project.inspect.1.0.35.0.22.5.implementation.json"
     ]
   },
   {
@@ -3147,8 +3200,8 @@
     "capabilityId": "rn.project.inspect",
     "capabilityLifecycle": "beta",
     "capabilityEvidence": [
-      "capabilities/evidence/rn.project.inspect.1.0.34.0.22.5.customer-workflow.json",
-      "capabilities/evidence/rn.project.inspect.1.0.34.0.22.5.implementation.json"
+      "capabilities/evidence/rn.project.inspect.1.0.35.0.22.5.customer-workflow.json",
+      "capabilities/evidence/rn.project.inspect.1.0.35.0.22.5.implementation.json"
     ]
   },
   {
@@ -3156,13 +3209,13 @@
     "kind": "claims",
     "name": "apps/website/components/HeroHeadline.tsx",
     "source": "apps/website/components/HeroHeadline.tsx",
-    "digest": "sha256:872196e839942304af51ded0c6a793b68e8b283d20724b2a556859b0cb3c2175",
+    "digest": "sha256:52698bc0e959be82d8e13f8f2e6a4636d55d6cc6aaf82876ec6d2a49d86f1697",
     "historical": false,
     "capabilityId": "rn.project.inspect",
     "capabilityLifecycle": "beta",
     "capabilityEvidence": [
-      "capabilities/evidence/rn.project.inspect.1.0.34.0.22.5.customer-workflow.json",
-      "capabilities/evidence/rn.project.inspect.1.0.34.0.22.5.implementation.json"
+      "capabilities/evidence/rn.project.inspect.1.0.35.0.22.5.customer-workflow.json",
+      "capabilities/evidence/rn.project.inspect.1.0.35.0.22.5.implementation.json"
     ]
   },
   {
@@ -3175,8 +3228,8 @@
     "capabilityId": "rn.project.inspect",
     "capabilityLifecycle": "beta",
     "capabilityEvidence": [
-      "capabilities/evidence/rn.project.inspect.1.0.34.0.22.5.customer-workflow.json",
-      "capabilities/evidence/rn.project.inspect.1.0.34.0.22.5.implementation.json"
+      "capabilities/evidence/rn.project.inspect.1.0.35.0.22.5.customer-workflow.json",
+      "capabilities/evidence/rn.project.inspect.1.0.35.0.22.5.implementation.json"
     ]
   },
   {
@@ -3184,7 +3237,7 @@
     "kind": "claims",
     "name": "apps/website/components/MobileMenu.tsx",
     "source": "apps/website/components/MobileMenu.tsx",
-    "digest": "sha256:1e6d6e71136f91aabcd8d19064871a69c5e27acc8a02ab5180d1cf4786ec5926",
+    "digest": "sha256:bb56c1b822698100cb2c28ffd6873fd3cc34efea188aa783bbb2170f202a554e",
     "historical": false,
     "capabilityId": "rn.commercial-information",
     "capabilityLifecycle": "experimental",
@@ -3219,11 +3272,24 @@
     ]
   },
   {
+    "key": "claims:apps/website/components/ReviewExample.tsx",
+    "kind": "claims",
+    "name": "apps/website/components/ReviewExample.tsx",
+    "source": "apps/website/components/ReviewExample.tsx",
+    "digest": "sha256:5a52cb51d2daf22b6c6ea3dc9031c5ad8c02933b0d591c93931d57b361420dfb",
+    "historical": false,
+    "capabilityId": "rn.evaluation",
+    "capabilityLifecycle": "experimental",
+    "capabilityEvidence": [
+      "capabilities/evidence/rn.evaluation.1.0.46.0.22.5.implementation.json"
+    ]
+  },
+  {
     "key": "claims:apps/website/components/SiteNav.tsx",
     "kind": "claims",
     "name": "apps/website/components/SiteNav.tsx",
     "source": "apps/website/components/SiteNav.tsx",
-    "digest": "sha256:eb4377424233d4b9aeffe3469e14baef58e3842d0d21f0f5880e50a018fb3992",
+    "digest": "sha256:90f5997880d81c3bc6ed91edb151a56cf93477af82620ca0ab6e7d57475ea34a",
     "historical": false,
     "capabilityId": "rn.commercial-information",
     "capabilityLifecycle": "experimental",
@@ -3262,12 +3328,25 @@
     "kind": "claims",
     "name": "apps/website/components/WaitlistForm.tsx",
     "source": "apps/website/components/WaitlistForm.tsx",
-    "digest": "sha256:d4c0ca7d01044e403796c3b6c174236ef88894bc761ead88b8c6bdc0ffbee7ff",
+    "digest": "sha256:f8c983f397ac01f6824e34f09734b083f9452bb7d0e70f1e281e9c722042a11b",
     "historical": false,
     "capabilityId": "rn.commercial-information",
     "capabilityLifecycle": "experimental",
     "capabilityEvidence": [
       "capabilities/evidence/rn.commercial-information.1.2.5.0.22.5.implementation.json"
+    ]
+  },
+  {
+    "key": "claims:apps/website/components/WorkflowBuilder.tsx",
+    "kind": "claims",
+    "name": "apps/website/components/WorkflowBuilder.tsx",
+    "source": "apps/website/components/WorkflowBuilder.tsx",
+    "digest": "sha256:e1051bd0b46b724e5bddf3f1655fe1656cf305d92069188638e69f022b05dd58",
+    "historical": false,
+    "capabilityId": "rn.evaluation",
+    "capabilityLifecycle": "experimental",
+    "capabilityEvidence": [
+      "capabilities/evidence/rn.evaluation.1.0.46.0.22.5.implementation.json"
     ]
   },
   {
@@ -3306,8 +3385,8 @@
     "capabilityId": "rn.project.inspect",
     "capabilityLifecycle": "beta",
     "capabilityEvidence": [
-      "capabilities/evidence/rn.project.inspect.1.0.34.0.22.5.customer-workflow.json",
-      "capabilities/evidence/rn.project.inspect.1.0.34.0.22.5.implementation.json"
+      "capabilities/evidence/rn.project.inspect.1.0.35.0.22.5.customer-workflow.json",
+      "capabilities/evidence/rn.project.inspect.1.0.35.0.22.5.implementation.json"
     ]
   },
   {
@@ -3315,13 +3394,13 @@
     "kind": "claims",
     "name": "README.md",
     "source": "README.md",
-    "digest": "sha256:00b762d363ced0eeca5e952dbceba14e979db8b27c0d8da9cae9b5a88936977c",
+    "digest": "sha256:14ef26260cbce366e07128f42b685c43928d53537ef3e6897b774fcae24cdf7e",
     "historical": false,
     "capabilityId": "rn.project.inspect",
     "capabilityLifecycle": "beta",
     "capabilityEvidence": [
-      "capabilities/evidence/rn.project.inspect.1.0.34.0.22.5.customer-workflow.json",
-      "capabilities/evidence/rn.project.inspect.1.0.34.0.22.5.implementation.json"
+      "capabilities/evidence/rn.project.inspect.1.0.35.0.22.5.customer-workflow.json",
+      "capabilities/evidence/rn.project.inspect.1.0.35.0.22.5.implementation.json"
     ]
   },
   {
@@ -4877,8 +4956,8 @@
     "capabilityId": "rn.project.inspect",
     "capabilityLifecycle": "beta",
     "capabilityEvidence": [
-      "capabilities/evidence/rn.project.inspect.1.0.34.0.22.5.customer-workflow.json",
-      "capabilities/evidence/rn.project.inspect.1.0.34.0.22.5.implementation.json"
+      "capabilities/evidence/rn.project.inspect.1.0.35.0.22.5.customer-workflow.json",
+      "capabilities/evidence/rn.project.inspect.1.0.35.0.22.5.implementation.json"
     ]
   },
   {
@@ -5052,8 +5131,8 @@
     "capabilityId": "rn.project.inspect",
     "capabilityLifecycle": "beta",
     "capabilityEvidence": [
-      "capabilities/evidence/rn.project.inspect.1.0.34.0.22.5.customer-workflow.json",
-      "capabilities/evidence/rn.project.inspect.1.0.34.0.22.5.implementation.json"
+      "capabilities/evidence/rn.project.inspect.1.0.35.0.22.5.customer-workflow.json",
+      "capabilities/evidence/rn.project.inspect.1.0.35.0.22.5.implementation.json"
     ]
   },
   {
@@ -5284,8 +5363,8 @@
     "capabilityId": "rn.project.inspect",
     "capabilityLifecycle": "beta",
     "capabilityEvidence": [
-      "capabilities/evidence/rn.project.inspect.1.0.34.0.22.5.customer-workflow.json",
-      "capabilities/evidence/rn.project.inspect.1.0.34.0.22.5.implementation.json"
+      "capabilities/evidence/rn.project.inspect.1.0.35.0.22.5.customer-workflow.json",
+      "capabilities/evidence/rn.project.inspect.1.0.35.0.22.5.implementation.json"
     ]
   },
   {
@@ -5318,8 +5397,8 @@
     "capabilityId": "rn.project.inspect",
     "capabilityLifecycle": "beta",
     "capabilityEvidence": [
-      "capabilities/evidence/rn.project.inspect.1.0.34.0.22.5.customer-workflow.json",
-      "capabilities/evidence/rn.project.inspect.1.0.34.0.22.5.implementation.json"
+      "capabilities/evidence/rn.project.inspect.1.0.35.0.22.5.customer-workflow.json",
+      "capabilities/evidence/rn.project.inspect.1.0.35.0.22.5.implementation.json"
     ]
   },
   {
@@ -5444,6 +5523,17 @@
     ]
   },
   {
+    "key": "route:/demo/legacy",
+    "kind": "route",
+    "name": "/demo/legacy",
+    "source": "apps/website/app/demo/legacy/page.tsx",
+    "capabilityId": "rn.evaluation",
+    "capabilityLifecycle": "experimental",
+    "capabilityEvidence": [
+      "capabilities/evidence/rn.evaluation.1.0.46.0.22.5.implementation.json"
+    ]
+  },
+  {
     "key": "route:/docs",
     "kind": "route",
     "name": "/docs",
@@ -5451,8 +5541,42 @@
     "capabilityId": "rn.project.inspect",
     "capabilityLifecycle": "beta",
     "capabilityEvidence": [
-      "capabilities/evidence/rn.project.inspect.1.0.34.0.22.5.customer-workflow.json",
-      "capabilities/evidence/rn.project.inspect.1.0.34.0.22.5.implementation.json"
+      "capabilities/evidence/rn.project.inspect.1.0.35.0.22.5.customer-workflow.json",
+      "capabilities/evidence/rn.project.inspect.1.0.35.0.22.5.implementation.json"
+    ]
+  },
+  {
+    "key": "route:/docs/legacy",
+    "kind": "route",
+    "name": "/docs/legacy",
+    "source": "apps/website/app/docs/legacy/page.tsx",
+    "capabilityId": "rn.project.inspect",
+    "capabilityLifecycle": "beta",
+    "capabilityEvidence": [
+      "capabilities/evidence/rn.project.inspect.1.0.35.0.22.5.customer-workflow.json",
+      "capabilities/evidence/rn.project.inspect.1.0.35.0.22.5.implementation.json"
+    ]
+  },
+  {
+    "key": "route:/existing",
+    "kind": "route",
+    "name": "/existing",
+    "source": "apps/website/app/existing/page.tsx",
+    "capabilityId": "rn.commercial-information",
+    "capabilityLifecycle": "experimental",
+    "capabilityEvidence": [
+      "capabilities/evidence/rn.commercial-information.1.2.5.0.22.5.implementation.json"
+    ]
+  },
+  {
+    "key": "route:/legal",
+    "kind": "route",
+    "name": "/legal",
+    "source": "apps/website/app/legal/page.tsx",
+    "capabilityId": "rn.commercial-information",
+    "capabilityLifecycle": "experimental",
+    "capabilityEvidence": [
+      "capabilities/evidence/rn.commercial-information.1.2.5.0.22.5.implementation.json"
     ]
   },
   {
