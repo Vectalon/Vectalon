@@ -1,0 +1,81 @@
+name: Vectalon governance
+on:
+  pull_request_target:
+    branches: [main]
+    types: [opened, synchronize, reopened, ready_for_review, converted_to_draft, edited]
+  issue_comment:
+    types: [created, edited, deleted]
+  workflow_run:
+    workflows: [CI]
+    types: [in_progress, completed]
+  workflow_dispatch:
+    inputs:
+      pr:
+        description: PR number for read-only diagnostics
+        required: true
+        type: string
+permissions: {}
+concurrency:
+  group: governance-${{ github.event.pull_request.number || (github.event.issue.pull_request && (github.event.action != 'created' || contains(github.event.comment.body, '/vectalon')) && github.event.issue.number) || github.event.workflow_run.pull_requests[0].number || github.run_id }}
+  cancel-in-progress: true
+jobs:
+  evaluate:
+    if: >-
+      github.ref == 'refs/heads/main' &&
+      (github.event_name == 'pull_request_target' ||
+       github.event_name == 'workflow_dispatch' ||
+       (github.event.issue.pull_request && (github.event.action != 'created' || contains(github.event.comment.body, '/vectalon'))) ||
+       (github.event.workflow_run.event == 'pull_request' && github.event.workflow_run.pull_requests[0].number))
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: read
+      contents: read
+      pull-requests: read
+    outputs:
+      sha: ${{ steps.head.outputs.sha }}
+    env:
+      PR_NUMBER: ${{ github.event.pull_request.number || github.event.issue.number || github.event.workflow_run.pull_requests[0].number || inputs.pr }}
+    steps:
+      - id: head
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [[ "$PR_NUMBER" =~ ^[1-9][0-9]*$ ]]
+          sha=$(gh api "repos/$GITHUB_REPOSITORY/pulls/$PR_NUMBER" --jq 'select(.state=="open" and .base.ref=="main" and .head.repo.id==.base.repo.id) | .head.sha')
+          [[ "$sha" =~ ^[0-9a-f]{40}$ ]]
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
+      - name: Install trusted evaluator without checking out the pull request
+        run: |
+          pin=6cc0e5c081fbc476160505323e4e479a4fdd1c5f
+          git init -q
+          git fetch --no-tags --depth=1 https://github.com/Vectalon/Vectalon.git "$pin"
+          git checkout "$pin" -- tools/mcp
+          npm ci --prefix tools/mcp --ignore-scripts --no-audit --no-fund
+      - name: Verify signed policy, owner decision and CI
+        env:
+          VECTALON_GITHUB_TOKEN: ${{ github.token }}
+          HEAD_SHA: ${{ steps.head.outputs.sha }}
+        run: |
+          report="$RUNNER_TEMP/report.json"
+          result=0
+          node tools/mcp/check-pr.mjs "$GITHUB_REPOSITORY" "$PR_NUMBER" > "$report" || result=$?
+          cat "$report"
+          jq -e --arg sha "$HEAD_SHA" '.revision == $sha and .passed == true' "$report"
+          exit "$result"
+  publish:
+    if: always() && !cancelled() && github.event_name != 'workflow_dispatch' && needs.evaluate.outputs.sha
+    needs: evaluate
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    permissions:
+      statuses: write
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          SHA: ${{ needs.evaluate.outputs.sha }}
+          STATE: ${{ needs.evaluate.result == 'success' && 'success' || 'failure' }}
+        run: |
+          [[ "$SHA" =~ ^[0-9a-f]{40}$ ]]
+          gh api --silent -X POST "repos/$GITHUB_REPOSITORY/statuses/$SHA" -f state="$STATE" \
+            -f context='Vectalon / workflow' -f target_url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
