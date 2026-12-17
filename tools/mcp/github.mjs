@@ -19,7 +19,7 @@ export function githubScope(args, config) {
   return {repo, number:Number(number), sha, app:Number(source), reviewer:Number(owner), labels}
 }
 
-async function get(path) {
+export async function get(path) {
   const headers = {Accept:'application/vnd.github+json', 'User-Agent':'Vectalon-Workflow-Preview'}
   if (process.env.VECTALON_GITHUB_TOKEN) headers.Authorization = 'Bearer ' + process.env.VECTALON_GITHUB_TOKEN
   const response = await fetch('https://api.github.com/repos/' + path, {

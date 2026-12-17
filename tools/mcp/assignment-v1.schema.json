@@ -1,0 +1,16 @@
+{
+  "$schema":"http://json-schema.org/draft-07/schema#",
+  "$id":"https://vectalon.in/contracts/assignment-v1.schema.json",
+  "type":"object","additionalProperties":false,
+  "required":["version","repositoryId","organizationId","sourceRepositoryId","minimumRevision","base","workflowId","jobs"],
+  "properties":{
+    "version":{"const":1},
+    "repositoryId":{"type":"integer","minimum":1,"maximum":9007199254740991},
+    "organizationId":{"type":"integer","minimum":1,"maximum":9007199254740991},
+    "sourceRepositoryId":{"type":"integer","minimum":1,"maximum":9007199254740991},
+    "minimumRevision":{"type":"integer","minimum":1,"maximum":2147483647},
+    "base":{"type":"string","pattern":"^[a-zA-Z0-9_-]+$"},
+    "workflowId":{"type":"integer","minimum":1,"maximum":9007199254740991},
+    "jobs":{"type":"array","minItems":1,"maxItems":12,"uniqueItems":true,"items":{"type":"string","minLength":1,"maxLength":100,"pattern":"\\S"}}
+  }
+}

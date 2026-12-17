@@ -32,10 +32,10 @@ function privateDirectory(path) {
   }
 }
 
-export function session(argv) {
+export function session(argv, managedWorkflow) {
   const index = argv.indexOf('--run')
   const args = index < 0 ? argv : argv.slice(0, index)
-  const workflow = configure(args)
+  const workflow = managedWorkflow ?? configure(args)
   if (index < 0) return workflow
   const [repo, task] = argv.slice(index + 1)
   if (argv.length !== index + 3 || !isAbsolute(repo) || !/^[a-zA-Z0-9_-]{1,64}$/.test(task)) {
@@ -52,7 +52,7 @@ export function session(argv) {
   privateDirectory(dir)
 
   function guard() {
-    if (head(root) !== revision || identity(configure(args)) !== id) throw Error('Session changed.')
+    if (head(root) !== revision || identity(managedWorkflow ?? configure(args)) !== id) throw Error('Session changed.')
     privateDirectory(parent)
     privateDirectory(dir)
   }

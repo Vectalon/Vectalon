@@ -1,0 +1,16 @@
+{
+  "$schema":"http://json-schema.org/draft-07/schema#",
+  "$id":"https://vectalon.in/contracts/organization-v1.schema.json",
+  "type":"object","additionalProperties":false,
+  "required":["version","revision","organizationId","sourceRepositoryId","ownerId","allowOwnerAuthor","workflow","ciPath"],
+  "properties":{
+    "version":{"const":1},
+    "revision":{"type":"integer","minimum":1,"maximum":2147483647},
+    "organizationId":{"type":"integer","minimum":1,"maximum":9007199254740991},
+    "sourceRepositoryId":{"type":"integer","minimum":1,"maximum":9007199254740991},
+    "ownerId":{"type":"integer","minimum":1,"maximum":9007199254740991},
+    "allowOwnerAuthor":{"type":"boolean"},
+    "ciPath":{"type":"string","pattern":"^\\.github/workflows/[a-zA-Z0-9_-]+\\.ya?ml$"},
+    "workflow":{"$ref":"workflow-v1.schema.json"}
+  }
+}

@@ -1,0 +1,140 @@
+import { test } from 'node:test'
+import assert from 'node:assert/strict'
+import { generateKeyPairSync, sign } from 'node:crypto'
+import { managed, accessible, target } from './organization.mjs'
+
+const {privateKey,publicKey} = generateKeyPairSync('ed25519')
+const pin = publicKey.export({type:'spki',format:'der'}).toString('base64')
+const revision = 'a'.repeat(40)
+const base = 'b'.repeat(40)
+function signed(kind, value) {
+  const payload = Buffer.from(JSON.stringify(value)).toString('base64')
+  const signature = sign(null,Buffer.from('vectalon/'+kind+'/v1:'+payload),privateKey).toString('base64')
+  return {type:'file',encoding:'base64',content:Buffer.from(JSON.stringify({payload,signature})).toString('base64')}
+}
+
+function fixture(id=42) {
+  const repo = 'org/product'+id
+  const scope = target(['org/policy',pin,repo,'7',revision])
+  const org = {version:1,revision:3,organizationId:10,sourceRepositoryId:11,ownerId:12,allowOwnerAuthor:true,
+    ciPath:'.github/workflows/ci.yml',workflow:{version:1,name:'feature',
+      steps:['implementation','approval','verification','handoff'].map(phase=>({phase,instruction:phase+' step'}))}}
+  const rule = {version:1,minimumRevision:3,base:'main',repositoryId:id,organizationId:10,sourceRepositoryId:11,workflowId:50,jobs:['verify']}
+  const pr = {number:7,head:{sha:revision,repo:{id}},base:{repo:{id,owner:{id:10},full_name:repo},ref:'main',sha:base},
+    user:{id:12},state:'open',draft:false}
+  const run = {id:101,run_attempt:2,status:'completed',conclusion:'success',workflow_id:50,path:org.ciPath,
+    event:'pull_request',head_sha:revision,head_repository:{id},repository:{id},pull_requests:[{number:7,head:{sha:revision},base:{ref:'main',sha:base}}]}
+  const job = {id:102,name:'verify',run_id:101,head_sha:revision,run_attempt:2,status:'completed',conclusion:'success'}
+  const rows = []
+  const permission = {user:{id:12},permission:'admin'}
+  const comment = body=>({id:1,body,user:{type:'User',id:12,login:'owner'},created_at:'2026-12-17T00:00:00Z',updated_at:'2026-12-17T00:00:00Z'})
+  const read = async path=>{
+    if (path==='org/policy') return {id:11,owner:{id:10},full_name:path}
+    if (path==='org/policy/contents/.github/vectalon-policy.json?ref=main') return signed('organization',org)
+    if (!path.startsWith(repo+'/')) throw Error('unexpected repo')
+    if (path.includes('/contents/.github/vectalon-assignment.json')) return signed('assignment',rule)
+    if (path.endsWith('/pulls/7')) return pr
+    if (path.includes('/comments?')) return rows
+    if (path.endsWith('/collaborators/owner/permission')) return permission
+    if (path.includes('/contents/.github/workflows/ci.yml?ref=')) return {type:'file',sha:'f'.repeat(40)}
+    if (path.includes('/actions/workflows/50/runs?')) return {total_count:1,workflow_runs:[run]}
+    if (path.endsWith('/actions/runs/101/attempts/2/jobs?per_page=100')) return {total_count:1,jobs:[job]}
+    if (path.endsWith('/actions/runs/101')) return run
+    throw Error('unexpected read '+path)
+  }
+  const open = () => managed(scope,read)
+  return {org,rule,pr,scope,open,read,rows,permission,comment,run,job}
+}
+
+test('approval must be explicit even for the owner and gates both reads and moves',async()=>{
+  const f=fixture()
+  const control=await f.open()
+  const first=await control.evaluate()
+  assert.equal(first.passed,false)
+  assert.equal(first.approval.status,'missing')
+  assert.equal(accessible(control.config,first,2),true)
+  assert.equal(accessible(control.config,first,3),false)
+  f.rows.push(f.comment(first.approval.command))
+  const accepted=await control.evaluate()
+  assert.equal(accepted.passed,true)
+  assert.ok(accessible(control.config,accepted,4))
+  f.job.conclusion='skipped'
+  const blocked=await control.evaluate()
+  assert.equal(blocked.passed,false)
+  assert.equal(accessible(control.config,blocked,3),true)
+  assert.equal(accessible(control.config,blocked,4),false)
+  f.rows.push(f.comment(first.approval.revoke))
+  assert.equal((await control.evaluate()).approval.status,'revoked')
+})
+
+test('only a live human admin can approve another author and self approval is policy-controlled',async()=>{
+  const f=fixture()
+  f.org.allowOwnerAuthor=false
+  assert.equal((await (await f.open()).evaluate()).approval.status,'self-review-disabled')
+  f.pr.user.id=18
+  const control=await f.open()
+  const cmd=(await control.evaluate()).approval.command
+  for (const change of [{user:{type:'Bot',id:12}},{user:{type:'User',id:18}},{updated_at:'later'},
+    {performed_via_github_app:{id:1}},{body:'quoted '+cmd},{body:cmd+' extra'}]) {
+    f.rows[0]={...f.comment(cmd),...change}
+    assert.equal((await control.evaluate()).passed,false)
+  }
+  f.rows[0]=f.comment(cmd)
+  assert.equal((await control.evaluate()).passed,true)
+  f.permission.permission='write'
+  assert.equal((await control.evaluate()).passed,false)
+})
+
+test('deny replay across repositories, workflow changes, new commits and newer policy',async()=>{
+  const a=fixture(),b=fixture(43)
+  const control=await a.open()
+  const command=(await control.evaluate()).approval.command
+  b.rows.push(b.comment(command))
+  assert.equal((await (await b.open()).evaluate()).passed,false)
+  a.rows.push(a.comment(command))
+  a.org.revision++
+  await assert.rejects(control.evaluate())
+  assert.equal((await (await a.open()).evaluate()).passed,false)
+  a.org.revision=3
+  a.pr.head.sha=base
+  await assert.rejects(control.evaluate())
+  a.pr.head.sha=revision
+  a.rule.jobs=['forged']
+  await assert.rejects(control.evaluate())
+})
+
+test('reject invalid key, wrong assignment, rollback, or unverifiable metadata',async()=>{
+  const f=fixture()
+  await assert.rejects(managed({...f.scope,publicKey:generateKeyPairSync('ed25519').publicKey},f.read))
+  f.rule.repositoryId=55
+  await assert.rejects(f.open())
+  f.rule.repositoryId=42
+  f.org.revision=1
+  await assert.rejects(f.open())
+  f.org.revision=3
+  const control=await f.open()
+  f.rows.push(...Array(100).fill(f.comment('hello')))
+  await assert.rejects(control.evaluate())
+})
+
+test('wrong run, base, source, or attempt cannot satisfy required checks',async()=>{
+  for (const mutate of [f=>f.run.workflow_id++,f=>f.run.pull_requests[0].base.sha=revision,
+    f=>f.run.head_repository.id++,f=>f.job.run_attempt--,f=>f.job.name='other',
+    f=>f.job.conclusion='failure',f=>f.run.conclusion='failure',f=>f.run.path='different.yml']) {
+    const f=fixture()
+    const control=await f.open()
+    f.rows.push(f.comment((await control.evaluate()).approval.command))
+    mutate(f)
+    assert.equal((await control.evaluate()).passed,false)
+  }
+})
+
+test('CI definition changes and re-runs during observation cannot pass',async()=>{
+  const f=fixture()
+  const control=await f.open()
+  f.rows.push(f.comment((await control.evaluate()).approval.command))
+  const changed=await managed(f.scope,path=>path.endsWith('?ref='+revision) ? {type:'file',sha:base} : f.read(path))
+  assert.equal((await changed.evaluate()).ci.status,'workflow-changed')
+  const rerun=await managed(f.scope,path=>path.endsWith('/runs/101') ? {...f.run,run_attempt:3} : f.read(path))
+  await assert.rejects(rerun.evaluate())
+})
