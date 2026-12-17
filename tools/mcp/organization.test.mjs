@@ -207,3 +207,28 @@ test('reject missing or substituted branch refs and movement during a successful
   })
   await assert.rejects(control.evaluate(), /Untrusted or incomplete/)
 })
+
+test('fresh evaluations invalidate two repositories after external changes with no local push', async () => {
+  const repos = [fixture(42), fixture(43)]
+  for (const f of repos) {
+    const initial = await (await f.open()).evaluate()
+    f.rows.push(f.comment(initial.approval.command))
+    assert.equal((await (await f.open()).evaluate()).passed, true)
+  }
+  for (const f of repos) {
+    f.org.revision++
+    const changed = await (await f.open()).evaluate()
+    assert.equal(changed.revision, revision)
+    assert.equal(changed.base, base)
+    assert.equal(changed.ci.status, 'passed')
+    assert.equal(changed.approval.status, 'stale')
+    assert.equal(changed.passed, false)
+    f.rows.push({...f.comment(changed.approval.command), id:2})
+    assert.equal((await (await f.open()).evaluate()).passed, true)
+  }
+  repos[0].permission.permission = 'read'
+  const lost = await (await repos[0].open()).evaluate()
+  assert.equal(lost.approval.status, 'unauthorized')
+  assert.equal(lost.passed, false)
+  assert.equal((await (await repos[1].open()).evaluate()).passed, true)
+})
