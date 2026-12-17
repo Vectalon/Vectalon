@@ -128,11 +128,9 @@ export default function DocsPage() {
   return (
     <div className="mx-auto max-w-5xl px-4 py-16">
       <div className="mb-12">
-        <h1 className="text-4xl font-bold text-slate-50">Documentation</h1>
+        <h1 className="text-4xl font-bold text-slate-50">React Native setup</h1>
         <p className="mt-3 max-w-2xl text-slate-400">
-          From zero to an agent that knows your React Native project. The full command
-          reference lives in the repo — this is the fast path.
-        </p>
+          Install the SDK, inspect project context and connect your agent. Use the command catalog to check which tools are experimental.</p>
       </div>
 
       {/* man vectalon — one carbon window, like the report documents */}

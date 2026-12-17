@@ -18,7 +18,7 @@ export default function OutcomesPage() {
     <div className="mx-auto max-w-4xl px-4 py-16">
       <header>
         <span className="chip font-mono">vectalon/outcomes · source preview</span>
-        <h1 className="mt-5 text-4xl font-bold text-fg sm:text-5xl">What the outcome ledger can count</h1>
+        <h1 className="mt-5 text-4xl font-bold text-fg sm:text-5xl">Local workflow outcomes</h1>
         <p className="mt-4 max-w-3xl text-fg-muted">
           Vectalon reads local agent reports to count findings, applied fixes and recorded work.
           The next package release will stop inferring prevented regressions or a recovered build from a plan or a clean scan.

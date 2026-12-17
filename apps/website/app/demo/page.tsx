@@ -46,7 +46,7 @@ const REAL_RUN_FILES = [
   '.maestro/CreateLoginScreenEmailPassword.yaml',
 ]
 
-/** The 30-minute sales demo — five live acts against a real repository. */
+/** Explore the sample run — five live acts against a real repository. */
 const SALES_ACTS = [
   {
     act: '1 · init',
@@ -91,9 +91,8 @@ const SALES_ACTS = [
 ]
 
 export const metadata = {
-  title: 'Vectalon — the feature workflow, live',
-  description:
-    'One command. "vectalon feature \'Build a Login feature.\'" produces Requirement → Architecture decision → Affected files → Implementation plan → Code → Tests → Review → Build verification → PR — and self-heals when a gate fails. Plus the 30-minute sales demo: init → intel → fix → brain → outcomes, live against a real repository.',
+  title: 'Vectalon — React Native workflow example',
+  description: 'Follow a sample feature from the issue through planning, implementation, testing and review.',
 }
 
 function TerminalLine({ children }: { children: React.ReactNode }) {
@@ -108,19 +107,11 @@ export default function DemoPage() {
           <span className="chip font-mono">
             vectalon<span className="text-brand">/</span>demo
           </span>
-          <span className="badge badge-ok">● zero model calls</span>
+          <span className="badge badge-ok">Sample run</span>
         </div>
-        <h1 className="text-4xl font-bold text-fg sm:text-5xl">
-          The feature workflow, <span className="text-brand">live</span>
-        </h1>
+        <h1 className="text-4xl font-bold text-fg sm:text-5xl">From request to pull request</h1>
         <p className="mx-auto mt-4 max-w-2xl text-fg-muted">
-          Type one sentence. Vectalon runs the whole loop — requirement,
-          architecture decision, affected files, implementation plan, code,
-          tests, review, build verification, pull request — and when a gate
-          fails, it <em className="text-fg-secondary">diagnoses, modifies, rebuilds, and
-          re-verifies</em> until the build passes. This is the demo, not a
-          promise: it is a real workflow run against the demo app.
-        </p>
+          Follow a login feature through the demo app. This example illustrates the workflow. Your own checks can fail or remain incomplete, and the proposed GitHub review pilot is separate.</p>
         <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
           <span className="font-mono text-sm text-fg-secondary">
             <span className="text-brand">$</span> vectalon feature &quot;Build a Login
@@ -130,7 +121,7 @@ export default function DemoPage() {
       </div>
 
       {/* The pipeline — the hero block */}
-      <div className="mt-12 overflow-hidden rounded-lg border border-frame/60 shadow-2xl" style={{ background: 'rgb(28 20 14)' }}>
+      <div className="mt-12 overflow-hidden rounded-lg border border-frame/60 shadow-2xl" style={{ background: 'rgb(var(--term))' }}>
         <div className="term-head">
           <div className="flex items-center gap-1.5" aria-hidden>
             <span className="term-dot bg-[#ff5f56]" />
@@ -186,10 +177,10 @@ export default function DemoPage() {
         </div>
       </div>
 
-      {/* The self-healing loop */}
+      {/* Repair attempts */}
       <div className="mt-14">
         <div className="flex items-center gap-3">
-          <h2 className="text-2xl font-bold text-fg">The self-healing loop</h2>
+          <h2 className="text-2xl font-bold text-fg">Repair attempts</h2>
           <span className="badge badge-warn">when a gate fails</span>
         </div>
         <p className="mt-2 max-w-2xl text-fg-muted">
@@ -199,7 +190,7 @@ export default function DemoPage() {
           check fails, the workflow doesn&apos;t stop and hand you an error: it extracts the failing
           facts, sends them back to implementation, regenerates, and retries the gate.
         </p>
-        <div className="mt-5 overflow-hidden rounded-lg border border-frame/60" style={{ background: 'rgb(28 20 14)' }}>
+        <div className="mt-5 overflow-hidden rounded-lg border border-frame/60" style={{ background: 'rgb(var(--term))' }}>
           <div className="border-t border-term-frame/60 px-5 py-5">
             <TerminalLine>
               <span className="text-fg-secondary">
@@ -234,12 +225,12 @@ export default function DemoPage() {
             body: 'Fourteen phases from PRD to close — every artifact written to docs/vectalon/ in your repo, visible in version control.',
           },
           {
-            title: 'The self-healing loop',
-            body: 'A failing gate feeds its own failure facts back into implementation. The workflow fixes itself, bounded, until it passes.',
+            title: 'Repair attempts',
+            body: 'When a check fails, the workflow can use the error to retry. Review any failures left after the retry limit.',
           },
           {
-            title: 'The control plane',
-            body: 'Intel first, score to measure, fix to repair, mode to control where it runs — this workflow is the whole system in motion.',
+            title: 'Human review',
+            body: 'Compare the diff with the acceptance criteria. Check the underlying test results before approving the change.',
           },
         ].map(card => (
           <div key={card.title} className="rounded-lg border border-frame p-5 bg-surface-elevated">
@@ -249,17 +240,14 @@ export default function DemoPage() {
         ))}
       </div>
 
-      {/* The 30-minute sales demo */}
+      {/* Explore the sample run */}
       <div className="mt-16">
         <div className="flex flex-wrap items-center gap-3">
-          <h2 className="text-2xl font-bold text-fg">The 30-minute sales demo</h2>
-          <span className="badge badge-ok">● no explanation required</span>
+          <h2 className="text-2xl font-bold text-fg">Explore the sample run</h2>
+
         </div>
         <p className="mt-2 max-w-2xl text-fg-muted">
-          The feature workflow is the hero. The <span className="font-mono text-fg-secondary">vc sales-demo</span>{' '}
-          command is the meeting — five acts, run <em className="text-fg-secondary">live</em> against a real
-          React Native repository, every number real, zero model calls, and the fix act touches only a
-          sandbox. These are the real numbers from the demo app:
+          These five steps show the sample app’s output. Results depend on the repository and configuration.
         </p>
         <div className="mt-6 space-y-3">
           {SALES_ACTS.map(act => (
@@ -289,7 +277,7 @@ export default function DemoPage() {
             </div>
           ))}
         </div>
-        <div className="mt-6 overflow-hidden rounded-lg border border-frame/60" style={{ background: 'rgb(28 20 14)' }}>
+        <div className="mt-6 overflow-hidden rounded-lg border border-frame/60" style={{ background: 'rgb(var(--term))' }}>
           <div className="border-t border-term-frame/60 px-5 py-5">
             <TerminalLine>
               <span className="text-term-ink/50">$</span>{' '}

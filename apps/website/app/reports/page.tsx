@@ -28,9 +28,7 @@ export default function ReportsPage() {
           <span className="badge badge-warn">○ experimental samples</span>
           <AgentOrb state="composing" size={20} label="Reports generated" />
         </div>
-        <h1 className="text-4xl font-bold text-slate-50 sm:text-5xl">
-          Generated documents — <span className="text-brand">no filler</span>
-        </h1>
+        <h1 className="text-4xl font-bold text-slate-50 sm:text-5xl">Sample engineering reports</h1>
         <p className="mx-auto mt-4 max-w-2xl text-slate-400">
           Experimental report commands can write a report to{' '}
           <span className="font-mono text-slate-300">docs/vectalon/</span> in your project. Below

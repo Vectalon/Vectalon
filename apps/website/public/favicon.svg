@@ -1,16 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 220 240" fill="none">
-<rect width="220" height="240" rx="40" fill="#1A120E"/>
-<path d="M35 58L75 76L110 190" stroke="url(#fg1)" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M185 58L145 76L110 190" stroke="url(#fg2)" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
-<circle cx="55" cy="112" r="8" fill="#E35336"/>
-<circle cx="165" cy="112" r="8" fill="#A0522D"/>
-<circle cx="110" cy="84" r="7" fill="#F4A460"/>
-<defs>
-<linearGradient id="fg1" x1="30" y1="60" x2="110" y2="200" gradientUnits="userSpaceOnUse">
-<stop stop-color="#E35336"/><stop offset="1" stop-color="#F4A460"/>
-</linearGradient>
-<linearGradient id="fg2" x1="190" y1="60" x2="110" y2="200" gradientUnits="userSpaceOnUse">
-<stop stop-color="#A0522D"/><stop offset="1" stop-color="#F4A460"/>
-</linearGradient>
-</defs>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32"><title>Vectalon</title><style>@media(prefers-color-scheme:dark){rect{fill:#96b8ff}g{stroke:#0d172b}}</style><rect width="32" height="32" rx="7" fill="#2448c8"/><g transform="translate(4 4) scale(.75)" stroke="#fff"><path d="M3 5 16 28 29 5H19L13 16" fill="none" stroke-width="4" stroke-linejoin="round"/></g></svg>

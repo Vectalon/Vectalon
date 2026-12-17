@@ -5,18 +5,6 @@ import Link from 'next/link'
 import { usePathname, useRouter } from 'next/navigation'
 import { NAV } from '../lib/nav'
 
-const PRODUCTS = [
-  { slug: 'react-native', name: 'React Native', status: 'live' },
-  { slug: 'ios', name: 'iOS', status: 'soon' },
-  { slug: 'android', name: 'Android', status: 'soon' },
-  { slug: 'flutter', name: 'Flutter', status: 'soon' },
-]
-
-/**
- * Mobile navigation (below lg). A tmux-styled dropdown with the product
- * links and pages — the desktop nav is hidden on small screens, so this is
- * the only way in. Closes on link click, outside click, Esc, or route change.
- */
 export function MobileMenu() {
   const [open, setOpen] = useState(false)
   const ref = useRef<HTMLDivElement>(null)
@@ -78,26 +66,6 @@ export function MobileMenu() {
           role="menu"
           className="menu-pop w-72 rounded-[3px] border border-ink-700 bg-ink-800 p-1.5 shadow-2xl shadow-black/60"
         >
-          <div className="px-2 pb-1 pt-1.5 font-mono text-[10px] uppercase tracking-wider text-slate-500">
-            products
-          </div>
-          {PRODUCTS.map(p => (
-            <Link
-              key={p.slug}
-              href={`/sdk/${p.slug}`}
-              role="menuitem"
-              onClick={(e) => { e.preventDefault(); navigate(`/sdk/${p.slug}`) }}
-              className="flex items-center justify-between rounded-[3px] px-2.5 py-2 transition hover:bg-ink-700/60 [touch-action:manipulation]"
-            >
-              <span className="font-mono text-sm text-slate-50">{p.name}</span>
-              <span className={p.status === 'live' ? 'text-emerald-500' : 'text-slate-600'}>
-                {p.status === 'live' ? '● live' : '○ soon'}
-              </span>
-            </Link>
-          ))}
-          <div className="mt-1.5 border-t border-ink-700/60 px-2 pb-1 pt-1.5 font-mono text-[10px] uppercase tracking-wider text-slate-500">
-            pages
-          </div>
           {NAV.map(item => (
             <Link
               key={item.href}

@@ -291,7 +291,7 @@ export default function ChangelogPage() {
   return (
     <div className="mx-auto max-w-3xl px-4 py-16">
       <div className="mb-10">
-        <h1 className="text-4xl font-bold text-fg">Changelog</h1>
+        <h1 className="text-4xl font-bold text-fg">React Native release notes</h1>
         <p className="mt-3 text-fg-muted">
           Selected historical notes for <span className="font-mono text-brand">@vectalon-dev/rn</span> through v0.19.2.
         </p>

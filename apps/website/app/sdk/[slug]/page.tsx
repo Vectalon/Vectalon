@@ -40,7 +40,7 @@ const SDK_DATA: Record<string, SdkData> = {
   ios: {
     name: 'iOS',
     status: 'soon',
-    statusLabel: 'In development',
+    statusLabel: 'Planned SDK · Waitlist only',
     tagline: 'Swift + SwiftUI harness — Figma-accurate codegen, safe-area linting, Xcode healing.',
     description:
       'The iOS harness brings the same living knowledge base and MCP agent to Swift. Design-accurate SwiftUI codegen, Auto Layout and safe-area linting, Xcode build healing, and VoiceOver verification — with the simulator control loop from the CLI.',
@@ -58,7 +58,7 @@ const SDK_DATA: Record<string, SdkData> = {
   android: {
     name: 'Android',
     status: 'soon',
-    statusLabel: 'In development',
+    statusLabel: 'Planned SDK · Waitlist only',
     tagline: 'Kotlin + Compose harness — Gradle health, manifest linting, emulator control.',
     description:
       'The Android harness applies the Vectalon loop to Kotlin and Jetpack Compose: manifest and permission linting, Gradle/AGP upgrade mapping, emulator control, TalkBack verification, and deterministic native-module scaffolding.',
@@ -76,7 +76,7 @@ const SDK_DATA: Record<string, SdkData> = {
   flutter: {
     name: 'Flutter',
     status: 'soon',
-    statusLabel: 'In development',
+    statusLabel: 'Planned SDK · Waitlist only',
     tagline: 'Dart + Widget harness — pub.dev health, widget-test generation, golden checks.',
     description:
       'The Flutter harness brings the Vectalon loop to Dart: pub.dev dependency health with swap candidates, widget-test generation from acceptance criteria, golden-file visual checks, and hot-reload-safe refactor suggestions.',
@@ -109,7 +109,7 @@ export default async function SdkPage(props: { params: Promise<{ slug: string }>
     <div className="mx-auto max-w-6xl px-4 py-16">
       {/* Hero */}
       <section className="text-center">
-        <div className="mx-auto mb-5 flex w-fit items-center gap-2">
+        <div className="mx-auto mb-5 flex w-fit flex-wrap justify-center items-center gap-2">
           <span className="chip font-mono">
             vectalon<span className="text-brand">/</span>
             {params.slug}
@@ -148,7 +148,7 @@ export default async function SdkPage(props: { params: Promise<{ slug: string }>
 
       {/* Features */}
       <section className="mt-20">
-        <h2 className="text-center text-2xl font-bold text-slate-50">What it does</h2>
+        <h2 className="text-center text-2xl font-bold text-slate-50">{sdk.status === 'live' ? 'Tools and availability' : 'Proposed capabilities'}</h2>
         <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {sdk.features.map(f => (
             <div key={f.title} className="card transition hover:-translate-y-0.5 hover:border-brand/50">
@@ -159,7 +159,7 @@ export default async function SdkPage(props: { params: Promise<{ slug: string }>
         </div>
       </section>
 
-      {/* Pricing mini */}
+      {sdk.status === 'live' && (
       <section className="mt-20">
         <h2 className="text-center text-2xl font-bold text-slate-50">Pricing</h2>
         <p className="mx-auto mt-2 max-w-xl text-center text-sm text-slate-400">
@@ -191,8 +191,7 @@ export default async function SdkPage(props: { params: Promise<{ slug: string }>
               $49<span className="text-sm font-normal text-slate-500">/dev/mo</span>
             </div>
             <p className="mt-2 flex-1 text-sm text-slate-400">
-              Everything in Individual + Team Brain, shared policies, PR review,
-              CI, shared knowledge, dashboards.
+              Team access for React Native. The planned cross-repository GitHub check is separate.
             </p>
             {teamUrl ? (
               <a href={teamUrl} target="_blank" rel="noreferrer" className="btn-primary mt-6 w-full">
@@ -206,6 +205,7 @@ export default async function SdkPage(props: { params: Promise<{ slug: string }>
           </div>
         </div>
       </section>
+      )}
     </div>
   )
 }

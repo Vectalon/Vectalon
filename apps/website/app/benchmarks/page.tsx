@@ -10,7 +10,7 @@ export default function BenchmarksPage() {
     <div className="mx-auto max-w-5xl px-4 py-16">
       <header>
         <span className="chip font-mono">React Native / Expo · development evidence</span>
-        <h1 className="mt-5 text-4xl font-bold text-slate-50 sm:text-5xl">What Vectalon has proved so far</h1>
+        <h1 className="mt-5 text-4xl font-bold text-slate-50 sm:text-5xl">Benchmark evidence</h1>
         <p className="mt-4 max-w-3xl text-slate-300">
           Our goal is to help your chosen model complete more verified engineering tasks in your app.
           We publish both passes and misses from same-model development checks. A promising review

@@ -4,7 +4,7 @@ export default function TrialPage() {
   return (
     <div className="mx-auto max-w-xl px-4 py-20">
       <div className="mb-8 text-center">
-        <h1 className="text-4xl font-bold text-slate-50">Start your 14-day Pro trial</h1>
+        <h1 className="text-4xl font-bold text-slate-50">Try React Native Pro for 14 days</h1>
         <p className="mt-3 text-slate-400">No credit card and no repository access. Verify your identity with GitHub directly from the Vectalon CLI.</p>
       </div>
       <div className="card space-y-5">
@@ -17,7 +17,7 @@ export default function TrialPage() {
           <li>Enter the one-time code and approve sign-in.</li>
           <li>The CLI securely stores your signed Pro trial credential.</li>
         </ol>
-        <p className="text-xs text-slate-500">Vectalon verifies your stable GitHub account ID to enforce one trial per person. Your username is display-only; repository scopes and a payment card are not requested. You can request an export or deletion at <a className="text-brand hover:underline" href="mailto:privacy@vectalon.in">privacy@vectalon.in</a>.</p>
+        <p className="text-xs text-slate-500">Vectalon verifies your stable GitHub account ID to enforce one trial per account. Your username is display-only; repository scopes and a payment card are not requested. You can request an export or deletion at <a className="text-brand hover:underline" href="mailto:privacy@vectalon.in">privacy@vectalon.in</a>. Read the <a className="underline" href="/legal/privacy.html">privacy policy</a> and <a className="underline" href="/legal/terms.html">terms</a>.</p>
       </div>
       <div className="mt-6 text-center text-xs text-slate-500">
         Already have a license? <Link href="/pricing" className="text-brand hover:underline">See pricing</Link> — <Link href="/docs" className="text-brand hover:underline">Read the docs</Link>

@@ -3,17 +3,11 @@
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { NAV } from '../lib/nav'
-import { ProductsMenu } from './ProductsMenu'
 
-/**
- * Desktop header navigation (lg+). Marks the current route with the tmux
- * active segment so the user always knows where they are.
- */
 export function SiteNav() {
   const pathname = usePathname()
   return (
     <nav className="site-nav hidden items-stretch lg:flex" aria-label="Primary">
-      <ProductsMenu />
       {NAV.map(item => (
         <Link
           key={item.href}

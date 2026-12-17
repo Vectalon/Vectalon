@@ -5,14 +5,13 @@ import Link from 'next/link'
 import { SiteNav } from '../components/SiteNav'
 import { MobileMenu } from '../components/MobileMenu'
 import { ThemeToggle } from '../components/ThemeToggle'
-import { GlobalParticles } from '../components/GlobalParticles'
-import { PRODUCT_MANIFEST } from '../lib/product-manifest'
+import './studio.css'
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-sans', display: 'swap', weight: ['400', '500', '600', '700'] })
 const mono = JetBrains_Mono({ subsets: ['latin'], variable: '--font-mono', display: 'swap' })
 
 export const metadata: Metadata = {
-  icons: { icon: '/favicon.svg', apple: '/favicon.svg' },
+  icons: { icon: [{ url: '/assets/favicon-32.png', sizes: '32x32' }, { url: '/favicon.svg', type: 'image/svg+xml', sizes: 'any' }], apple: '/assets/apple-touch-icon.png' },
   title: 'Vectalon — AI-assisted development and code review',
   description:
     'Explore local React Native and Expo checks and the planned GitHub workflow for reviewing AI-assisted changes across repositories.',
@@ -155,103 +154,37 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script dangerouslySetInnerHTML={{ __html: revealObserver }} />
       </head>
       <body className="flex min-h-screen flex-col">
-        <GlobalParticles />
         <a
           href="#main"
           className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-brand focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-on-brand"
         >
           Skip to content
         </a>
-        {/* Header */}
-        <header className="sticky top-0 z-40">
-          <div className="statusline">
-            <div className="mx-auto flex h-14 w-full max-w-6xl items-stretch justify-between">
-              <div className="flex items-stretch">
-                <Link
-                  href="/"
-                  className="seg !px-5 font-bold tracking-tight text-fg hover:!text-brand"
-                >
-                  {/* Vectalon logo mark */}
-                  <svg width="22" height="24" viewBox="0 0 220 240" fill="none" className="shrink-0">
-                    <path d="M25 48L70 70L110 195" stroke="url(#lg-terra)" strokeWidth="12" strokeLinecap="round" strokeLinejoin="round"/>
-                    <path d="M195 48L150 70L110 195" stroke="url(#lg-sienna)" strokeWidth="12" strokeLinecap="round" strokeLinejoin="round"/>
-                    <path d="M55 112L110 195L165 112" stroke="#D4845C" strokeOpacity="0.9" strokeWidth="4" strokeLinecap="round"/>
-                    <path d="M110 84V195" stroke="#C07040" strokeWidth="4" strokeLinecap="round"/>
-                    <circle cx="55" cy="112" r="9" fill="#E35336"/>
-                    <circle cx="165" cy="112" r="9" fill="#A0522D"/>
-                    <circle cx="110" cy="84" r="8" fill="#F4A460"/>
-                    <circle cx="110" cy="195" r="11" fill="#F4A460" stroke="#F0D4B8" strokeWidth="3"/>
-                    <path d="M110 28L122 52H98L110 28Z" fill="#E8A878"/>
-                    <defs>
-                      <linearGradient id="lg-terra" x1="20" y1="50" x2="110" y2="205" gradientUnits="userSpaceOnUse">
-                        <stop stopColor="#E35336"/><stop offset="1" stopColor="#F4A460"/>
-                      </linearGradient>
-                      <linearGradient id="lg-sienna" x1="200" y1="50" x2="110" y2="205" gradientUnits="userSpaceOnUse">
-                        <stop stopColor="#A0522D"/><stop offset="1" stopColor="#F4A460"/>
-                      </linearGradient>
-                    </defs>
-                  </svg>
-                  Vectalon
-                </Link>
-                <SiteNav />
-              </div>
-              <div className="flex items-stretch">
-                <div className="seg hidden items-center gap-1.5 text-xs text-fg-dim md:flex">
-                  <span className="text-brand">●</span>
-                  <span className="hidden lg:inline">v{PRODUCT_MANIFEST.packages.reactNative.version}</span>
-                </div>
-                <MobileMenu />
-                <ThemeToggle />
-                <Link
-                  href="/trial"
-                  className="flex items-center bg-brand px-5 text-[13px] font-semibold text-on-brand transition hover:bg-brand-strong"
-                >
-                  Get started
-                </Link>
-              </div>
-            </div>
+        <header className="mast">
+          <div>
+            <Link href="/" className="wordmark">
+              <span aria-hidden="true" className="brand-symbol" />Vectalon
+            </Link>
+            <SiteNav />
+            <div className="tools"><ThemeToggle /><MobileMenu /><Link className="btn-primary" href="/trial">Start trial</Link></div>
           </div>
         </header>
         <main id="main" className="flex-1">{children}</main>
-        {/* Footer */}
-        <footer className="border-t border-frame/70 font-sans">
-          <div className="mx-auto flex max-w-6xl flex-col gap-4 px-5 py-10 text-[13px] text-fg-muted sm:flex-row sm:items-center sm:justify-between">
-            <div className="flex items-center gap-3">
-              <svg width="18" height="20" viewBox="0 0 220 240" fill="none" className="shrink-0 opacity-60">
-                <path d="M25 48L70 70L110 195" stroke="url(#fl-terra)" strokeWidth="12" strokeLinecap="round" strokeLinejoin="round"/>
-                <path d="M195 48L150 70L110 195" stroke="url(#fl-sienna)" strokeWidth="12" strokeLinecap="round" strokeLinejoin="round"/>
-                <circle cx="110" cy="84" r="8" fill="#F4A460"/>
-                <defs>
-                  <linearGradient id="fl-terra" x1="20" y1="50" x2="110" y2="205" gradientUnits="userSpaceOnUse">
-                    <stop stopColor="#E35336"/><stop offset="1" stopColor="#F4A460"/>
-                  </linearGradient>
-                  <linearGradient id="fl-sienna" x1="200" y1="50" x2="110" y2="205" gradientUnits="userSpaceOnUse">
-                    <stop stopColor="#A0522D"/><stop offset="1" stopColor="#F4A460"/>
-                  </linearGradient>
-                </defs>
-              </svg>
-              <span>Vectalon — Different AI agents. One engineering standard.</span>
-            </div>
-            <div className="flex flex-wrap gap-x-6 gap-y-2">
-              <Link href="/sdk/react-native" className="transition hover:text-brand">react-native</Link>
-              <Link href="/sdk/ios" className="transition hover:text-brand">ios</Link>
-              <Link href="/sdk/android" className="transition hover:text-brand">android</Link>
-              <Link href="/sdk/flutter" className="transition hover:text-brand">flutter</Link>
-            </div>
-            <div className="flex gap-6">
-              <a href="mailto:support@vectalon.in" className="transition hover:text-brand">support@vectalon.in</a>
-              <Link href="/pricing" className="transition hover:text-brand">pricing</Link>
-              <Link href="/docs" className="transition hover:text-brand">docs</Link>
-              <a href="/legal/privacy.html" className="transition hover:text-brand">privacy</a>
-              <a href="/legal/terms.html" className="transition hover:text-brand">terms</a>
-              <a href="/legal/refunds.html" className="transition hover:text-brand">refunds</a>
-            </div>
-          </div>
-          <div className="border-t border-frame/50">
-            <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-3 font-mono text-[11px] text-fg-dim">
-              <span>vectalon — an engineering control plane that understands, upgrades, and validates your code</span>
-              <span className="hidden sm:inline">[ exit ]</span>
-            </div>
+        <footer className="sitemap">
+          <div>
+            <div><Link className="wordmark" href="/">Vectalon</Link><a href="mailto:support@vectalon.in">support@vectalon.in</a></div>
+            {[
+              ['Product', ['/demo', 'Workflow'], ['/sdk/react-native', 'React Native'], ['/pricing', 'Pricing'], ['/trial', 'Trial']],
+              ['Developers', ['/docs', 'Documentation'], ['/agents', 'Commands'], ['/reports', 'Reports'], ['/changelog', 'Changelog']],
+              ['Evidence', ['/benchmarks', 'Benchmarks'], ['/outcomes', 'Outcome ledger'], ['https://github.com/Vectalon/Vectalon', 'GitHub']],
+              ['Planned SDKs', ['/sdk/ios', 'iOS'], ['/sdk/android', 'Android'], ['/sdk/flutter', 'Flutter']],
+              ['Legal', ['/legal', 'Policy center'], ['/legal/privacy.html', 'Privacy'], ['/legal/terms.html', 'Terms'], ['/legal/refunds.html', 'Refunds']],
+            ].map(([heading, ...links]) => (
+              <div key={String(heading)}>
+                <strong>{heading}</strong>
+                {links.map(([href, label]) => <Link key={href} href={href}>{label}</Link>)}
+              </div>
+            ))}
           </div>
         </footer>
       </body>

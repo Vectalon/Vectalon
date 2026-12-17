@@ -82,9 +82,7 @@ export default async function AgentsPage(props: { searchParams: Promise<{ repo?:
             {repo.status === 'live' ? '● live' : '○ in development'}
           </span>
         </div>
-        <h1 className="text-4xl font-bold text-slate-50 sm:text-5xl">
-          Deterministic command catalog — <span className="text-brand">experimental preview</span>
-        </h1>
+        <h1 className="text-4xl font-bold text-slate-50 sm:text-5xl">React Native commands</h1>
         <p className="mx-auto mt-4 max-w-2xl text-slate-400">
           These registered commands preview review, diagnose, and validate surfaces. The analysis
           capability is experimental and requires opt-in; results need human review. Zero-model
@@ -181,26 +179,6 @@ export default async function AgentsPage(props: { searchParams: Promise<{ repo?:
             </div>
           </div>
         )}
-      </div>
-
-      {/* Bottom strip */}
-      <div className="statusline mt-6 !border-0">
-        <div className="seg !block !px-6 !py-4 text-center">
-          <div className="font-display text-2xl font-bold text-brand">44</div>
-          <div className="mt-1 font-mono text-[10px] uppercase tracking-wider text-slate-500">agents in the RN harness</div>
-        </div>
-        <div className="seg !block !px-6 !py-4 text-center">
-          <div className="font-display text-2xl font-bold text-brand">5</div>
-          <div className="mt-1 font-mono text-[10px] uppercase tracking-wider text-slate-500">phases</div>
-        </div>
-        <div className="seg !block !px-6 !py-4 text-center">
-          <div className="font-display text-2xl font-bold text-brand">0</div>
-          <div className="mt-1 font-mono text-[10px] uppercase tracking-wider text-slate-500">model calls</div>
-        </div>
-        <div className="seg !block !px-6 !py-4 text-center">
-          <div className="font-display text-2xl font-bold text-brand">$0</div>
-          <div className="mt-1 font-mono text-[10px] uppercase tracking-wider text-slate-500">catalog price; opt-in still required</div>
-        </div>
       </div>
 
       <div className="mt-6 flex flex-col items-center gap-2">

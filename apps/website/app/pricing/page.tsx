@@ -114,15 +114,9 @@ export default function PricingPage() {
             vectalon pricing — <span className="text-brand">three plans</span> — free means free
           </span>
         </div>
-        <h1 className="text-4xl font-bold text-slate-50">Pricing</h1>
+        <h1 className="text-4xl font-bold text-slate-50">React Native plans</h1>
         <p className="mx-auto mt-4 max-w-2xl text-slate-400">
-          Individual for developers and Team for organizations. The free tier is genuinely useful;
-          trials are one GitHub login, no card.
-        </p>
-        <p className="mx-auto mt-2 max-w-2xl font-mono text-xs text-slate-500">
-          we're optimizing for the <span className="text-brand">first 5 paying teams</span> — not
-          for pricing page psychology. A paid license does not make experimental capabilities production-ready.{' '}
-          <span className="text-brand">$</span> vectalon plan shows your current plan
+          Choose access for yourself or your team. Trials require GitHub sign-in and no payment card. Experimental features remain opt-in. The planned GitHub check is outside these plans. Review the <a className="underline" href="/legal/terms.html">terms</a> and <a className="underline" href="/legal/refunds.html">cancellation and refund policy</a> before buying.
         </p>
       </div>
 
