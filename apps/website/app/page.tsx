@@ -30,7 +30,7 @@ const FEATURES: Array<{ title: string; body: string; icon: FeatureIconName }> = 
     icon: 'brain',
   },
   {
-    title: 'Always-current model',
+    title: 'Optional ecosystem updates',
     body: 'Experimental web-intel inputs can augment a configured model. They depend on network sources and are not evidence of future-release knowledge.',
     icon: 'broadcast',
   },
@@ -68,8 +68,8 @@ const FAQ: Array<{ q: string; a: string }> = [
     a: 'Model-driven workflows require a configured provider. The catalog tracks 44 deterministic command registrations, but broad analysis and report commands are experimental. Some commands make zero model calls; network and credential requirements depend on the command and configuration.',
   },
   {
-    q: 'Do the deterministic agents go stale?',
-    a: 'No. Every run reads the project as it is right now. Source files, git history, CI config, and telemetry exports are scanned at run time. The ecosystem knowledge auto-refreshes hourly under vectalon serve.',
+    q: 'How current is the project context?',
+    a: 'Run local checks again after changing your files. Experimental ecosystem updates depend on configuration and network access.',
   },
   {
     q: 'Which platforms are supported?',
@@ -77,7 +77,7 @@ const FAQ: Array<{ q: string; a: string }> = [
   },
   {
     q: 'How is it different from other AI coding tools?',
-    a: `It isn't an AI coding assistant. It is an engineering control plane. Give Vectalon a React Native repository and it continuously understands, reviews, diagnoses, upgrades, and validates it. Deterministic and compile-checked.`,
+    a: `Vectalon gives your agent React Native project context and local checks. The planned GitHub pilot would bring CI evidence and missing approvals into one review.`,
   },
   {
     q: 'What does it cost?',
@@ -254,7 +254,13 @@ export default async function Home() {
 
             {/* Tagline — lighter, arrives after wordmark */}
             <p className="mx-auto mt-4 max-w-xl text-lg text-slate-400 sm:text-xl">
-              Adaptive AI harness for developers
+              Different AI agents. One engineering standard.
+            </p>
+            <p className="mx-auto mt-3 max-w-xl text-slate-400">
+              Start with local React Native and Expo checks. We’re building a shared process for teams to review AI-assisted changes across repositories.
+            </p>
+            <p className="mt-4">
+              <a href="#pr-readiness" className="text-brand hover:underline">Explore the planned GitHub pilot ↓</a>
             </p>
 
             {/* Value props — staggered within the stagger */}
@@ -263,7 +269,7 @@ export default async function Home() {
                 { icon: '◈', label: 'Local-first', color: 'text-teal-300' },
                 { icon: '◎', label: 'Project-aware', color: 'text-cyan-300' },
                 { icon: '◆', label: 'Deterministic', color: 'text-teal-400' },
-                { icon: '▣', label: 'Control plane', color: 'text-violet-400' },
+                { icon: '▣', label: 'Human review', color: 'text-violet-400' },
               ].map(v => (
                 <span key={v.label} className="hero-pill flex items-center gap-2 rounded-xl border px-4 py-2.5 text-sm text-slate-300">
                   <span className="text-brand">{v.icon}</span>
@@ -397,10 +403,34 @@ export default async function Home() {
         </div>
       </section>
 
+      <section id="pr-readiness" className="border-t border-ink-700/70 py-16">
+        <div className="mx-auto max-w-6xl px-5">
+          <p className="text-sm font-semibold text-brand">Planned GitHub pilot · Advisory only</p>
+          <h2 className="mt-3 text-3xl font-bold text-slate-50 sm:text-4xl">Is this change ready to merge?</h2>
+          <p className="mt-4 max-w-3xl text-slate-400">
+            Your organization sets the minimum. Each repository names its checks and owners.
+            The first pilot will pair a React Native app with a TypeScript backend. Here’s how a reviewer could check an API change.
+          </p>
+          <ol className="mt-8 grid gap-5 md:grid-cols-3">
+            {[
+              ['01 · Issue and acceptance criteria', 'Add a display name to user profiles. Older mobile clients must still load profiles.'],
+              ['02 · Plan and change', 'Keep the existing name field and add an optional display name. Link the API diff to that decision.'],
+              ['03 · CI and human review', 'Example status — waiting for API owner approval. Compatibility tests passed on the latest commit. A new commit needs fresh evidence.'],
+            ].map(([title, body]) => (
+              <li key={title} className="card">
+                <h3 className="font-semibold text-slate-50">{title}</h3>
+                <p className="mt-3 text-sm leading-relaxed text-slate-400">{body}</p>
+              </li>
+            ))}
+          </ol>
+          <p className="mt-6 text-slate-400">The check would link CI results to the exact commit and flag missing evidence. Agents can propose changes. Reviewers decide whether to merge.</p>
+        </div>
+      </section>
+
       {/* Platform strip */}
       <section className="border-t border-ink-700/70">
         <div className="mx-auto flex max-w-6xl flex-col gap-3 px-5 py-5 font-sans md:flex-row md:items-center md:justify-between">
-          <span className="text-xs text-slate-500">one harness, four platforms</span>
+          <span className="text-xs text-slate-500">SDK availability</span>
           <div className="flex flex-wrap gap-2">
             {SDK_CHIPS.map(sdk => (
               <Link
@@ -527,8 +557,7 @@ export default async function Home() {
           <div className="max-w-2xl">
             <h2 className="text-3xl font-bold text-slate-50 sm:text-4xl">What it does for you</h2>
             <p className="mt-4 text-lg text-slate-400">
-              One harness for the whole loop (context, generation, verification, upgrade)
-              with the model and knowledge base maintained by Vectalon, not you.
+              Explore React Native tools. Availability and verification vary by capability.
             </p>
           </div>
           <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -611,10 +640,9 @@ export default async function Home() {
         <div className="mx-auto max-w-6xl px-5">
           <div className="grid items-start gap-12 lg:grid-cols-2">
             <div className="reveal">
-              <h2 className="text-3xl font-bold text-slate-50 sm:text-4xl">The model is never stale</h2>
+              <h2 className="text-3xl font-bold text-slate-50 sm:text-4xl">React Native ecosystem updates</h2>
               <p className="mt-5 text-lg leading-relaxed text-slate-400">
-                Vectalon refreshes its own web intel every hour under serve and inlines the
-                headlines into every model system prompt. If the ecosystem ships it, the model knows it.
+                Experimental web intel can add recent headlines to model context. Coverage depends on available sources.
               </p>
               <Link href="/changelog" className="mt-7 inline-block text-sm text-brand hover:underline">
                 See what shipped in v{PRODUCT_MANIFEST.packages.reactNative.version} →

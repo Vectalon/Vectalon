@@ -1,14 +1,24 @@
 # Vectalon: step-by-step product and launch plan
 
-Product goal: an adaptive engineering harness that measurably reduces the effort needed to complete verified development tasks, starting with React Native, expanding across mobile, then into other development ecosystems. The first release milestone is a sellable **React Native beta**, not universal SDK or model support. This checklist replaces the old per-step release plans. A green unit test or a merged PR is not proof of a working purchase or launch.
+**Different AI agents. One engineering standard.**
+
+Vectalon is building a shared software development lifecycle (SDLC) for teams using AI agents. The first planned GitHub pilot will show reviewers what was requested, why the change was made, which checks ran and what still needs approval on the exact commit under review.
 
 Core owns reusable contracts, entitlement policy, and harness primitives. Vectalon owns the RN package, adapters, website, checkout/webhook ingress, and deployed `vectalon.in/admin` routes. Admin owns canonical lifecycle/operator policy, migrations, trials, and private projections; the website executes an explicitly pinned copy of that server-only source in-process. Do not create a second writer or duplicate admin deployment.
 
 ## Product direction and expansion gates — agreed 2026-10-14
 
+### First pilot — PR readiness, proposed 2026-12-17
+
+Issue → acceptance criteria → plan and rationale → change → CI evidence → human review. An engineering lead sets the minimum. Each repository maps requirements to commands and owners and can add stricter rules. A docs typo can take a lightweight path. An API change needs compatibility tests and owner approval. Agents can propose work. Only trusted CI and human reviewers supply verification and approval respectively. Show failed, skipped, missing and stale evidence separately. A new head SHA invalidates prior readiness.
+
+Core owns shared policy and evidence contracts for the planned PR readiness pilot. Vectalon owns repository discovery, stack checks and GitHub reporting. Admin handles licensing and operations. PR outcomes do not change customer grants. Reuse RN workflow execution and local state. Testing a backend CI command does not qualify a backend SDK.
+
+Start internally with one GitHub organization, one RN/Expo app and one TypeScript backend. Offer one fixed-fee pilot after internal validation. Compare reviewer time and the share of PRs returned for missing checks against similar changes before adoption. Track incorrect readiness decisions before considering required checks. Look for paid continuation and a request to add a repo.
+
 ### Product principle — every SDK, agreed 2026-10-20
 
-**Make the customer's chosen supported model measurably more effective at developing their app.** Product positioning: **Your model. Your app. Stack expertise built into the workflow.** Start with React Native/Expo; every future SDK must follow this same principle and earn its own evidence.
+**Make the customer's chosen supported model measurably more effective at developing their app.** This SDK goal supports the shared review process. Start with React Native/Expo; every future SDK must follow this same principle and earn its own evidence.
 
 Vectalon supplies approved project knowledge, stack-specific guidance, scoped tools, guardrails, verification and bounded repair. This improves the working environment around a model; it does not inherently change its weights or guarantee expertise. Never promise “any model becomes a master”, perfect code, or universal training. Model choice remains with the customer: disclose incompatibility and failed qualification, recommend alternatives with evidence, and never silently substitute a stronger model to claim improvement.
 
@@ -85,9 +95,7 @@ Source anchors: [catalog](../../packages/rn/src/capabilities/catalog.json), [CLI
 
 ## What we sell, and what we do not
 
-Brand: **Adaptive AI harness for developers.** Initial supported SDK scope: React Native/Expo. Additional languages are a roadmap, not included working SDKs.
-
-Proposed first audience: individual RN/Expo developers and small teams with existing apps, inconsistent agent output, and project-specific conventions. The value to demonstrate is less time gathering context, fewer convention violations, and reviewable engineering output—not another model or a guarantee of correct code.
+The planned pilot targets engineering leads managing multiple repositories. The RN beta targets individual RN/Expo developers and small teams with existing apps, inconsistent agent output, and project-specific conventions. The value to demonstrate is less time gathering context, fewer convention violations, and reviewable engineering output—not another model or a guarantee of correct code.
 
 The first customer journey is: install the published CLI, inspect an existing app, load approved project context, execute one supported workflow, review changes and diagnostics, and run the app's checks. Demonstrate why Vectalon improves the same task over the same model without Vectalon. Report time, accepted changes, failures, and resource cost; do not invent improvement percentages.
 
@@ -424,6 +432,10 @@ Bhishak owns the release decision. Each checked item needs an artifact or report
 - [ ] Expand promotion only after canary findings are resolved and repeated successfully. Review customer outcomes after the first week. GA and supported training integrations require separate evidence, not merely more commands.
 
 ## Next action and audit boundary
+
+**2026-12-17 — next implementation.** Produce an advisory GitHub check on an internal RN PR. Show the issue, criteria, decision, head SHA, linked CI runs and missing owner review. Test a docs change, a failing contract check and a new commit after a pass. Then apply the same minimum to the TypeScript repo. This positioning update does not deliver the check or establish launch readiness.
+
+### Earlier RN qualification record
 
 Fresh local-Qwen outcome (2026-10-29, [source-free record](evidence/fresh-qwen-3b-notifications-2026-10-29.json)): the pinned 3B model completed one real task-only/Vectalon-guided pair on a new notification-refresh fix. **0/1 versus 0/1** passed app checks. Both parsed a scoped file but referenced `prev` outside a state updater, so TypeScript failed with TS2304 and app tests failed; both also scored 17/18 tested guardrails. The guided request used 2,605 input tokens versus 1,611 for task-only, yet did not correct the same defect. Four planned repetitions remain not-run. This is negative public development evidence, not proof the product can improve this model, and not the promised official-Expo-tools or five-task go/no-go comparison. Next: focus on verified repair/feedback for this measurable failure, then evaluate fresh feature/fix/review tasks with native candidate checks and a real Expo-tool baseline; do not sell a model-improvement claim from this result. Core/Admin/grants unchanged; no release.
 

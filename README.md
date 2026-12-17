@@ -1,12 +1,10 @@
 # Vectalon
 
-**Your model. Your app. Stack expertise built into the workflow.**
+**Different AI agents. One engineering standard.**
 
-Vectalon's goal is to make your chosen supported model measurably more effective
-at developing your app, starting with React Native/Expo. Project context, guidance,
-guardrails and verification are not universal model training or guaranteed expertise.
-Task improvement is still being qualified; future SDKs must independently meet the
-same [product principle and release gates](docs/release-roadmap/README.md#product-principle--every-sdk-agreed-2026-10-20).
+Vectalon is building a shared software development lifecycle (SDLC) for teams using AI agents. The first planned GitHub pilot will show reviewers what was requested, why the change was made, which checks ran and what still needs approval on the exact commit under review.
+
+Available today for React Native/Expo — project context, local checks and experimental model workflows. Cross-repo PR checks are planned. Each SDK must earn its own [model improvement evidence](docs/release-roadmap/README.md).
 
 Current RN release: <!-- product-fact:rn-version -->0.22.5<!-- /product-fact --> ·
 benchmark scenarios: <!-- product-fact:benchmark-scenarios -->43<!-- /product-fact --> ·

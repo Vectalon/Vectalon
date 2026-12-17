@@ -7,20 +7,6 @@ export type HeroVariant = 'a' | 'b'
 const STORAGE_KEY = 'vectalon-hero-ab'
 const COOKIE_NAME = 'vectalon_ab'
 
-/**
- * Hero headline A/B.
- *
- * The product is defined as the AI engineering control plane for React Native
- * teams — deliberately not "an AI coding assistant". Variant B (shipped): the
- * primary value proposition — "give Vectalon a React Native repository and it
- * continuously understands, reviews, diagnoses, upgrades, and validates the
- * application." Variant A is the concise control-plane framing. Assignment is
- * a 50/50 split persisted in localStorage so each visitor stays in one
- * bucket; the bucket is also written to a `vectalon_ab` cookie and a
- * `data-ab-bucket` attribute on <html>, so the pricing-CTA click rate can be
- * measured per variant by any analytics hook. The server renders variant B by
- * default (the shipped headline); only visitors bucketed A swap on mount.
- */
 export default function HeroHeadline() {
   const [variant, setVariant] = useState<HeroVariant>('b')
 
@@ -51,8 +37,8 @@ export default function HeroHeadline() {
         data-ab-bucket={variant}
       >
         {variant === 'b'
-          ? 'Point it at your repo. Vectalon understands, reviews, and validates your code.'
-          : 'The AI engineering control plane for React Native teams'}
+          ? 'Start with your React Native app.'
+          : 'Bring project context to your coding agent.'}
         <span className="caret" />
       </h1>
       <p
@@ -61,7 +47,7 @@ export default function HeroHeadline() {
         data-ab-bucket={variant}
       >
         {variant === 'b'
-          ? 'Local-first MCP harness with deterministic commands. Model providers and support uploads are optional.'
+          ? 'Connect your agent through MCP, run local checks and review the results. Model workflows are experimental.'
           : 'Project intelligence and deterministic checks run locally; AI workflows use the provider you configure.'}
       </p>
     </>

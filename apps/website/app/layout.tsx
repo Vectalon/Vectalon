@@ -13,9 +13,9 @@ const mono = JetBrains_Mono({ subsets: ['latin'], variable: '--font-mono', displ
 
 export const metadata: Metadata = {
   icons: { icon: '/favicon.svg', apple: '/favicon.svg' },
-  title: 'Vectalon — Adaptive AI harness for developers',
+  title: 'Vectalon — AI-assisted development and code review',
   description:
-    'A local-first engineering harness for React Native. Deterministic checks run locally; AI workflows use your configured model provider.',
+    'Explore local React Native and Expo checks and the planned GitHub workflow for reviewing AI-assisted changes across repositories.',
 }
 
 const themeScript = `

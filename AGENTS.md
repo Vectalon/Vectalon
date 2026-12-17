@@ -10,6 +10,10 @@ Reduce the developer effort needed to complete verified engineering tasks with s
 
 ## Current execution order
 
+Start with the advisory GitHub pilot in the canonical roadmap. Core owns shared policy and evidence contracts for the planned PR readiness pilot. Vectalon owns repository discovery, stack checks and GitHub reporting. Admin handles licensing and operations. PR outcomes do not change customer grants.
+
+### RN qualification order
+
 1. Record initial, retry, repair and selected benchmark outcomes separately.
 2. Compare the same model on unseen tasks in one installed RN app, with and without Vectalon, under comparable budgets.
 3. Extend existing reports into a visible improvement matrix; retain failures, skips, cost/time and evidence.
