@@ -4,7 +4,8 @@ updates:
     directory: /
     schedule:
       interval: weekly
-    open-pull-requests-limit: 10
+    # Pause routine version updates; security updates use a separate limit.
+    open-pull-requests-limit: 0
     reviewers:
       - Vectalon/maintainers
     commit-message:
@@ -15,7 +16,8 @@ updates:
     directory: /
     schedule:
       interval: monthly
-    open-pull-requests-limit: 10
+    # Pause routine version updates; security updates use a separate limit.
+    open-pull-requests-limit: 0
     # actions/checkout and actions/setup-node are pinned at v4; their major
     # tags beyond that do not exist, so block blind major bumps that would
     # break every workflow (patch/minor updates are still applied).
