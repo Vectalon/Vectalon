@@ -8,6 +8,11 @@ on:
   workflow_run:
     workflows: [CI]
     types: [in_progress, completed]
+  workflow_call:
+    inputs:
+      pr:
+        required: true
+        type: string
   workflow_dispatch:
     inputs:
       pr:
@@ -16,7 +21,7 @@ on:
         type: string
 permissions: {}
 concurrency:
-  group: governance-${{ github.event.pull_request.number || (github.event.issue.pull_request && (github.event.action != 'created' || contains(github.event.comment.body, '/vectalon')) && github.event.issue.number) || github.event.workflow_run.pull_requests[0].number || github.run_id }}
+  group: governance-${{ github.event.pull_request.number || (github.event.issue.pull_request && (github.event.action != 'created' || contains(github.event.comment.body, '/vectalon')) && github.event.issue.number) || github.event.workflow_run.pull_requests[0].number || (github.event_name == 'push' && inputs.pr) || github.run_id }}
   cancel-in-progress: true
 jobs:
   evaluate:
@@ -24,6 +29,7 @@ jobs:
       github.ref == 'refs/heads/main' &&
       (github.event_name == 'pull_request_target' ||
        github.event_name == 'workflow_dispatch' ||
+       (github.event_name == 'push' && inputs.pr != '') ||
        (github.event.issue.pull_request && (github.event.action != 'created' || contains(github.event.comment.body, '/vectalon'))) ||
        (github.event.workflow_run.event == 'pull_request' && github.event.workflow_run.pull_requests[0].number))
     runs-on: ubuntu-latest
@@ -47,7 +53,7 @@ jobs:
           echo "sha=$sha" >> "$GITHUB_OUTPUT"
       - name: Install trusted evaluator without checking out the pull request
         run: |
-          pin=6cc0e5c081fbc476160505323e4e479a4fdd1c5f
+          pin=99a7ae382c73a233e6627c2fb4093b2a9eaa43f3
           git init -q
           git fetch --no-tags --depth=1 https://github.com/Vectalon/Vectalon.git "$pin"
           git checkout "$pin" -- tools/mcp
