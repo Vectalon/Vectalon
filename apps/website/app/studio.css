@@ -129,3 +129,12 @@ html:root {
 .guide p,.guide blockquote {margin:1em 0;line-height:1.75;overflow-wrap:anywhere}
 .guide blockquote {border-left:3px solid rgb(var(--brand));padding:12px 20px;background:rgb(var(--surface-deep))}
 .guide a {color:rgb(var(--brand));text-decoration:underline}
+.guide a.btn-primary {color:rgb(var(--on-brand));text-decoration:none}
+.phase-editor {min-width:0;margin-top:26px;padding-top:5px;border-top:1px solid rgb(var(--border))}
+.phase-editor legend {font-weight:650;padding-right:12px;text-transform:capitalize}
+.phase-editor > div {display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.phase-editor button {font-size:.825rem;color:rgb(var(--brand));padding:6px 8px;border-radius:5px}
+.phase-editor button:not(:disabled):hover {background:rgb(var(--surface-deep))}
+.phase-editor button:disabled {color:rgb(var(--fg-dim));opacity:.6;cursor:default}
+.phase-editor button:last-child {margin-left:auto}
+.builder a[download] {max-width:100%;overflow-wrap:anywhere}

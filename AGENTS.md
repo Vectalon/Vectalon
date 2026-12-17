@@ -13,7 +13,7 @@ Vectalon is an MCP-first platform for configurable software development lifecycl
 3. Validate trusted evidence for the exact revision before offering advisory GitHub checks. Evaluate Code Mode separately.
 4. Measure developer effort and same-model outcomes on independent tasks. Keep failure, skip, retry and repair results visible. Never silently switch models.
 
-Core owns versioned workflow, policy and evidence contracts. Vectalon owns MCP delivery, repository integrations, verification, reporting and the website. Admin owns authorized organization settings, licensing and operations. Hosted workflow configuration is planned. A workflow never confers a customer entitlement or proves a check passed. Preserve existing SDK grants, documentation and historical evidence. Pause standalone SDK expansion.
+Core owns versioned workflow, policy and evidence contracts. Vectalon owns MCP delivery, repository integrations, verification, reporting and the website. Admin owns authorized organization settings, licensing and operations. Hosted workflow configuration is planned. A workflow never confers a customer entitlement or proves a check passed. Preserve historical evidence and records. Keep retired SDK onboarding, purchase links and expansion plans out of the public workflow journey.
 
 ## Non-negotiable evidence rules
 

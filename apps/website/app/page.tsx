@@ -26,7 +26,7 @@ export default function Home() {
           <dt>Define the work</dt>
           <dd>Write acceptance criteria, plan the change and decide when the agent should ask for approval.</dd>
           <dt>Connect a compatible agent</dt>
-          <dd>Point a local MCP client at the reviewed JSON file. The agent can request one step at a time, including the instructions and expected checks.</dd>
+          <dd>Point a local MCP client at the reviewed JSON file. The agent can request one step at a time. Enable a local bookmark to resume the same task after a restart.</dd>
           <dt>Review the evidence</dt>
           <dd>Run your checks independently. Ask a reviewer to compare the diff and actual results with the original request.</dd>
         </dl>

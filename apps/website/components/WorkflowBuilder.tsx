@@ -12,13 +12,13 @@ const presets = {
   Custom: 'Project tests',
 }
 
-function MinimumDownload({ phases, checks }: { phases: string[]; checks: string[] }) {
+function MinimumDownload({ name, phases, checks }: { name: string; phases: string[]; checks: string[] }) {
   const [revision, setRevision] = useState('1')
   const [fingerprint, setFingerprint] = useState({ text: '', digest: '' })
   const number = Number(revision)
   const valid = Number.isInteger(number) && number > 0 && number <= 2147483647
   const text = JSON.stringify({
-    version: 1, revision: number, workflow: example.name, requiredPhases: phases, requiredChecks: checks,
+    version: 1, revision: number, workflow: name, requiredPhases: phases, requiredChecks: checks,
   }, null, 2) + '\n'
 
   useEffect(() => {
@@ -51,55 +51,146 @@ function MinimumDownload({ phases, checks }: { phases: string[]; checks: string[
   )
 }
 
+const defaults = Object.fromEntries([
+  ...example.steps.map(step => [step.phase, step.instruction]),
+  ['design', 'Explain design tradeoffs and compatibility risks.'],
+  ['documentation', 'Update usage examples and document limitations.'],
+  ['handoff', 'Summarize the change, outstanding risks and follow-up owners.'],
+])
+const templates = {
+  feature: example.steps.map(step => step.phase),
+  fix: ['requirements', 'plan', 'implementation', 'verification', 'review'],
+  docs: ['requirements', 'documentation', 'verification', 'review'],
+  review: ['requirements', 'verification', 'review', 'handoff'],
+}
+type Template = keyof typeof templates
+const overrides: Record<Template, Record<string, string>> = {
+  feature: {},
+  fix: {
+    requirements: 'Capture the failing behavior, expected result and minimal reproduction.',
+    implementation: 'Add a regression test that fails before the fix. Make the smallest correction.',
+  },
+  docs: {
+    requirements: 'Identify the reader and the question this edit should answer.',
+    verification: 'Check links and examples against the current release.',
+  },
+  review: {
+    requirements: 'Read the acceptance criteria and identify the revision to review.',
+    verification: 'Collect independent check results. Flag missing and stale evidence.',
+    review: 'Report correctness risks with file references. Do not edit the repository.',
+  },
+}
+
+function draft(template: Template) {
+  return {
+    name: template as string,
+    phases: templates[template],
+    instructions: { ...defaults, ...overrides[template] } as Record<string, string>,
+    labels: template === 'docs' ? 'Links, Examples' : String(presets.TypeScript),
+    project: (template === 'docs' ? 'Custom' : 'TypeScript') as keyof typeof presets,
+  }
+}
+
 export function WorkflowBuilder({ compact = false }: { compact?: boolean }) {
-  const [project, setProject] = useState<keyof typeof presets>('TypeScript')
-  const [labels, setLabels] = useState<string>(presets.TypeScript)
-  const [approval, setApproval] = useState(true)
-  const [instructions, setInstructions] = useState(example.steps.map(step => step.instruction))
-  const checks = [...new Set(labels.split(',').map(label => label.trim()).filter(Boolean))]
-  const steps = example.steps.map((step, i) => ({
-    ...step, instruction: instructions[i].trim(), ...(step.phase === 'verification' ? { checks } : {}),
-  })).filter(step => approval || step.phase !== 'approval')
-  const valid = steps.every(step => step.instruction) && checks.length > 0 && checks.length <= 12 && checks.every(label => label.length <= 120)
-  const json = JSON.stringify({ version: 1, name: 'feature', steps }, null, 2)
+  const [template, selectTemplate] = useState<Template>('feature')
+  const [drafts, setDrafts] = useState(() => ({
+    feature: draft('feature'), fix: draft('fix'), docs: draft('docs'), review: draft('review'),
+  }))
+  const current = drafts[template]
+  const { name, phases, instructions, project, labels } = current
+  function update(values: Partial<typeof current>) {
+    setDrafts(previous => ({ ...previous, [template]: { ...previous[template], ...values } }))
+  }
+  function move(index: number, direction: number) {
+    const next = [...phases]
+    const [phase] = next.splice(index, 1)
+    next.splice(index + direction, 0, phase)
+    update({ phases: next })
+  }
+  const available = Object.keys(defaults).filter(phase => !phases.includes(phase))
+  const checks = phases.includes('verification')
+    ? [...new Set(labels.split(',').map(label => label.trim()).filter(Boolean))] : []
+  const steps = phases.map(phase => ({
+    phase, instruction: instructions[phase].trim(), ...(phase === 'verification' ? { checks } : {}),
+  }))
+  const nameValid = /^[a-z][a-z0-9_-]{0,47}$/.test(name)
+  const valid = nameValid && steps.length > 0 && steps.every(step => step.instruction) &&
+    (!phases.includes('verification') || checks.length > 0) && checks.length <= 12 && checks.every(label => label.length <= 120)
+  const json = JSON.stringify({ version: 1, name, steps }, null, 2)
 
   return (
     <div className="proof builder">
       <div className="record">
-        <div className="revision"><strong>Feature workflow</strong><code>{steps.length} steps</code></div>
+        <div className="revision"><strong>Workflow preview</strong><code aria-live="polite">{steps.length} steps</code></div>
         <label>Project example
           <select value={project} onChange={event => {
             const key = event.target.value as keyof typeof presets
-            setProject(key)
-            setLabels(presets[key])
+            update({ project: key, labels: presets[key] })
           }}>
-            {Object.keys(presets).map(name => <option key={name}>{name}</option>)}
+            {Object.keys(presets).map(key => <option key={key}>{key}</option>)}
           </select>
         </label>
-        <label>Check labels, separated by commas
-          <input value={labels} onChange={event => setLabels(event.target.value)} />
-        </label>
-        <label className="flex items-center gap-2">
-          <input type="checkbox" checked={approval} onChange={event => setApproval(event.target.checked)} />
-          Request plan approval before editing
-        </label>
-        {compact ? (
-          <p className="my-5 text-sm leading-7">{steps.map(step => step.phase).join(' → ')}</p>
-        ) : (
-          example.steps.map((step, i) => step.phase === 'approval' && !approval ? null : (
-            <label key={step.phase}>{step.phase}
-              <textarea rows={2} maxLength={500} value={instructions[i]} onChange={event =>
-                setInstructions(instructions.map((value, j) => j === i ? event.target.value : value))
-              } />
+        {!compact && (
+          <>
+            <label>Workflow template
+              <select value={template} onChange={event => selectTemplate(event.target.value as Template)}>
+                <option value="feature">Build a feature</option>
+                <option value="fix">Fix a bug</option>
+                <option value="docs">Change documentation</option>
+                <option value="review">Review a change</option>
+              </select>
             </label>
-          ))
+            <label>Workflow name
+              <input maxLength={48} value={name} onChange={event => update({name:event.target.value})} />
+            </label>
+          </>
+        )}
+        {phases.includes('verification') && (
+          <label>Check labels, separated by commas
+            <input value={labels} onChange={event => update({labels:event.target.value})} />
+          </label>
+        )}
+        {compact ? (
+          <>
+            <label>
+              <input type="checkbox" checked={phases.includes('approval')} onChange={event =>
+                update({phases:event.target.checked ? templates.feature : phases.filter(phase => phase !== 'approval')})
+              } />
+              Request plan approval before editing
+            </label>
+            <p className="my-5 text-sm leading-7">{phases.join(' → ')}</p>
+          </>
+        ) : (
+          <>
+            {phases.map((phase, index) => (
+              <fieldset className="phase-editor" key={phase}>
+                <legend>{index + 1}. {phase}</legend>
+                <textarea aria-label={phase + ' instructions'} rows={2} maxLength={500} value={instructions[phase]} onChange={event =>
+                  update({instructions:{...instructions, [phase]:event.target.value}})
+                } />
+                <div>
+                  <button disabled={!index} aria-label={'Move ' + phase + ' up'} onClick={() => move(index,-1)}>↑ Up</button>
+                  <button disabled={index === phases.length - 1} aria-label={'Move ' + phase + ' down'} onClick={() => move(index,1)}>↓ Down</button>
+                  <button disabled={phases.length === 1} aria-label={'Remove ' + phase} onClick={() => update({phases:phases.filter(item => item !== phase)})}>Remove</button>
+                </div>
+              </fieldset>
+            ))}
+            {available.length > 0 && (
+              <label>Add a phase
+                <select value="" onChange={event => update({phases:[...phases,event.target.value]})}>
+                  <option disabled value="">Choose a phase</option>
+                  {available.map(item => <option key={item}>{item}</option>)}
+                </select>
+              </label>
+            )}
+          </>
         )}
         {valid ? (
           <a className="btn-primary mt-4" download="workflow.json" href={'data:application/json;charset=utf-8,' + encodeURIComponent(json)}>Download workflow.json</a>
         ) : (
-          <p role="alert">Fill in each instruction and provide 1–12 check labels of up to 120 characters each.</p>
+          <p role="alert">{nameValid ? 'Complete each instruction. Verification needs 1–12 labels of up to 120 characters each.' : 'Start with a lowercase letter. Use lowercase letters, digits, hyphens or underscores.'}</p>
         )}
-        {!compact && valid && <MinimumDownload phases={steps.map(step => step.phase)} checks={checks} />}
+        {!compact && valid && <MinimumDownload name={name} phases={phases} checks={checks} />}
         {!compact && <details className="mt-5"><summary>Inspect JSON</summary><pre>{json}</pre></details>}
       </div>
     </div>

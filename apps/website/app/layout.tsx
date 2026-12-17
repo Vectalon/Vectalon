@@ -172,12 +172,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <main id="main" className="flex-1">{children}</main>
         <footer className="sitemap">
           <div>
-            <div><Link className="wordmark" href="/">Vectalon</Link><a href="mailto:support@vectalon.in">support@vectalon.in</a></div>
+            <div><Link className="wordmark" href="/">Vectalon</Link><a href="mailto:vectalon@gmail.com">vectalon@gmail.com</a></div>
             {[
               ['Workflows', ['/demo', 'Configure'], ['/docs', 'Connect an agent']],
               ['Architecture', ['/docs#trust', 'Permissions'], ['/docs#code-mode', 'Code Mode']],
               ['Source', ['https://github.com/Vectalon/Vectalon', 'GitHub']],
-              ['Support', ['/existing', 'Existing products'], ['/pricing', 'SDK billing']],
+              ['Access', ['/pricing', 'Licensing'], ['/benchmarks', 'Verification']],
               ['Legal', ['/legal', 'Policy center'], ['/legal/privacy.html', 'Privacy'], ['/legal/terms.html', 'Terms'], ['/legal/refunds.html', 'Refunds']],
             ].map(([heading, ...links]) => (
               <div key={String(heading)}>
