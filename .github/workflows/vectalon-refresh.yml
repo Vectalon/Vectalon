@@ -1,10 +1,13 @@
 name: Refresh Vectalon approvals
 on:
+  # Run on main after an external policy or administrator change.
+  workflow_dispatch:
   push:
     branches: [main]
 permissions: {}
 jobs:
   discover:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
@@ -45,4 +48,5 @@ jobs:
       statuses: write
     uses: ./.github/workflows/vectalon-gate.yml
     with:
+      refresh: true
       pr: ${{ format('{0}', matrix.number) }}
