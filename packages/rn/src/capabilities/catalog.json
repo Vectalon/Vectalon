@@ -5,7 +5,7 @@
   "capabilities": [
     {
       "id": "rn.project.inspect",
-      "version": "1.0.34",
+      "version": "1.0.35",
       "lifecycle": "beta",
       "implemented": true,
       "owner": {
@@ -929,6 +929,24 @@
           "recordedAt": "2026-10-28T08:45:22.511Z",
           "productVersion": "0.22.5",
           "capabilityVersion": "1.0.34"
+        },
+        {
+          "kind": "implementation",
+          "status": "passed",
+          "reference": "capabilities/evidence/rn.project.inspect.1.0.35.0.22.5.implementation.json",
+          "digest": "sha256:b6dc91d6236077b5a0d9e8ad8a3694c24e7ca4626d01c158a14befc1e1a35849",
+          "recordedAt": "2026-12-17T11:44:47.998Z",
+          "productVersion": "0.22.5",
+          "capabilityVersion": "1.0.35"
+        },
+        {
+          "kind": "customer-workflow",
+          "status": "passed",
+          "reference": "capabilities/evidence/rn.project.inspect.1.0.35.0.22.5.customer-workflow.json",
+          "digest": "sha256:e61528ebf8aa359bb781942b189a2da0808d08ffb8e213e9b9de6455a847f874",
+          "recordedAt": "2026-12-17T11:44:47.998Z",
+          "productVersion": "0.22.5",
+          "capabilityVersion": "1.0.35"
         }
       ]
     },

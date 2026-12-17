@@ -12,8 +12,8 @@
       "conditional": 0
     },
     "claims": {
-      "declared": 37,
-      "enabledByDefault": 8,
+      "declared": 43,
+      "enabledByDefault": 9,
       "conditional": 0
     },
     "cli": {
@@ -52,8 +52,8 @@
       "conditional": 0
     },
     "route": {
-      "declared": 42,
-      "enabledByDefault": 4,
+      "declared": 46,
+      "enabledByDefault": 5,
       "conditional": 0
     }
   }
