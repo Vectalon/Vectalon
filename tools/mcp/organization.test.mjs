@@ -138,3 +138,39 @@ test('CI definition changes and re-runs during observation cannot pass',async()=
   const rerun=await managed(f.scope,path=>path.endsWith('/runs/101') ? {...f.run,run_attempt:3} : f.read(path))
   await assert.rejects(rerun.evaluate())
 })
+
+test('revocation, replaced approval or lost admin grant during CI interrupts handoff', async () => {
+  for (const change of ['revoke', 'replace', 'permission']) {
+    const f = fixture()
+    const {command, revoke} = (await (await f.open()).evaluate()).approval
+    f.rows.push(f.comment(command))
+    const control = await managed(f.scope, async path => {
+      const data = await f.read(path)
+      if (path.endsWith('/runs/101')) {
+        if (change === 'permission') f.permission.permission = 'write'
+        else f.rows.push({...f.comment(change === 'revoke' ? revoke : command), id: 2})
+      }
+      return data
+    })
+    await assert.rejects(control.evaluate(), /Untrusted or incomplete/)
+    const fresh = await (await f.open()).evaluate()
+    assert.equal(fresh.passed, change === 'replace')
+  }
+})
+
+test('base movement requires fresh CI and approval before handoff', async () => {
+  const f = fixture()
+  const original = await f.open()
+  f.rows.push(f.comment((await original.evaluate()).approval.command))
+  assert.equal((await original.evaluate()).passed, true)
+  f.pr.base.sha = 'c'.repeat(40)
+  await assert.rejects(original.evaluate())
+  const updated = await f.open()
+  const stale = await updated.evaluate()
+  assert.equal(stale.approval.status, 'stale')
+  assert.equal(stale.ci.status, 'missing')
+  f.rows.push({...f.comment(stale.approval.command), id: 2})
+  assert.equal((await updated.evaluate()).passed, false)
+  f.run.pull_requests[0].base.sha = f.pr.base.sha
+  assert.equal((await updated.evaluate()).passed, true)
+})

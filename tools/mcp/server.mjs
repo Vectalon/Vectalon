@@ -67,12 +67,14 @@ async function start(argv) {
     try {
       if (control) {
         report = await control.evaluate()
-        const requested = moving ? args.from + 1 : args.step ?? progress?.status().cursor ?? 1
+        if (!moving) bookmark = progress?.status()
+        const requested = moving ? args.from + 1 : args.step ?? bookmark?.cursor ?? 1
         if (!accessible(config, report, requested)) {
           return failure('Managed workflow blocked. Read workflow_evidence for required owner approval and CI checks.')
         }
       }
-      bookmark = moving ? progress.advance(args.run, args.from) : progress?.status()
+      if (moving) bookmark = progress.advance(args.run, args.from)
+      else if (!control) bookmark = progress?.status()
     } catch {
       if (control) return failure('Managed evidence or progress unavailable. Recheck the PR, policy and current revision.')
       return failure('Bookmark unavailable. Read workflow_step again. If the revision, policy or workflow changed, restart the server.')

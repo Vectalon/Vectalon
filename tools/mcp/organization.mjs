@@ -127,6 +127,12 @@ export async function managed(scope,read=get) {
   const policy = {revision:org.revision,digest,scope:fingerprint}
   async function evaluate() {
     const [owner,validation] = await Promise.all([approval(scope,state,read),ci(scope,state,read)])
+    // A decision or admin grant may change while the CI requests are in flight.
+    // A replacement approval must be evaluated from the beginning too.
+    if (owner.status === 'approved' && validation.status === 'passed') {
+      const current = await approval(scope,state,read)
+      requireFact(current.status === 'approved' && current.commentId === owner.commentId)
+    }
     const final = await resolve(scope,read)
     requireFact(final.fingerprint === fingerprint)
     return {
