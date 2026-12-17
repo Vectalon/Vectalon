@@ -31,15 +31,21 @@ export default function Connect() {
       <p>The server refuses to start if the fingerprint or workflow name differs, a required phase is absent, duplicated or out of order, or verification omits an exact check label. Extra ungoverned phases and additional checks are allowed. Review instruction text separately.</p>
       <p>The minimum applies only to this configured server. Someone who controls the launcher can omit it. A fingerprint alone cannot prove authorship or prevent rollback.</p>
       <h2 id="resume">Resume after a restart</h2>
-      <p>Append the following arguments last, after any team minimum. Use the absolute root of a trusted Git checkout with a commit. Choose a unique task ID of up to 64 letters, digits, underscores or hyphens. Leave these arguments out to keep the server read-only.</p>
+      <p>Append the following arguments after any team minimum and before GitHub settings. Use the absolute root of a trusted Git checkout with a commit. Choose a unique task ID of up to 64 letters, digits, underscores or hyphens. Leave these arguments out to keep the server read-only.</p>
       <pre>{JSON.stringify(['--run', '/absolute/project', 'issue-42'], null, 2)}</pre>
       <p>Call <code>workflow_step</code> with an empty object to resume. To move forward one step, call <code>workflow_advance</code> with the returned progress ID and cursor.</p>
       <pre>{JSON.stringify({run: 'copy progress.id here', from: 1}, null, 2)}</pre>
       <p>Reading another step by number leaves the bookmark alone. A bookmark cannot approve a plan, prove tests ran or authorize a merge. Stop and obtain real approval when required.</p>
       <p>The server checks Git HEAD and the selected files on each call. Restart after changing the commit, workflow or policy. A new combination starts at step one. Returning to the original combination resumes its previous position. Uncommitted edits do not change HEAD.</p>
       <p>Local markers live in <code>~/.vectalon-runs/&lt;run-id&gt;</code>. They contain hashes and position numbers. Stop the server before deleting that run directory to reset progress. A configured client can see the commit ID.</p>
+      <h2 id="github">Inspect a GitHub pull request</h2>
+      <p>For an optional read-only observation, use exact GitHub check names in your verification step. Append the following arguments last. Replace every placeholder with values you verified for that PR.</p>
+      <pre>{JSON.stringify(['--github', 'OWNER/REPO', 'PR_NUMBER', 'FULL_HEAD_SHA', 'CHECK_APP_ID', 'REVIEWER_USER_ID'], null, 2)}</pre>
+      <p>Use the 40-character lowercase head SHA, one numeric check provider App ID and one numeric reviewer user ID. If run mode is enabled, the checkout must be at that commit. Public reads require no token.</p>
+      <p>Call <code>workflow_evidence</code> with an empty object. It reads GitHub only when called. Review the returned check statuses and designated reviewer decision. A changed head requires a new pin. Results can include private identifiers and check labels, so review your client’s model settings.</p>
+      <p>Duplicate runs are ambiguous. Large or incomplete result sets are withheld. This tool does not establish reviewer authority, check workflow identity, branch rule compliance or permission to merge. See <a href="https://github.com/Vectalon/Vectalon/tree/main/tools/mcp#inspect-a-github-pull-request">private access and limitations</a>.</p>
       <h2 id="trust">Permissions and evidence</h2>
-      <p>The server reads the selected workflow and optional minimum at startup, up to 64 KiB each. Run mode uses a fixed Git revision query. Neither mode executes project check labels or authenticates approval. Your agent may independently run tools and share instructions with its model. Keep execution permissions separate and verify CI against the exact change.</p>
+      <p>The server reads the selected workflow and optional minimum at startup, up to 64 KiB each. Run mode uses a fixed Git revision query. Check labels are never executed. The optional GitHub reader observes reviewer decisions, but cannot grant approval. Your agent may independently run tools and share instructions with its model. Keep execution permissions separate and verify CI against the exact change.</p>
       <h2 id="code-mode">Where Code Mode fits</h2>
       <p><a href="https://blog.cloudflare.com/code-mode/">Cloudflare’s Code Mode</a> lets an agent combine MCP calls through TypeScript in a sandbox. We’re evaluating that approach for collecting evidence across tools. The preview uses direct MCP calls and runs no generated code.</p>
       <p><Link href="/benchmarks">See what has been verified</Link></p>

@@ -12,6 +12,8 @@ export default function Verification() {
       <p>The examples use check labels. No model ran, no application was compiled and no CI result was inferred.</p>
       <h2>Policy and restart checks</h2>
       <p>The test suite exercises malformed configurations, altered policy fingerprints, omitted checks, changed commits, duplicate advances, corrupted markers and restarting a local server. Each returned step remains marked unverified.</p>
+      <h2>Read-only GitHub observation</h2>
+      <p>On 17 December 2026 the MCP tool inspected <a href="https://github.com/Vectalon/Vectalon/pull/80">PR #80</a> at commit <code>375200fa3fcf</code>. It reported a skipped test job, a failed validation job and a CodeQL result from a different app. A deliberately absent label returned missing. This was a point-in-time integration test with a sample reviewer ID, not a merge recommendation.</p>
       <h2>Reproduce the checks</h2>
       <p>Use a trusted checkout with Node.js 22 or newer and Git. The final command also needs Codex CLI and runs an isolated transport check without a model turn.</p>
       <pre>{'npm ci --prefix tools/mcp --ignore-scripts\nnpm test --prefix tools/mcp\nnode tools/mcp/codex-smoke.mjs'}</pre>

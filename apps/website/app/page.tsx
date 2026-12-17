@@ -34,8 +34,8 @@ export default function Home() {
       <section className="spread setup" id="pr-readiness">
         <div>
           <h2>What would block a merge?</h2>
-          <p>Our planned GitHub check will compare the reviewed commit with CI results and owner approvals. Explore a sample change to see why a new commit can make an earlier result stale.</p>
-          <p>These examples are illustrative. The MCP preview cannot approve a change or block a merge.</p>
+          <p>Inspect GitHub check runs and a designated reviewer’s decision for an exact commit. Explore these examples to see why a new commit can make an earlier result stale.</p>
+          <p>The preview cannot approve a change or block a merge. <Link href="/docs#github">Connect the read-only GitHub tool</Link>.</p>
         </div>
         <ReviewExample />
       </section>

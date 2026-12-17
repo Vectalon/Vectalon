@@ -18,6 +18,8 @@ Choose a feature, bug fix, documentation or review template. Order the phases, w
 
 To resume a task, append `--run /absolute/project issue-42` to the server arguments. This opt-in mode binds a local bookmark to the checkout, commit, task, workflow and policy. [Resume instructions and limits](tools/mcp/README.md#resume-a-local-task).
 
+For a read-only GitHub observation, pin a PR, head SHA, check provider and reviewer in the launcher. The optional [evidence tool](tools/mcp/README.md#inspect-a-github-pull-request) reports scoped statuses without posting to GitHub or changing workflow progress.
+
 ## Verify locally
 
 ```sh

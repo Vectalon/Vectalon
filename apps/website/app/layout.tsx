@@ -175,7 +175,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <div><Link className="wordmark" href="/">Vectalon</Link><a href="mailto:vectalon@gmail.com">vectalon@gmail.com</a></div>
             {[
               ['Workflows', ['/demo', 'Configure'], ['/docs', 'Connect an agent']],
-              ['Architecture', ['/docs#trust', 'Permissions'], ['/docs#code-mode', 'Code Mode']],
+              ['Architecture', ['/docs#github', 'GitHub evidence'], ['/docs#trust', 'Permissions'], ['/docs#code-mode', 'Code Mode']],
               ['Source', ['https://github.com/Vectalon/Vectalon', 'GitHub']],
               ['Access', ['/pricing', 'Licensing'], ['/benchmarks', 'Verification']],
               ['Legal', ['/legal', 'Policy center'], ['/legal/privacy.html', 'Privacy'], ['/legal/terms.html', 'Terms'], ['/legal/refunds.html', 'Refunds']],
