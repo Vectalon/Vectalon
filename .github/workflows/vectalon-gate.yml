@@ -52,7 +52,7 @@ jobs:
           echo "sha=$sha" >> "$GITHUB_OUTPUT"
       - name: Install trusted evaluator without checking out the pull request
         run: |
-          pin=3cee30490529205a32be3e65173d86ffee5e5292
+          pin=9ef6602f071a421de2986bcb8d12c5e783759775
           git init -q
           git fetch --no-tags --depth=1 https://github.com/Vectalon/Vectalon.git "$pin"
           git checkout "$pin" -- tools/mcp

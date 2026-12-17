@@ -49,6 +49,12 @@ async function resolve(scope, read) {
     pr.base.repo.owner.id === org.organizationId && pr.base.repo.full_name.toLowerCase() === repo.toLowerCase() &&
     pr.base.ref === rule.base && sha.test(pr.base.sha) && pr.head.sha === revision &&
     pr.head.repo.id === rule.repositoryId && pr.state === 'open' && pr.draft === false && Number.isSafeInteger(pr.user.id))
+  // The pull request snapshot can keep its original base after a main push.
+  // Read the signed assignment's branch directly on both sides of evaluation.
+  const ref = await read(repo+'/git/ref/heads/'+rule.base)
+  requireFact(ref.ref === 'refs/heads/'+rule.base && ref.object?.type === 'commit' &&
+    typeof ref.object.sha === 'string' && sha.test(ref.object.sha))
+  const base = ref.object.sha
   const phases = org.workflow.steps.map(step=>step.phase)
   requireFact(phases.filter(p=>p==='approval').length===1 && phases.filter(p=>p==='verification').length===1 &&
     phases.indexOf('approval') < phases.indexOf('verification') && phases.at(-1)==='handoff')
@@ -56,8 +62,8 @@ async function resolve(scope, read) {
   const verification = config.steps[phases.indexOf('verification')]
   verification.checks = [...new Set([...(verification.checks ?? []), ...rule.jobs])]
   const digest = hash([org,rule])
-  const fingerprint = hash(['vectalon-approval/v1',digest,rule.repositoryId,number,revision,pr.base.sha,pr.user.id])
-  return {org,rule,config,digest,fingerprint,author:pr.user.id,base:pr.base.sha}
+  const fingerprint = hash(['vectalon-approval/v1',digest,rule.repositoryId,number,revision,base,pr.user.id])
+  return {org,rule,config,digest,fingerprint,author:pr.user.id,base,prBase:pr.base.sha}
 }
 
 async function approval(scope, state, read) {
@@ -156,6 +162,7 @@ export async function managed(scope,read=get) {
     requireFact(final.fingerprint === fingerprint)
     return {
       mode:'managed',repo:scope.repo,number:scope.number,revision:scope.revision,policy,
+      base:state.base,prBase:state.prBase,
       approval:owner,ci:validation,passed:owner.status==='approved' && validation.status==='passed'
     }
   }
