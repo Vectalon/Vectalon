@@ -4,6 +4,10 @@
 
 Vectalon is an MCP-first platform for configurable software development lifecycles (SDLC). Give an existing coding agent the team’s workflow without adding a language SDK to the project. A workflow can describe an Angular UI, JavaScript package, TypeScript service, Swift app, Ruby library or another repository.
 
+## Managed workflows
+
+[Managed mode](tools/mcp/README.md#managed-workflows) checks a signed organization workflow, repository-specific jobs and an authenticated owner decision for the current PR. The MCP server gates progression. GitHub merge protection is configured separately.
+
 ## Try the local MCP preview
 
 Run `npm ci --prefix tools/mcp --ignore-scripts` from this checkout with Node 22+. Follow the [connection guide](tools/mcp/README.md) to select a workflow file and request `workflow_step` from a stdio MCP client. The agent sees the requested phase, instructions, checks and next position. Approval, command execution and verification remain independent.

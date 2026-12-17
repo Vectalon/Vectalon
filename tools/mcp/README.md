@@ -58,3 +58,18 @@ Each request reads PR metadata, check runs for the pinned revision, chronologica
 - A changed, closed or draft PR, local revision mismatch or incomplete response cannot yield a complete observation. Restart with a reviewed new pin after a push.
 - The tool reads a single page. It withholds observations for more than 100 runs or 100 or more reviews. Duplicate matching runs are ambiguous. Legacy commit statuses, branch rules, team membership, merge queues and code-owner resolution are outside scope.
 - A review observation concerns only the specified user. A dismissal or request for changes supersedes an earlier approval. A comment alone does not approve anything. Confirm all other blockers on GitHub.
+
+## Managed workflows
+
+Install dependencies in a trusted Vectalon checkout. Enroll repositories by signing the Core organization and assignment contracts with the Admin signer. Publish the signed organization envelope at .github/vectalon-policy.json on the central main branch and each signed .github/vectalon-assignment.json on its target main branch. Bind the organization, source and target IDs, minimum revision, CI workflow ID and required job names. Update managed-launcher.json in a trusted evaluator checkout and pin that commit in every vectalon-gate.yml. Match the workflow_run name to the target CI. Keep signing keys and reviewer credentials away from agents and CI.
+
+Use a dedicated read-only VECTALON_GITHUB_TOKEN with access to both repositories, including contents, Actions, pull requests and collaborator metadata. Anonymous public reads have limited quota. From the trusted checkout run either command with the actual values substituted.
+
+```sh
+node tools/mcp/check-pr.mjs ORG/PROJECT PR_NUMBER
+node tools/mcp/server.mjs --managed ORG/CENTRAL BASE64_ED25519_SPKI ORG/PROJECT PR_NUMBER FULL_HEAD_SHA
+```
+
+Optionally append the run arguments above. Call workflow_evidence or read the Actions evaluation log. After reviewing the exact change, the configured GitHub administrator posts approval.command verbatim as a new PR comment. Vectalon permits its owner to do this on their own PRs. Post approval.revoke to withdraw. Keep the comment history intact. Deleting a decision can expose an earlier decision. Edited and app-delegated decisions are rejected. The challenge includes both revisions, PR, author, policy and assignment. Restart with updated pins after changes.
+
+Only open, same-repository, non-draft PRs qualify. The evaluator rejects changed CI definitions, incomplete results, 100 or more comments, ambiguous runs and missing or unsuccessful jobs. Review scripts called by CI separately. Exit codes are 0 for passed, 1 for blocked and 2 for unavailable. Manual Actions dispatch is diagnostic only. PR, decision and CI events trigger evaluation and a separate status job. A status is a snapshot. Base updates, policy updates and permission changes may leave it stale. Recheck directly before merging. Multiple PRs sharing a head can share a GitHub status. Protect trusted workflows and launchers separately. Managed mode gates tool responses only. Local guidance, direct pushes and merges remain possible without additional repository controls.

@@ -14,6 +14,8 @@ export default function Verification() {
       <p>The test suite exercises malformed configurations, altered policy fingerprints, omitted checks, changed commits, duplicate advances, corrupted markers and restarting a local server. Each returned step remains marked unverified.</p>
       <h2>Read-only GitHub observation</h2>
       <p>On 17 December 2026 the MCP tool inspected <a href="https://github.com/Vectalon/Vectalon/pull/80">PR #80</a> at commit <code>375200fa3fcf</code>. It reported a skipped test job, a failed validation job and a CodeQL result from a different app. A deliberately absent label returned missing. This was a point-in-time integration test with a sample reviewer ID, not a merge recommendation.</p>
+      <h2>Managed workflow</h2>
+      <p>A <a href="https://github.com/Vectalon/Vectalon/actions/runs/50043673001">read-only Actions run</a> withheld handoff on PR #80. The owner decision was missing, one job failed and another was skipped. This exercise covers a blocked change. Successful approval and private repository runs still need live verification.</p>
       <h2>Reproduce the checks</h2>
       <p>Use a trusted checkout with Node.js 22 or newer and Git. The final command also needs Codex CLI and runs an isolated transport check without a model turn.</p>
       <pre>{'npm ci --prefix tools/mcp --ignore-scripts\nnpm test --prefix tools/mcp\nnode tools/mcp/codex-smoke.mjs'}</pre>

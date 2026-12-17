@@ -13,7 +13,7 @@ export default function Home() {
             <Link className="btn-primary" href="/demo">Build a workflow</Link>
             <Link href="/docs">Connect an agent</Link>
           </div>
-          <aside><strong>Local preview.</strong> Run the server alongside your agent. Your project needs no new SDK. Checks and approvals are instructions for now.</aside>
+          <aside><strong>Local preview.</strong> Run the server alongside your agent. Your project needs no new SDK. Managed workflows pause for owner approval and CI.</aside>
         </div>
         <WorkflowBuilder compact />
       </section>
@@ -35,7 +35,7 @@ export default function Home() {
         <div>
           <h2>What would block a merge?</h2>
           <p>Inspect GitHub check runs and a designated reviewer’s decision for an exact commit. Explore these examples to see why a new commit can make an earlier result stale.</p>
-          <p>The preview cannot approve a change or block a merge. <Link href="/docs#github">Connect the read-only GitHub tool</Link>.</p>
+          <p>A signed team policy controls which checks must pass before handoff. <Link href="/docs#managed">Set up managed workflows</Link>.</p>
         </div>
         <ReviewExample />
       </section>

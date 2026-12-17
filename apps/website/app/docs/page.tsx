@@ -38,6 +38,12 @@ export default function Connect() {
       <p>Reading another step by number leaves the bookmark alone. A bookmark cannot approve a plan, prove tests ran or authorize a merge. Stop and obtain real approval when required.</p>
       <p>The server checks Git HEAD and the selected files on each call. Restart after changing the commit, workflow or policy. A new combination starts at step one. Returning to the original combination resumes its previous position. Uncommitted edits do not change HEAD.</p>
       <p>Local markers live in <code>~/.vectalon-runs/&lt;run-id&gt;</code>. They contain hashes and position numbers. Stop the server before deleting that run directory to reset progress. A configured client can see the commit ID.</p>
+      <h2 id="managed">Require owner approval and CI</h2>
+      <p>For enrolled GitHub repositories, the managed server reads a signed organization workflow and a signed repository assignment. Each repository adds its own CI jobs. Use a trusted Vectalon checkout with Node.js 22 or newer. Replace the workflow file argument with this sequence, using the public key supplied by your organization.</p>
+      <pre>{JSON.stringify(['--managed', 'ORG/POLICY_REPO', 'BASE64_ED25519_SPKI', 'ORG/PROJECT', 'PR_NUMBER', 'FULL_HEAD_SHA'], null, 2)}</pre>
+      <p>Open a non-draft pull request from the same repository and call <code>workflow_evidence</code>. The designated owner reviews the change and posts the exact <code>approval.command</code> as a new GitHub PR comment. Vectalon allows its owner to approve their own changes. To withdraw approval, post <code>approval.revoke</code> as a new comment. Changing the head, base or policy requires a fresh decision.</p>
+      <p>The server checks the owner’s GitHub account and administrator access before unlocking verification. Handoff requires successful CI. The GitHub status reports the last evaluation. Recheck after policy changes. Repository administrators decide whether GitHub requires the status for merges.</p>
+      <p><a href="https://github.com/Vectalon/Vectalon/tree/main/tools/mcp#managed-workflows">Review enrollment, credentials and limits</a></p>
       <h2 id="github">Inspect a GitHub pull request</h2>
       <p>For an optional read-only observation, use exact GitHub check names in your verification step. Append the following arguments last. Replace every placeholder with values you verified for that PR.</p>
       <pre>{JSON.stringify(['--github', 'OWNER/REPO', 'PR_NUMBER', 'FULL_HEAD_SHA', 'CHECK_APP_ID', 'REVIEWER_USER_ID'], null, 2)}</pre>
