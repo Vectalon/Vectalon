@@ -1,14 +1,12 @@
 name: Nightly Smoke
 
-# P1-13: every night, run vectalon init / doctor / selftest / serve against
+# P1-13: on demand, run vectalon init / doctor / selftest / serve against
 # three real project templates (Expo SDK 51, RN CLI 0.74, and an older RN
 # 0.72) so ecosystem drift — Metro changes breaking reporter wiring, version
 # detection regressions, init/serve crashes on fresh projects — is caught
 # before users hit it. Any failing step fails the job loudly.
 
 on:
-  schedule:
-    - cron: '23 3 * * *'
   workflow_dispatch:
 
 permissions:

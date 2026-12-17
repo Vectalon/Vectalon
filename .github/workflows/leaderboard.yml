@@ -1,9 +1,6 @@
 name: Benchmark leaderboard (nightly)
 
 on:
-  schedule:
-    # Nightly at 03:00 UTC — run the real-model leaderboard pass on a model matrix.
-    - cron: '0 3 * * *'
   workflow_dispatch:
 
 permissions:
