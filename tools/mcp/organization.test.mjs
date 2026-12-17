@@ -34,6 +34,7 @@ function fixture(id=42) {
     if (!path.startsWith(repo+'/')) throw Error('unexpected repo')
     if (path.includes('/contents/.github/vectalon-assignment.json')) return signed('assignment',rule)
     if (path.endsWith('/pulls/7')) return pr
+    if (path.includes('/pulls?state=open&base=main&per_page=50&page=')) return [pr]
     if (path.includes('/comments?')) return rows
     if (path.endsWith('/collaborators/owner/permission')) return permission
     if (path.includes('/contents/.github/workflows/ci.yml?ref=')) return {type:'file',sha:'f'.repeat(40)}
@@ -173,4 +174,18 @@ test('base movement requires fresh CI and approval before handoff', async () => 
   assert.equal((await updated.evaluate()).passed, false)
   f.run.pull_requests[0].base.sha = f.pr.base.sha
   assert.equal((await updated.evaluate()).passed, true)
+})
+
+test('a second open PR sharing the approved head or incomplete listings prevent success', async () => {
+  const f = fixture()
+  f.rows.push(f.comment((await (await f.open()).evaluate()).approval.command))
+  const full = [f.pr, ...Array.from({length:49}, (_,i) => ({number:i+10, head:{sha:base}}))]
+  for (const last of [[{number:8, head:{sha:revision}}], [f.pr], [{}], null]) {
+    const gate = await managed(f.scope, path => path.includes('/pulls?')
+      ? (path.endsWith('page=1') ? full : last) : f.read(path))
+    await assert.rejects(gate.evaluate())
+  }
+  const gate = await managed(f.scope, path => path.includes('/pulls?')
+    ? (path.endsWith('page=1') ? full : []) : f.read(path))
+  assert.equal((await gate.evaluate()).passed, true)
 })
