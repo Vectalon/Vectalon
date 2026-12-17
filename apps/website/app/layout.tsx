@@ -230,7 +230,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                   </linearGradient>
                 </defs>
               </svg>
-              <span>Vectalon — Adaptive AI harness for developers</span>
+              <span>Vectalon — Different AI agents. One engineering standard.</span>
             </div>
             <div className="flex flex-wrap gap-x-6 gap-y-2">
               <Link href="/sdk/react-native" className="transition hover:text-brand">react-native</Link>
