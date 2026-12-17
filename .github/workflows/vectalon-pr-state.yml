@@ -1,0 +1,12 @@
+name: Vectalon PR state
+on:
+  pull_request:
+    branches: [main]
+    types: [ready_for_review, converted_to_draft, edited]
+permissions: {}
+jobs:
+  signal:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - run: echo 'PR state changed. The default-branch gate reads live GitHub data.'

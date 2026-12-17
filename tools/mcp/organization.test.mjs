@@ -34,6 +34,7 @@ function fixture(id=42) {
     if (!path.startsWith(repo+'/')) throw Error('unexpected repo')
     if (path.includes('/contents/.github/vectalon-assignment.json')) return signed('assignment',rule)
     if (path.endsWith('/pulls/7')) return pr
+    if (path.includes('/pulls?state=open&base=main&per_page=50&page=')) return [pr]
     if (path.includes('/comments?')) return rows
     if (path.endsWith('/collaborators/owner/permission')) return permission
     if (path.includes('/contents/.github/workflows/ci.yml?ref=')) return {type:'file',sha:'f'.repeat(40)}
@@ -137,4 +138,54 @@ test('CI definition changes and re-runs during observation cannot pass',async()=
   assert.equal((await changed.evaluate()).ci.status,'workflow-changed')
   const rerun=await managed(f.scope,path=>path.endsWith('/runs/101') ? {...f.run,run_attempt:3} : f.read(path))
   await assert.rejects(rerun.evaluate())
+})
+
+test('revocation, replaced approval or lost admin grant during CI interrupts handoff', async () => {
+  for (const change of ['revoke', 'replace', 'permission']) {
+    const f = fixture()
+    const {command, revoke} = (await (await f.open()).evaluate()).approval
+    f.rows.push(f.comment(command))
+    const control = await managed(f.scope, async path => {
+      const data = await f.read(path)
+      if (path.endsWith('/runs/101')) {
+        if (change === 'permission') f.permission.permission = 'write'
+        else f.rows.push({...f.comment(change === 'revoke' ? revoke : command), id: 2})
+      }
+      return data
+    })
+    await assert.rejects(control.evaluate(), /Untrusted or incomplete/)
+    const fresh = await (await f.open()).evaluate()
+    assert.equal(fresh.passed, change === 'replace')
+  }
+})
+
+test('base movement requires fresh CI and approval before handoff', async () => {
+  const f = fixture()
+  const original = await f.open()
+  f.rows.push(f.comment((await original.evaluate()).approval.command))
+  assert.equal((await original.evaluate()).passed, true)
+  f.pr.base.sha = 'c'.repeat(40)
+  await assert.rejects(original.evaluate())
+  const updated = await f.open()
+  const stale = await updated.evaluate()
+  assert.equal(stale.approval.status, 'stale')
+  assert.equal(stale.ci.status, 'missing')
+  f.rows.push({...f.comment(stale.approval.command), id: 2})
+  assert.equal((await updated.evaluate()).passed, false)
+  f.run.pull_requests[0].base.sha = f.pr.base.sha
+  assert.equal((await updated.evaluate()).passed, true)
+})
+
+test('a second open PR sharing the approved head or incomplete listings prevent success', async () => {
+  const f = fixture()
+  f.rows.push(f.comment((await (await f.open()).evaluate()).approval.command))
+  const full = [f.pr, ...Array.from({length:49}, (_,i) => ({number:i+10, head:{sha:base}}))]
+  for (const last of [[{number:8, head:{sha:revision}}], [f.pr], [{}], null]) {
+    const gate = await managed(f.scope, path => path.includes('/pulls?')
+      ? (path.endsWith('page=1') ? full : last) : f.read(path))
+    await assert.rejects(gate.evaluate())
+  }
+  const gate = await managed(f.scope, path => path.includes('/pulls?')
+    ? (path.endsWith('page=1') ? full : []) : f.read(path))
+  assert.equal((await gate.evaluate()).passed, true)
 })

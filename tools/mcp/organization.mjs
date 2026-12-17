@@ -121,12 +121,37 @@ async function ci(scope, state, read) {
   return {status:passed ? 'passed' : 'blocked',runId:run.id,attempt:run.run_attempt,checks}
 }
 
+// GitHub commit statuses are shared by PRs with the same head SHA.
+// Check every open PR targeting the protected branch before allowing success.
+async function uniqueHead(scope, rule, read) {
+  let matches = 0
+  for (let page = 1; page <= 10; page++) {
+    const rows = await read(scope.repo+'/pulls?state=open&base='+encodeURIComponent(rule.base)+'&per_page=50&page='+page)
+    requireFact(Array.isArray(rows) && rows.length <= 50)
+    for (const row of rows) {
+      requireFact(sha.test(row.head?.sha) && Number.isSafeInteger(row.number))
+      if (row.head.sha !== scope.revision) continue
+      matches++
+      requireFact(row.number === scope.number && matches === 1)
+    }
+    if (rows.length < 50) return requireFact(matches === 1)
+  }
+  throw Error('Incomplete open PR inventory.')
+}
+
 export async function managed(scope,read=get) {
   const state = await resolve(scope,read)
   const {org,config,digest,fingerprint} = state
   const policy = {revision:org.revision,digest,scope:fingerprint}
   async function evaluate() {
     const [owner,validation] = await Promise.all([approval(scope,state,read),ci(scope,state,read)])
+    // A decision or admin grant may change while the CI requests are in flight.
+    // A replacement approval must be evaluated from the beginning too.
+    if (owner.status === 'approved' && validation.status === 'passed') {
+      await uniqueHead(scope,state.rule,read)
+      const current = await approval(scope,state,read)
+      requireFact(current.status === 'approved' && current.commentId === owner.commentId)
+    }
     const final = await resolve(scope,read)
     requireFact(final.fingerprint === fingerprint)
     return {
