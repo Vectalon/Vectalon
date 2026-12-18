@@ -19,7 +19,13 @@ Core owns versioned workflow, policy and evidence contracts. Vectalon owns MCP d
 
 ## Next action and audit boundary
 
-Test model adherence on reviewed tasks in real repositories with human approval stops. Use Angular, JavaScript, TypeScript, Swift and Ruby as initial examples. Record client versions, configuration digests, missed steps, check results and user effort without exporting customer code. Qualify both private repositories with an approved open PR through a central policy revision and permission change. Confirm that scheduled checks invalidate obsolete decisions and leave unchanged approvals alone. Dispatch refresh on main after urgent changes. The four-hour private recheck is proposed and has no live qualification yet. Exercise shared-head blocking on live PRs before expanding enforcement. Keep stale evidence separate. Do not treat an agent’s bookmark as verification.
+Test model adherence on reviewed tasks in real repositories with human approval stops. Use Angular, JavaScript, TypeScript, Swift and Ruby as initial examples. Record client versions, configuration digests, missed steps, check results and user effort without exporting customer code. Qualify both private repositories with an approved open PR through a central policy revision and permission change. Confirm that scheduled checks invalidate obsolete decisions and leave unchanged approvals alone. Dispatch refresh on main after urgent changes. The four-hour private recheck is installed. Both schedulers ran discovery with no eligible PRs. Live retention and invalidation still need eligible private PRs. Exercise shared-head blocking on live PRs before expanding enforcement. Keep stale evidence separate. Do not treat an agent’s bookmark as verification.
+
+### Verification · 18 December 2026
+
+- **Private refresh.** Core #21 and Admin #18 are on main. The first observed scheduled runs were Core 50152041539 and Admin 50153225623. Both completed discovery with no candidates, as did the manual runs 50062028066 and 50062034941. These runs establish trigger execution only. The regression test for two repositories demonstrated policy invalidation and isolated access loss using fixtures.
+- **Operator evidence.** Admin commit 3718a2c adds a read-only refresh report. It distinguished the original #83 success publication from the later failure publication on the same head. A successful publisher job does not establish why a decision changed. Inspect the evaluation log and commit status together.
+- **Next live check.** Leave an approved PR open in each private repository. Observe an unchanged scheduled pass before testing the next reviewed policy revision. Record the head, branch tip, workflow run and published status. Use a separate test organization for permission changes that could lock out the only administrator.
 
 ### Verification · 17 December 2026
 
