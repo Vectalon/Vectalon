@@ -232,3 +232,26 @@ test('fresh evaluations invalidate two repositories after external changes with 
   assert.equal(lost.passed, false)
   assert.equal((await (await repos[1].open()).evaluate()).passed, true)
 })
+
+test('a resumed gate checks current admin permission and shared heads on every handoff', async () => {
+  const f = fixture()
+  const open = [f.pr]
+  const gate = await managed(f.scope, path => path.includes('/pulls?') ? open : f.read(path))
+  f.rows.push(f.comment((await gate.evaluate()).approval.command))
+  assert.equal((await gate.evaluate()).passed, true)
+  for (const role of ['write','read','none']) {
+    f.permission.permission = role
+    const report = await gate.evaluate()
+    assert.equal(report.approval.status, 'unauthorized')
+    assert.equal(report.ci.status, 'passed')
+    assert.equal(report.passed, false)
+    assert.equal(accessible(gate.config, report, 4), false)
+  }
+  open.push({...f.pr, number:8})
+  f.permission.permission = 'admin'
+  await assert.rejects(gate.evaluate(), /Untrusted or incomplete/)
+  open.pop()
+  assert.equal((await gate.evaluate()).passed, true)
+  f.permission.user.id++
+  assert.equal((await gate.evaluate()).passed, false)
+})
