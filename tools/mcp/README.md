@@ -79,3 +79,12 @@ Only open, same-repository, non-draft PRs qualify. The evaluator rejects changed
 A main push runs **Refresh Vectalon approvals** for previously successful open PRs from this repository. After changes to an external policy or administrator access, run that workflow manually on main in each affected repository. It republishes results. The separate **Vectalon governance** diagnostic accepts one PR number and does not publish. A PR state change emits a read-only signal and the default-branch workflow reads the current PR independently.
 
 To verify invalidation, leave a passing PR open, advance main with a different reviewed change and inspect the refresh run. Confirm that the original head now has a failed status and the old decision is stale. Update the branch, wait for CI and obtain a fresh owner decision. Refresh is asynchronous. A failed discovery job or a list over 256 candidates requires operator attention.
+
+### Publish a signed policy and refresh both private repositories
+
+Use a trusted operator checkout at the Vectalon repository root. The operator needs Git push access over SSH for publication and GitHub CLI permission to run Actions in Core and Admin. Keep that write access out of the MCP server and public workflows.
+
+1. Run `node tools/mcp/publish-policy.mjs --check` to read the current signed policy revision from GitHub.
+2. Prepare a reviewed signed successor in a single commit directly above central main, changing only `.github/vectalon-policy.json`. Run `node tools/mcp/publish-policy.mjs --push` where direct pushes are permitted. The command verifies the signature, source, revision and gate order, pushes the exact commit, confirms the remote SHA and requests both refreshes concurrently.
+3. For a regular merge, external role change or partial delivery, use `node tools/mcp/publish-policy.mjs --refresh` from the trusted checkout. It requests the same two refreshes without pushing. A plain Git push or merge does not invoke this command. The private hourly schedules remain a fallback and may be delayed.
+4. Check both returned run URLs and the status for each affected head. Exit 2 means publication or delivery needs investigation. An accepted request establishes dispatch only. The Admin refresh report distinguishes empty discovery, evaluation, retention and publication. Check live eligibility before merge.
