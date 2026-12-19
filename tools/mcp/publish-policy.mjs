@@ -17,13 +17,21 @@ async function run(bin,...args) {
 }
 
 export async function refreshBoth(dispatch) {
-  const attempts = await Promise.allSettled(targets.map(async repo=>dispatch(repo)))
+  const attempts = await Promise.allSettled(targets.map(async repo=>{
+    const url = await dispatch(repo)
+    const prefix = 'https://github.com/'+repo+'/actions/runs/'
+    if (!url.startsWith(prefix) || !/^[1-9][0-9]*$/.test(url.slice(prefix.length))) {
+      throw Error('Missing or mismatched dispatch receipt')
+    }
+    return url
+  }))
   return attempts.map((attempt,i)=>attempt.status==='fulfilled'
     ? {repo:targets[i],accepted:true,run:attempt.value}
     : {repo:targets[i],accepted:false})
 }
 
 export async function publish(mode, command=run, trustedKey=key) {
+  const startedAt=new Date().toISOString()
   if (!['--push','--refresh','--check'].includes(mode)) throw Error('Invalid mode')
   const git = (...args)=>command('git',...args)
   const api = async path=>JSON.parse(await command('gh','api','repos/'+central+(path ? '/'+path : '')))
@@ -58,7 +66,7 @@ export async function publish(mode, command=run, trustedKey=key) {
   if (await ref()!==head) throw Error('Central main changed. Verify it before retrying refresh.')
   const results=mode==='--check' ? [] : await refreshBoth(repo=>
     command('gh','workflow','run','vectalon-refresh.yml','--repo',repo,'--ref','main'))
-  return {head,revision,results}
+  return {mode,startedAt,finishedAt:new Date().toISOString(),head,revision,results}
 }
 
 if (process.argv[1] && import.meta.url===pathToFileURL(process.argv[1]).href) {

@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {generateKeyPairSync,sign} from 'node:crypto'
-import {publish} from './publish-policy.mjs'
+import {publish,refreshBoth} from './publish-policy.mjs'
 
 const {privateKey,publicKey}=generateKeyPairSync('ed25519')
 const base='a'.repeat(40), head='b'.repeat(40), file='.github/vectalon-policy.json'
@@ -39,7 +39,7 @@ function fixture(options={}) {
       assert.deepEqual(rest,['vectalon-refresh.yml','--repo',repo,'--ref','main'])
       writes.push(repo)
       if (repo===options.fail) throw Error()
-      return 'accepted'
+      return 'https://github.com/'+repo+'/actions/runs/123'
     }
     throw Error('unexpected command')
   }
@@ -48,7 +48,11 @@ function fixture(options={}) {
 
 test('publish exact signed successor and request both refreshes after main advances',async()=>{
   const f=fixture()
-  assert.equal((await f.run('--push')).revision,2)
+  const receipt=await f.run('--push')
+  assert.equal(receipt.revision,2)
+  assert.equal(receipt.mode,'--push')
+  assert.ok(Date.parse(receipt.startedAt)<=Date.parse(receipt.finishedAt))
+  assert.ok(receipt.results.every(row=>row.accepted))
   assert.deepEqual(f.writes,['push','Vectalon/core','Vectalon/admin'])
 })
 test('no write on tampering, rollback, skipped revision, extra file or wrong source',async()=>{
@@ -69,4 +73,12 @@ test('check is read only and retry reports partial failure without a second push
   assert.deepEqual(f.writes,[])
   assert.deepEqual((await f.run('--refresh')).results.map(row=>row.accepted),[false,true])
   assert.deepEqual(f.writes,['Vectalon/core','Vectalon/admin'])
+})
+
+test('missing and cross-repository run URLs never confirm delivery',async()=>{
+  for (const url of ['', 'https://github.com/Vectalon/core/actions/runs/123?x']) {
+    assert.ok((await refreshBoth(async()=>url)).every(row=>!row.accepted))
+  }
+  const rows=await refreshBoth(async()=>'https://github.com/Vectalon/core/actions/runs/123')
+  assert.deepEqual(rows.map(row=>row.accepted),[true,false])
 })
