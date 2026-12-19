@@ -1,15 +1,18 @@
 // Trusted CI/terminal entry point. Never load a checkout or configuration from the PR.
 import { readFileSync } from 'node:fs'
+import { compareStatus } from './publication.mjs'
 import { get } from './github.mjs'
 import { gateDiagnostic, managed, target } from './organization.mjs'
 
 const {central, publicKey} = JSON.parse(readFileSync(new URL('./managed-launcher.json',import.meta.url)))
-const [repo, number] = process.argv.slice(2)
+const [repo, number, option, ...extra] = process.argv.slice(2)
 try {
+  if (extra.length || (option!==undefined && option!=='--status')) throw Error('Invalid arguments')
   target([central, publicKey, repo, number, '0'.repeat(40)])
   const pr = await get(repo+'/pulls/'+number)
   const scope = target([central,publicKey,repo,number,pr.head.sha])
-  const report = await (await managed(scope)).evaluate()
+  const control = await managed(scope)
+  const report = option==='--status' ? await compareStatus(scope,control,get) : await control.evaluate()
   console.log(JSON.stringify(report,null,2))
   if (!report.passed) process.exitCode = 1
 } catch (error) {

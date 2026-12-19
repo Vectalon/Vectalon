@@ -90,3 +90,11 @@ Use a trusted operator checkout at the Vectalon repository root. The operator ne
 4. Check both returned run URLs and the status for each affected head. Exit 2 means publication or delivery needs investigation. An accepted request establishes dispatch only. The Admin refresh report distinguishes empty discovery, evaluation, retention and publication. Check live eligibility before merge.
 
 Save the publisher's stdout as a JSON receipt in a private operator workspace. It includes the command mode, local UTC start and finish, confirmed commit, revision and per-repository run URLs. Missing or mismatched URLs leave delivery unconfirmed. Inspect Actions before retrying to avoid an unnecessary duplicate. The finish time measures dispatch completion. Use Admin's `refresh:compare` with `--dispatched` and the receipt to measure through actual status publication after a scheduled retention control.
+
+### Compare live eligibility and publication
+
+From the trusted checkout with read access to commit statuses and managed evidence, run `node tools/mcp/check-pr.mjs ORG/PROJECT PR_NUMBER --status`. This operator check reads the latest Vectalon status on the pinned SHA before and after evaluation. It makes no writes and does not alter the default gate.
+
+- Exit 0 requires `both-pass`. The current decision passed and the same green Actions status was visible on both reads. This comparison does not certify that the status was issued for this PR or authorize a merge.
+- Exit 1 includes `published-pass-live-block`, `published-failure-live-pass`, `both-block`, pending, error and missing statuses. Treat a shared head as blocked even if GitHub still shows green. After resolving the conflict, verify current eligibility before rerunning the trusted governance check. Never post a passing status directly.
+- Exit 2 means the comparison was unavailable. Check permissions, changed status IDs, unexpected publishers and incomplete history. If the first 100 statuses lack the context, the comparison cannot establish absence.
