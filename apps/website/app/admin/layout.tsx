@@ -3,6 +3,7 @@ import { LogoutButton } from './components/LogoutButton'
 
 const LINKS = [
   { href: '/admin', label: 'Overview', icon: '◉' },
+  { href: '/admin/workflows', label: 'Workflows', icon: '◇' },
   { href: '/admin/access', label: 'Operator access', icon: '◈' },
   { href: '/admin/licenses', label: 'Licenses', icon: '🔑' },
   { href: '/admin/trials', label: 'Trials', icon: '🧪' },
@@ -17,7 +18,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
       <aside className="hidden w-52 shrink-0 flex-col gap-1 md:flex">
         <div className="mb-4 px-2">
           <div className="font-mono text-sm font-bold text-slate-50">vectalon<span className="text-brand">/admin</span></div>
-          <div className="mt-1 text-xs text-slate-500">License — revenue — trials</div>
+          <div className="mt-1 text-xs text-slate-500">Workflows and operations</div>
         </div>
         {LINKS.map(l => (
           <Link
@@ -36,6 +37,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
       <div className="min-w-0 flex-1">
         <div className="mb-6 flex items-center justify-between border-b border-ink-700/60 pb-4 md:hidden">
           <span className="font-mono text-sm font-bold text-slate-50">vectalon<span className="text-brand">/admin</span></span>
+          <Link href="/admin/workflows" className="text-sm text-slate-300">Workflows</Link>
           <LogoutButton />
         </div>
         {children}
