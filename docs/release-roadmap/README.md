@@ -23,6 +23,7 @@ Test model adherence on reviewed tasks in real repositories with human approval 
 
 ### Verification · 19 December 2026
 
+- **Live duplicate and recovery.** The evaluator at 09a3f7f checked Core #22 against live GitHub data with the signed revision 3 control. It passed with #22 alone, rejected the shared commit while draft #23 was open and passed after cleanup. Production stayed on revision 4 and published another failure on an already failing commit. Admin 39be1ed archives these observations. Repeat with a current green approval before claiming published green-to-red enforcement.
 - **Reviewer access.** A local replay of the signed revision 3 control for Core #22 withheld authentication on each GitHub permission read in turn. GitHub returned HTTP 401 both times and the evaluator blocked handoff. Authenticated reads restored the historical control. Simulated write, read and absent roles each returned unauthorized. The organization retained its only administrator. Test actual role removal separately. MCP and CLI diagnostics distinguish an unavailable permission check from a shared head without returning raw errors.
 
 - **Scheduled retention.** Core #22 and Admin #19 had passing signed revision 3 decisions. On 18 December at 18:21 UTC the first attempts of scheduled runs 50359440086 and 50359520521 evaluated both PRs successfully and skipped publication. Both original green status IDs remained current. Delivery was delayed despite the hourly schedule.
