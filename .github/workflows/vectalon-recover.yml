@@ -1,0 +1,53 @@
+name: Recheck Vectalon after duplicate closure
+on:
+  pull_request_target:
+    types: [closed]
+    branches: [main]
+permissions: {}
+jobs:
+  discover:
+    # Only read GitHub metadata. Never check out or execute PR content.
+    if: >-
+      github.event.pull_request.merged == false &&
+      github.event.pull_request.head.repo.id == github.event.repository.id
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    permissions:
+      pull-requests: read
+    outputs:
+      pr: ${{ steps.find.outputs.pr }}
+    steps:
+      - id: find
+        env:
+          GH_TOKEN: ${{ github.token }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          CLOSED: ${{ github.event.pull_request.number }}
+          REPO_ID: ${{ github.event.repository.id }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$HEAD_SHA" =~ ^[0-9a-f]{40}$ && "$CLOSED" =~ ^[1-9][0-9]*$ && "$REPO_ID" =~ ^[1-9][0-9]*$ ]] || exit 1
+          gh api --paginate "repos/$GITHUB_REPOSITORY/pulls?base=main&state=open&per_page=100" > "$RUNNER_TEMP/pages"
+          pr=$(jq -rs --arg sha "$HEAD_SHA" --argjson repo "$REPO_ID" --argjson closed "$CLOSED" '
+            if length == 0 or any(.[]; type != "array") then error("Bad PR inventory") else . end
+            | [.[][] | select(.head.sha == $sha)]
+            | select(length == 1) | .[0]
+            | select(.number != $closed and .head.repo.id == $repo and .draft == false)
+            | .number' "$RUNNER_TEMP/pages")
+          if [[ -n "$pr" ]]; then
+            [[ "$pr" =~ ^[1-9][0-9]*$ ]] || exit 1
+            echo "pr=$pr" >> "$GITHUB_OUTPUT"
+          fi
+  recover:
+    needs: discover
+    if: needs.discover.outputs.pr != ''
+    permissions:
+      actions: read
+      contents: read
+      pull-requests: read
+      statuses: write
+    uses: ./.github/workflows/vectalon-gate.yml
+    with:
+      refresh: true
+      pr: ${{ needs.discover.outputs.pr }}
+      expected_head: ${{ github.event.pull_request.head.sha }}

@@ -13,6 +13,9 @@ on:
       refresh:
         type: boolean
         required: true
+      expected_head:
+        type: string
+        required: false
   workflow_dispatch:
     inputs:
       pr:
@@ -27,7 +30,10 @@ jobs:
   evaluate:
     if: >-
       github.ref == 'refs/heads/main' &&
-      (github.event_name == 'workflow_dispatch' ||
+      ((github.event_name == 'pull_request_target' && github.event.action == 'closed' &&
+        inputs.refresh && inputs.pr != '' && inputs.expected_head != '' &&
+        inputs.expected_head == github.event.pull_request.head.sha) ||
+       github.event_name == 'workflow_dispatch' ||
        (github.event_name == 'push' && inputs.refresh && inputs.pr != '') ||
        (github.event.issue.pull_request && (github.event.action != 'created' || contains(github.event.comment.body, '/vectalon'))) ||
        (github.event.workflow_run.event == 'pull_request' && github.event.workflow_run.pull_requests[0].number))
@@ -40,19 +46,21 @@ jobs:
     outputs:
       sha: ${{ steps.head.outputs.sha }}
     env:
+      EXPECTED_HEAD: ${{ inputs.expected_head }}
       PR_NUMBER: ${{ github.event.issue.number || github.event.workflow_run.pull_requests[0].number || inputs.pr }}
     steps:
       - id: head
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          [[ "$PR_NUMBER" =~ ^[1-9][0-9]*$ ]]
+          [[ "$PR_NUMBER" =~ ^[1-9][0-9]*$ ]] || exit 1
           sha=$(gh api "repos/$GITHUB_REPOSITORY/pulls/$PR_NUMBER" --jq 'select(.state=="open" and .base.ref=="main" and .head.repo.id==.base.repo.id) | .head.sha')
-          [[ "$sha" =~ ^[0-9a-f]{40}$ ]]
+          [[ "$sha" =~ ^[0-9a-f]{40}$ ]] || exit 1
+          [[ -z "$EXPECTED_HEAD" || "$EXPECTED_HEAD" == "$sha" ]] || exit 1
           echo "sha=$sha" >> "$GITHUB_OUTPUT"
       - name: Install trusted evaluator without checking out the pull request
         run: |
-          pin=9ef6602f071a421de2986bcb8d12c5e783759775
+          pin=2fdef71e556a80a8de8a555a4c985c1cbb7ff51f
           git init -q
           git fetch --no-tags --depth=1 https://github.com/Vectalon/Vectalon.git "$pin"
           git checkout "$pin" -- tools/mcp
@@ -81,6 +89,6 @@ jobs:
           SHA: ${{ needs.evaluate.outputs.sha }}
           STATE: ${{ needs.evaluate.result == 'success' && 'success' || 'failure' }}
         run: |
-          [[ "$SHA" =~ ^[0-9a-f]{40}$ ]]
+          [[ "$SHA" =~ ^[0-9a-f]{40}$ ]] || exit 1
           gh api --silent -X POST "repos/$GITHUB_REPOSITORY/statuses/$SHA" -f state="$STATE" \
             -f context='Vectalon / workflow' -f target_url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"

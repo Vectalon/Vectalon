@@ -35,6 +35,7 @@ jobs:
         run: |
           npm ci --prefix tools/mcp --ignore-scripts
           npm test --prefix tools/mcp
+          python3 scripts/test-duplicate-recovery.py
 
       - name: Validate product manifest
         run: pnpm product:check
