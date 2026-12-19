@@ -98,3 +98,24 @@ From the trusted checkout with read access to commit statuses and managed eviden
 - Exit 0 requires `both-pass`. The current decision passed and the same green Actions status was visible on both reads. This comparison does not certify that the status was issued for this PR or authorize a merge.
 - Exit 1 includes `published-pass-live-block`, `published-failure-live-pass`, `both-block`, pending, error and missing statuses. Treat a shared head as blocked even if GitHub still shows green. After resolving the conflict, verify current eligibility before rerunning the trusted governance check. Never post a passing status directly.
 - Exit 2 means the comparison was unavailable. Check permissions, changed status IDs, unexpected publishers and incomplete history. If the first 100 statuses lack the context, the comparison cannot establish absence.
+
+### Add project guidance to an organization workflow
+
+A repository owner can request extra steps in the assignment reviewed and signed by the organization operator. Add either or both fields to the existing assignment before signing it.
+
+```json
+{
+  "beforeApproval": [
+    {"phase":"review","instruction":"Compare the new response fields with the published API contract."}
+  ],
+  "beforeHandoff": [
+    {"phase":"documentation","instruction":"Link the migration guide in the release notes."}
+  ]
+}
+```
+
+Each list accepts one to eight unique steps. Use requirements, design, plan, implementation, review or documentation. Keep the combined workflow at 32 steps or fewer. Organization steps remain in order. The assignment's jobs still extend the required CI checks. Changes invalidate old decisions and workflow bookmarks. Guidance alone cannot prove work was done.
+
+### Recovery after a duplicate closes
+
+Install the recovery workflow alongside the reusable governance gate. On closure of an unmerged same-repository PR targeting main, trusted discovery looks for one remaining open PR at that exact head. It skips drafts, foreign heads and ambiguous inventories. The gate checks the head again and evaluates current policy, reviewer access, approval and CI before publishing. A moved head cannot inherit the result. If eligibility changed, address the reported blocker and review the new decision. Use the read-only status comparison to confirm the outcome.

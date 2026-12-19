@@ -284,3 +284,39 @@ test('duplicate inventory rows cannot be misreported as another PR',async()=>{
     await assert.rejects(gate.evaluate(),/Untrusted or incomplete/)
   }
 })
+
+test('signed project guidance preserves gate order, checks and invalidates earlier approval',async()=>{
+  const f=fixture()
+  const original=await f.open()
+  f.rows.push(f.comment((await original.evaluate()).approval.command))
+  const review={phase:'review',instruction:'Inspect the API migration.'}
+  const docs={phase:'documentation',instruction:'Update the migration guide.'}
+  f.rule.beforeApproval=[review]
+  f.rule.beforeHandoff=[docs]
+  const next=await f.open()
+  const report=await next.evaluate()
+  assert.equal(report.approval.status,'stale')
+  assert.notEqual(next.digest,original.digest)
+  assert.deepEqual(next.config.steps.map(step=>step.phase),
+    ['implementation','review','approval','verification','documentation','handoff'])
+  assert.deepEqual(next.config.steps[3].checks,['verify'])
+  assert.equal(accessible(next.config,report,4),false)
+  f.rows.push({...f.comment(report.approval.command),id:2})
+  f.job.conclusion='failure'
+  assert.equal(accessible(next.config,await next.evaluate(),5),false)
+  f.job.conclusion='success'
+  assert.equal((await next.evaluate()).passed,true)
+})
+
+test('signed additions cannot supply gates, pretend to verify or overflow workflow bounds',async()=>{
+  const f=fixture()
+  for (const phase of ['approval','verification','handoff']) {
+    f.rule.beforeApproval=[{phase,instruction:'replace a gate'}]
+    await assert.rejects(f.open())
+  }
+  f.rule.beforeApproval=[{phase:'review',instruction:'Review',checks:['verify']}]
+  await assert.rejects(f.open())
+  f.rule.beforeApproval=[{phase:'review',instruction:'Review'}]
+  f.org.workflow.steps.unshift(...Array(28).fill({phase:'plan',instruction:'Plan'}))
+  await assert.rejects(f.open())
+})

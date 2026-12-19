@@ -59,7 +59,11 @@ async function resolve(scope, read) {
   requireFact(phases.filter(p=>p==='approval').length===1 && phases.filter(p=>p==='verification').length===1 &&
     phases.indexOf('approval') < phases.indexOf('verification') && phases.at(-1)==='handoff')
   const config = structuredClone(org.workflow)
-  const verification = config.steps[phases.indexOf('verification')]
+  // Insert guidance without replacing policy gates or accepting local evidence.
+  config.steps.splice(phases.indexOf('approval'),0,...(rule.beforeApproval ?? []))
+  config.steps.splice(config.steps.length-1,0,...(rule.beforeHandoff ?? []))
+  requireFact(config.steps.length<=32)
+  const verification = config.steps.find(step=>step.phase==='verification')
   verification.checks = [...new Set([...(verification.checks ?? []), ...rule.jobs])]
   const digest = hash([org,rule])
   const fingerprint = hash(['vectalon-approval/v1',digest,rule.repositoryId,number,revision,base,pr.user.id])
