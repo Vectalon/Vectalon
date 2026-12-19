@@ -1,4 +1,4 @@
-import { managed, target, accessible } from './organization.mjs'
+import { gateDiagnostic, managed, target, accessible } from './organization.mjs'
 import { githubScope, inspect, evidenceTool } from './github.mjs'
 import { session } from './progress.mjs'
 import Ajv from 'ajv'
@@ -54,8 +54,8 @@ async function start(argv) {
         const report = control ? await control.evaluate() : await inspect(scope)
         progress?.status()
         return { content: [{type:'text', text:JSON.stringify({ ...report, workflowDigest:digest, policy })}] }
-      } catch {
-        return failure('Evidence unavailable. Check GitHub access, rate limits and the pinned revision. No result was verified.')
+      } catch (error) {
+        return failure(gateDiagnostic(error, 'Evidence unavailable. Check GitHub access, rate limits and the pinned revision. No result was verified.'))
       }
     }
     const moving = progress && params.name === 'workflow_advance'
@@ -75,8 +75,8 @@ async function start(argv) {
       }
       if (moving) bookmark = progress.advance(args.run, args.from)
       else if (!control) bookmark = progress?.status()
-    } catch {
-      if (control) return failure('Managed evidence or progress unavailable. Recheck the PR, policy and current revision.')
+    } catch (error) {
+      if (control) return failure(gateDiagnostic(error, 'Managed evidence or progress unavailable. Recheck the PR, policy and current revision.'))
       return failure('Bookmark unavailable. Read workflow_step again. If the revision, policy or workflow changed, restart the server.')
     }
     const position = args.step ?? bookmark?.cursor ?? 1

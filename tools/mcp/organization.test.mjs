@@ -1,7 +1,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { generateKeyPairSync, sign } from 'node:crypto'
-import { managed, accessible, target } from './organization.mjs'
+import { gateDiagnostic, SharedHead, PermissionUnavailable, managed, accessible, target } from './organization.mjs'
 
 const {privateKey,publicKey} = generateKeyPairSync('ed25519')
 const pin = publicKey.export({type:'spki',format:'der'}).toString('base64')
@@ -249,9 +249,38 @@ test('a resumed gate checks current admin permission and shared heads on every h
   }
   open.push({...f.pr, number:8})
   f.permission.permission = 'admin'
-  await assert.rejects(gate.evaluate(), /Untrusted or incomplete/)
+  await assert.rejects(gate.evaluate(), SharedHead)
   open.pop()
   assert.equal((await gate.evaluate()).passed, true)
   f.permission.user.id++
   assert.equal((await gate.evaluate()).passed, false)
+})
+
+test('a denied permission lookup interrupts both initial and final checks without leaking the response',async()=>{
+  const f=fixture()
+  f.rows.push(f.comment((await (await f.open()).evaluate()).approval.command))
+  for (const denied of [1,2]) {
+    let reads=0
+    const gate=await managed(f.scope,path=>{
+      if (path.endsWith('/permission') && ++reads===denied) throw Error('private response')
+      return f.read(path)
+    })
+    await assert.rejects(gate.evaluate(),error=>{
+      assert.ok(error instanceof PermissionUnavailable)
+      assert.match(gateDiagnostic(error,'unknown'),/reviewer permissions/)
+      assert.doesNotMatch(error.message,/private response/)
+      return true
+    })
+    assert.equal((await gate.evaluate()).passed,true)
+  }
+  assert.equal(gateDiagnostic(Error('private response'),'unknown'),'unknown')
+})
+
+test('duplicate inventory rows cannot be misreported as another PR',async()=>{
+  const f=fixture()
+  f.rows.push(f.comment((await (await f.open()).evaluate()).approval.command))
+  for (const duplicate of [f.pr,{...f.pr,number:0}]) {
+    const gate=await managed(f.scope,path=>path.includes('/pulls?')?[f.pr,duplicate]:f.read(path))
+    await assert.rejects(gate.evaluate(),/Untrusted or incomplete/)
+  }
 })

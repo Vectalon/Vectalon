@@ -1,7 +1,7 @@
 // Trusted CI/terminal entry point. Never load a checkout or configuration from the PR.
 import { readFileSync } from 'node:fs'
 import { get } from './github.mjs'
-import { managed, target } from './organization.mjs'
+import { gateDiagnostic, managed, target } from './organization.mjs'
 
 const {central, publicKey} = JSON.parse(readFileSync(new URL('./managed-launcher.json',import.meta.url)))
 const [repo, number] = process.argv.slice(2)
@@ -12,7 +12,7 @@ try {
   const report = await (await managed(scope)).evaluate()
   console.log(JSON.stringify(report,null,2))
   if (!report.passed) process.exitCode = 1
-} catch {
-  console.error('Managed check unavailable. Verify repository, head, approval policy and GitHub access. No pass recorded.')
+} catch (error) {
+  console.error(gateDiagnostic(error, 'Managed check unavailable. Verify repository, head, approval policy and GitHub access. No pass recorded.'))
   process.exitCode = 2
 }

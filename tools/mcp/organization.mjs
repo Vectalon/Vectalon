@@ -83,7 +83,12 @@ async function approval(scope, state, read) {
       !latest.created_at || latest.updated_at !== latest.created_at) return {status:'edited-or-delegated', ...required}
   const actor = latest.user
   requireFact(/^[a-zA-Z0-9-]+$/.test(actor.login))
-  const permission = await read(scope.repo+'/collaborators/'+actor.login+'/permission')
+  let permission
+  try {
+    permission = await read(scope.repo+'/collaborators/'+actor.login+'/permission')
+  } catch {
+    throw new PermissionUnavailable()
+  }
   if (permission.user?.id !== org.ownerId || permission.permission !== 'admin') return {status:'unauthorized'}
   const status = latest.body.trim() === command ? 'approved' : latest.body.trim() === revoke ? 'revoked' : 'stale'
   return {status, actorId:actor.id, commentId:latest.id, ...required}
@@ -127,6 +132,25 @@ async function ci(scope, state, read) {
   return {status:passed ? 'passed' : 'blocked',runId:run.id,attempt:run.run_attempt,checks}
 }
 
+// Expose only fixed diagnostics. GitHub failures may contain private data.
+export class PermissionUnavailable extends Error {
+  constructor() {
+    super('Cannot confirm current reviewer permissions. Restore GitHub access and recheck before handoff.')
+  }
+}
+
+export class SharedHead extends Error {
+  constructor() {
+    super('Another open PR targeting this branch shares the commit. Resolve the duplicate and recheck before handoff.')
+  }
+}
+
+export function gateDiagnostic(error, fallback) {
+  if (error instanceof SharedHead) return new SharedHead().message
+  if (error instanceof PermissionUnavailable) return new PermissionUnavailable().message
+  return fallback
+}
+
 // GitHub commit statuses are shared by PRs with the same head SHA.
 // Check every open PR targeting the protected branch before allowing success.
 async function uniqueHead(scope, rule, read) {
@@ -135,10 +159,11 @@ async function uniqueHead(scope, rule, read) {
     const rows = await read(scope.repo+'/pulls?state=open&base='+encodeURIComponent(rule.base)+'&per_page=50&page='+page)
     requireFact(Array.isArray(rows) && rows.length <= 50)
     for (const row of rows) {
-      requireFact(sha.test(row.head?.sha) && Number.isSafeInteger(row.number))
+      requireFact(sha.test(row.head?.sha) && Number.isSafeInteger(row.number) && row.number > 0)
       if (row.head.sha !== scope.revision) continue
+      if (row.number !== scope.number) throw new SharedHead()
       matches++
-      requireFact(row.number === scope.number && matches === 1)
+      requireFact(matches === 1)
     }
     if (rows.length < 50) return requireFact(matches === 1)
   }
