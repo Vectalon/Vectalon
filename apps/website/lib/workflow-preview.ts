@@ -41,7 +41,9 @@ export async function previewWorkflow(org:unknown, rule:unknown) {
   if (steps.length>32) throw Error('The combined workflow exceeds 32 steps.')
   checks[0].checks=[...new Set([...(checks[0].checks ?? []),...rule.jobs])]
   const additions=new Set([...(rule.beforeApproval ?? []),...(rule.beforeHandoff ?? [])])
-  return {revision:org.revision,repository:rule.repositoryId,base:rule.base,workflowId:rule.workflowId,
+  if (checks[0].checks.length>12 || new TextEncoder().encode(JSON.stringify(config)).length>65536)
+    throw Error('The combined workflow exceeds MCP limits of 12 verification checks or 64 KiB.')
+  return {config,revision:org.revision,repository:rule.repositoryId,base:rule.base,workflowId:rule.workflowId,
     policyDigest:await digest([org,rule]),workflowDigest:await digest(config),name:config.name,
     steps:steps.map(s=>({...s,local:additions.has(s)}))}
 }

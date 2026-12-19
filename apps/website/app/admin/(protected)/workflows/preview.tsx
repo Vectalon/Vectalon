@@ -9,7 +9,8 @@ async function read(value:FormDataEntryValue|null) {
   catch { throw Error('One of the selected files contains invalid JSON.') }
 }
 
-export function WorkflowPreview() {
+export function WorkflowPreview({onImport}:{onImport:(text:string)=>void}) {
+  const [source,setSource]=useState('')
   const generation=useRef(0)
   const [draft,setDraft]=useState<Awaited<ReturnType<typeof previewWorkflow>>|null>(null)
   const [message,setMessage]=useState('')
@@ -25,8 +26,11 @@ export function WorkflowPreview() {
     const data=new FormData(event.currentTarget)
     setMessage('Reading files…')
     try {
-      const result=await previewWorkflow(await read(data.get('org')),await read(data.get('rule')))
+      const organization=await read(data.get('org'))
+      const assignment=await read(data.get('rule'))
+      const result=await previewWorkflow(organization,assignment)
       if (generation.current!==id) return
+      setSource(JSON.stringify({organization,assignment},null,2))
       setDraft(result)
       setMessage('')
     } catch (error) {
@@ -36,7 +40,7 @@ export function WorkflowPreview() {
   return <section className="space-y-6 text-slate-200">
     <div>
       <h1 className="text-2xl font-semibold text-white">Workflow preview</h1>
-      <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-400">Review a repository’s steps alongside the organization policy before signing. Choose unsigned JSON files only. Files stay in this browser tab. Never select a signing key.</p>
+      <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-400">Review a repository’s steps alongside the organization policy before signing. Choose unsigned JSON files only. Files stay in this browser tab until you save a version. Never select a signing key.</p>
     </div>
     <form onSubmit={submit} onReset={clear} onChange={clear} className="rounded-xl border border-slate-700 bg-slate-900 p-5">
       <div className="grid gap-5 lg:grid-cols-2">
@@ -52,6 +56,7 @@ export function WorkflowPreview() {
       <p role="status" className="mt-2 text-sm text-amber-300">{message}</p>
     </form>
     {draft && <div aria-live="polite" className="space-y-4">
+      <button type="button" onClick={()=>onImport(source)} className="rounded-lg bg-white px-4 py-2 text-sm font-medium text-slate-950">Open in draft editor</button>
       <h2 className="text-xl font-semibold">{draft.name} · {draft.steps.length} steps</h2>
       <p className="text-sm text-slate-400">Repository {draft.repository} · {draft.base} · Policy revision {draft.revision} · CI workflow {draft.workflowId}</p>
       <p className="text-sm text-amber-300">Draft only. No signature, approval or CI result has been verified.</p>

@@ -119,3 +119,7 @@ Each list accepts one to eight unique steps. Use requirements, design, plan, imp
 ### Recovery after a duplicate closes
 
 Install the recovery workflow alongside the reusable governance gate. On closure of an unmerged same-repository PR targeting main, trusted discovery looks for one remaining open PR at that exact head. It skips drafts, foreign heads and ambiguous inventories. The gate checks the head again and evaluates current policy, reviewer access, approval and CI before publishing. A moved head cannot inherit the result. If eligibility changed, address the reported blocker and review the new decision. Use the read-only status comparison to confirm the outcome.
+
+### Use a reviewed registry release
+
+A platform administrator can open [Workflow releases](https://vectalon.in/admin/workflows), choose a repository and download the current published workflow.json. Check its SHA-256 against the workflow digest on the published version. Place it at a trusted path and launch the existing local MCP server with that absolute path. A later publication does not rewrite a previously downloaded file. To roll back, copy the desired historical configuration into a new draft, review it and publish the new version. Continue using signed managed mode for GitHub approval and CI enforcement.
