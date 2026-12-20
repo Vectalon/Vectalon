@@ -12,7 +12,7 @@ export async function POST(request: Request) {
     if (request.headers.get('origin') !== origin) return operatorJson({ ok: false, error: 'csrf-invalid' }, 403)
     const secret = operatorChallengeSecret()
     if (request.headers.get('x-vectalon-resume')==='1') {
-      const sealed=new NextRequest(request).cookies.get(OPERATOR_CHALLENGE_COOKIE)?.value
+      const sealed=new NextRequest(request.url,{headers:request.headers}).cookies.get(OPERATOR_CHALLENGE_COOKIE)?.value
       const now=Date.now()
       const current=sealed && openOperatorChallenge(sealed,secret,origin,now)
       if (!current) return operatorJson({ok:false},410)
