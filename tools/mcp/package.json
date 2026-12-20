@@ -3,6 +3,6 @@
   "private": true,
   "type": "module",
   "engines": { "node": ">=22" },
-  "scripts": { "test": "node --test workflow.test.mjs progress.test.mjs github.test.mjs organization.test.mjs" },
+  "scripts": { "test": "node --test workflow.test.mjs progress.test.mjs github.test.mjs organization.test.mjs publish-policy.test.mjs publication.test.mjs" },
   "dependencies": { "@modelcontextprotocol/sdk": "1.32.2", "ajv": "^8.17.1" }
 }

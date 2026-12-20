@@ -10,7 +10,7 @@ const provenancePath = resolve(website, 'contracts/admin/lifecycle/provenance.js
 describe('pinned Admin lifecycle snapshot', () => {
   it('records the approved Admin revision and passes self-contained snapshot verification', () => {
     const provenance = JSON.parse(readFileSync(provenancePath, 'utf8')) as { sourceCommit: string; files: Record<string, { sha256: string }> }
-    expect(provenance.sourceCommit).toBe('88cf692ae725ba5293d39a5782e566185d9af832')
+    expect(provenance.sourceCommit).toBe('59660b4909ceca9c01a37281e0a3a6a6679079b5')
     expect(Object.keys(provenance.files)).toEqual(expect.arrayContaining([
       'lib/admin-lifecycle/generated/service.ts',
       'lib/admin-lifecycle/generated/repository.ts',

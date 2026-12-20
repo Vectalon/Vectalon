@@ -12,7 +12,7 @@
       "conditional": 0
     },
     "claims": {
-      "declared": 43,
+      "declared": 44,
       "enabledByDefault": 9,
       "conditional": 0
     },
@@ -52,7 +52,7 @@
       "conditional": 0
     },
     "route": {
-      "declared": 46,
+      "declared": 48,
       "enabledByDefault": 5,
       "conditional": 0
     }

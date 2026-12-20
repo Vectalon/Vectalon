@@ -1,0 +1,65 @@
+name: Refresh Vectalon approvals
+run-name: ${{ inputs.request_id && format('Registry refresh {0}', inputs.request_id) || 'Refresh Vectalon approvals' }}
+on:
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+    inputs:
+      request_id:
+        type: string
+        description: Optional registry request ID for tracing a refresh
+        required: false
+      publication:
+        type: boolean
+        description: Recheck failed decisions too after a registry change
+        default: false
+  push:
+    branches: [main]
+permissions: {}
+jobs:
+  discover:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      pull-requests: read
+      statuses: read
+    outputs:
+      numbers: ${{ steps.find.outputs.numbers }}
+    steps:
+      - id: find
+        name: Find open PRs for status refresh
+        env:
+          PUBLICATION: ${{ inputs.publication || false }}
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh api --paginate "repos/$GITHUB_REPOSITORY/pulls?base=main&state=open&per_page=100" \
+            --jq '.[] | select(.head.repo.id == .base.repo.id) | [.number,.head.sha] | @tsv' > "$RUNNER_TEMP/prs"
+          while read -r number sha; do
+            [[ "$number" =~ ^[1-9][0-9]*$ && "$sha" =~ ^[0-9a-f]{40}$ ]]
+            state=$(gh api --paginate "repos/$GITHUB_REPOSITORY/commits/$sha/statuses?per_page=100" \
+              --jq '.[] | select(.context == "Vectalon / workflow") | .state' | sed -n '1p')
+            if [[ "$state" == success || ( "$PUBLICATION" == true && "$state" == failure ) ]]; then echo "$number"; fi
+          done < "$RUNNER_TEMP/prs" > "$RUNNER_TEMP/refresh"
+          numbers=$(jq -sc 'if length > 256 then error("Too many PRs for one matrix") else . end' "$RUNNER_TEMP/refresh")
+          echo "numbers=$numbers" >> "$GITHUB_OUTPUT"
+  refresh:
+    needs: discover
+    if: needs.discover.outputs.numbers != '[]'
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        number: ${{ fromJSON(needs.discover.outputs.numbers) }}
+    permissions:
+      actions: read
+      contents: read
+      pull-requests: read
+      id-token: write
+      statuses: write
+    uses: ./.github/workflows/vectalon-gate.yml
+    with:
+      refresh: true
+      pr: ${{ format('{0}', matrix.number) }}

@@ -15,7 +15,7 @@ import { fileURLToPath } from 'node:url'
 
 const here = dirname(fileURLToPath(import.meta.url))
 const website = resolve(here, '..')
-const expectedCommit = '88cf692ae725ba5293d39a5782e566185d9af832'
+const expectedCommit = '59660b4909ceca9c01a37281e0a3a6a6679079b5'
 const files = [
   ['lib/licenses/types.ts', 'lib/admin-lifecycle/generated/types.ts'],
   ['lib/licenses/lifecycle.ts', 'lib/admin-lifecycle/generated/lifecycle.ts'],
@@ -26,7 +26,7 @@ const files = [
   ['lib/licenses/service.ts', 'lib/admin-lifecycle/generated/service.ts'],
   ['contracts/schemas/LicenseCommandV1Response.schema.json', 'contracts/admin/lifecycle/LicenseCommandV1Response.schema.json'],
   ...[
-    'control-plane/access.ts', 'control-plane/database.ts', 'control-plane/session-policy.ts',
+    'control-plane/workflow-registry.ts', 'control-plane/access.ts', 'control-plane/database.ts', 'control-plane/session-policy.ts',
     'control-plane/session-issuance.ts', 'control-plane/session-postgres.ts',
     'control-plane/sdk-access.ts', 'control-plane/sdk-postgres.ts',
     'control-plane/browser-challenge.ts', 'control-plane/github-device.ts', 'control-plane/membership-postgres.ts', 'control-plane/login-budget.ts',

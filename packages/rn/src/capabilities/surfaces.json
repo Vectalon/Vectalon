@@ -2927,11 +2927,24 @@
     ]
   },
   {
+    "key": "claims:apps/website/app/admin/(protected)/workflows/page.tsx",
+    "kind": "claims",
+    "name": "apps/website/app/admin/(protected)/workflows/page.tsx",
+    "source": "apps/website/app/admin/(protected)/workflows/page.tsx",
+    "digest": "sha256:d6ed722745470665fe1fa767f1649366bf2f2b0f83a781fe8876b1447a984899",
+    "historical": false,
+    "capabilityId": "rn.commercial-information",
+    "capabilityLifecycle": "experimental",
+    "capabilityEvidence": [
+      "capabilities/evidence/rn.commercial-information.1.2.5.0.22.5.implementation.json"
+    ]
+  },
+  {
     "key": "claims:apps/website/app/admin/login/page.tsx",
     "kind": "claims",
     "name": "apps/website/app/admin/login/page.tsx",
     "source": "apps/website/app/admin/login/page.tsx",
-    "digest": "sha256:c0fb0eabf70e8be3f5ee68206cd5244439dea61e327f06b7e9e84a3a9e54b45a",
+    "digest": "sha256:b26b6d54ebf81aec334b133c34c851cb08ae983673dcc1060107e3b81e65aa29",
     "historical": false,
     "capabilityId": "rn.commercial-information",
     "capabilityLifecycle": "experimental",
@@ -2957,7 +2970,7 @@
     "kind": "claims",
     "name": "apps/website/app/benchmarks/page.tsx",
     "source": "apps/website/app/benchmarks/page.tsx",
-    "digest": "sha256:b68db29e96e20734f26a64a955df7d19fc26359a14bcb5a227ade8ee3c18c74c",
+    "digest": "sha256:6a8c9fec9994f32857c3775cfa3dd7569731908ff5768f06f947e78cc0faa7bd",
     "historical": false,
     "capabilityId": "rn.evaluation",
     "capabilityLifecycle": "experimental",
@@ -5213,6 +5226,17 @@
     ]
   },
   {
+    "key": "route:/admin/(protected)/workflows",
+    "kind": "route",
+    "name": "/admin/(protected)/workflows",
+    "source": "apps/website/app/admin/(protected)/workflows/page.tsx",
+    "capabilityId": "rn.commercial-information",
+    "capabilityLifecycle": "experimental",
+    "capabilityEvidence": [
+      "capabilities/evidence/rn.commercial-information.1.2.5.0.22.5.implementation.json"
+    ]
+  },
+  {
     "key": "route:/admin/login",
     "kind": "route",
     "name": "/admin/login",
@@ -5483,6 +5507,17 @@
     "kind": "route",
     "name": "/api/waitlist",
     "source": "apps/website/app/api/waitlist/route.ts",
+    "capabilityId": "rn.commercial-information",
+    "capabilityLifecycle": "experimental",
+    "capabilityEvidence": [
+      "capabilities/evidence/rn.commercial-information.1.2.5.0.22.5.implementation.json"
+    ]
+  },
+  {
+    "key": "route:/api/workflows/published",
+    "kind": "route",
+    "name": "/api/workflows/published",
+    "source": "apps/website/app/api/workflows/published/route.ts",
     "capabilityId": "rn.commercial-information",
     "capabilityLifecycle": "experimental",
     "capabilityEvidence": [

@@ -19,6 +19,13 @@ describe('GitHub operator login', () => {
     expect(await response.json()).toMatchObject({ userCode: 'ABCD-EFGH', verificationUri: 'https://github.com/login/device' })
     const cookie = response.cookies.get('vectalon_operator_challenge')?.value
     expect(cookie).toBeDefined()
+    const resume=(value:string)=>POST(new Request('https://vectalon.in/api/admin/login',{
+      method:'POST',headers:{origin:'https://vectalon.in','x-vectalon-resume':'1',cookie:'vectalon_operator_challenge='+value}
+    }))
+    const resumed=await resume(cookie!)
+    expect(await resumed.json()).toEqual({ok:true,userCode:'ABCD-EFGH',interval:5,expiresIn:expect.any(Number)})
+    expect((await resume('invalid')).status).toBe(410)
+    expect(global.fetch).toHaveBeenCalledTimes(1)
     expect(openOperatorChallenge(cookie!, 's'.repeat(48), 'https://vectalon.in', Date.now())?.deviceCode).toBe('d'.repeat(40))
     expect(response.headers.get('cache-control')).toBe('no-store')
   })

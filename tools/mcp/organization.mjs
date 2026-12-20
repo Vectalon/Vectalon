@@ -49,15 +49,25 @@ async function resolve(scope, read) {
     pr.base.repo.owner.id === org.organizationId && pr.base.repo.full_name.toLowerCase() === repo.toLowerCase() &&
     pr.base.ref === rule.base && sha.test(pr.base.sha) && pr.head.sha === revision &&
     pr.head.repo.id === rule.repositoryId && pr.state === 'open' && pr.draft === false && Number.isSafeInteger(pr.user.id))
+  // The pull request snapshot can keep its original base after a main push.
+  // Read the signed assignment's branch directly on both sides of evaluation.
+  const ref = await read(repo+'/git/ref/heads/'+rule.base)
+  requireFact(ref.ref === 'refs/heads/'+rule.base && ref.object?.type === 'commit' &&
+    typeof ref.object.sha === 'string' && sha.test(ref.object.sha))
+  const base = ref.object.sha
   const phases = org.workflow.steps.map(step=>step.phase)
   requireFact(phases.filter(p=>p==='approval').length===1 && phases.filter(p=>p==='verification').length===1 &&
     phases.indexOf('approval') < phases.indexOf('verification') && phases.at(-1)==='handoff')
   const config = structuredClone(org.workflow)
-  const verification = config.steps[phases.indexOf('verification')]
+  // Insert guidance without replacing policy gates or accepting local evidence.
+  config.steps.splice(phases.indexOf('approval'),0,...(rule.beforeApproval ?? []))
+  config.steps.splice(config.steps.length-1,0,...(rule.beforeHandoff ?? []))
+  requireFact(config.steps.length<=32)
+  const verification = config.steps.find(step=>step.phase==='verification')
   verification.checks = [...new Set([...(verification.checks ?? []), ...rule.jobs])]
   const digest = hash([org,rule])
-  const fingerprint = hash(['vectalon-approval/v1',digest,rule.repositoryId,number,revision,pr.base.sha,pr.user.id])
-  return {org,rule,config,digest,fingerprint,author:pr.user.id,base:pr.base.sha}
+  const fingerprint = hash(['vectalon-approval/v1',digest,rule.repositoryId,number,revision,base,pr.user.id])
+  return {org,rule,config,digest,fingerprint,author:pr.user.id,base,prBase:pr.base.sha}
 }
 
 async function approval(scope, state, read) {
@@ -77,7 +87,12 @@ async function approval(scope, state, read) {
       !latest.created_at || latest.updated_at !== latest.created_at) return {status:'edited-or-delegated', ...required}
   const actor = latest.user
   requireFact(/^[a-zA-Z0-9-]+$/.test(actor.login))
-  const permission = await read(scope.repo+'/collaborators/'+actor.login+'/permission')
+  let permission
+  try {
+    permission = await read(scope.repo+'/collaborators/'+actor.login+'/permission')
+  } catch {
+    throw new PermissionUnavailable()
+  }
   if (permission.user?.id !== org.ownerId || permission.permission !== 'admin') return {status:'unauthorized'}
   const status = latest.body.trim() === command ? 'approved' : latest.body.trim() === revoke ? 'revoked' : 'stale'
   return {status, actorId:actor.id, commentId:latest.id, ...required}
@@ -121,20 +136,66 @@ async function ci(scope, state, read) {
   return {status:passed ? 'passed' : 'blocked',runId:run.id,attempt:run.run_attempt,checks}
 }
 
+// Expose only fixed diagnostics. GitHub failures may contain private data.
+export class PermissionUnavailable extends Error {
+  constructor() {
+    super('Cannot confirm current reviewer permissions. Restore GitHub access and recheck before handoff.')
+  }
+}
+
+export class SharedHead extends Error {
+  constructor() {
+    super('Another open PR targeting this branch shares the commit. Resolve the duplicate and recheck before handoff.')
+  }
+}
+
+export function gateDiagnostic(error, fallback) {
+  if (error instanceof SharedHead) return new SharedHead().message
+  if (error instanceof PermissionUnavailable) return new PermissionUnavailable().message
+  return fallback
+}
+
+// GitHub commit statuses are shared by PRs with the same head SHA.
+// Check every open PR targeting the protected branch before allowing success.
+async function uniqueHead(scope, rule, read) {
+  let matches = 0
+  for (let page = 1; page <= 10; page++) {
+    const rows = await read(scope.repo+'/pulls?state=open&base='+encodeURIComponent(rule.base)+'&per_page=50&page='+page)
+    requireFact(Array.isArray(rows) && rows.length <= 50)
+    for (const row of rows) {
+      requireFact(sha.test(row.head?.sha) && Number.isSafeInteger(row.number) && row.number > 0)
+      if (row.head.sha !== scope.revision) continue
+      if (row.number !== scope.number) throw new SharedHead()
+      matches++
+      requireFact(matches === 1)
+    }
+    if (rows.length < 50) return requireFact(matches === 1)
+  }
+  throw Error('Incomplete open PR inventory.')
+}
+
 export async function managed(scope,read=get) {
   const state = await resolve(scope,read)
   const {org,config,digest,fingerprint} = state
   const policy = {revision:org.revision,digest,scope:fingerprint}
   async function evaluate() {
     const [owner,validation] = await Promise.all([approval(scope,state,read),ci(scope,state,read)])
+    // A decision or admin grant may change while the CI requests are in flight.
+    // A replacement approval must be evaluated from the beginning too.
+    if (owner.status === 'approved' && validation.status === 'passed') {
+      await uniqueHead(scope,state.rule,read)
+      const current = await approval(scope,state,read)
+      requireFact(current.status === 'approved' && current.commentId === owner.commentId)
+    }
     const final = await resolve(scope,read)
     requireFact(final.fingerprint === fingerprint)
     return {
       mode:'managed',repo:scope.repo,number:scope.number,revision:scope.revision,policy,
+      base:state.base,prBase:state.prBase,
       approval:owner,ci:validation,passed:owner.status==='approved' && validation.status==='passed'
     }
   }
-  return {config, digest:hash(config), policy, evaluate}
+  return {repositoryId:state.rule.repositoryId, config, digest:hash(config), policy, evaluate}
 }
 
 export function accessible(config, report, position) {

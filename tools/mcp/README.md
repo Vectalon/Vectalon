@@ -72,4 +72,81 @@ node tools/mcp/server.mjs --managed ORG/CENTRAL BASE64_ED25519_SPKI ORG/PROJECT 
 
 Optionally append the run arguments above. Call workflow_evidence or read the Actions evaluation log. After reviewing the exact change, the configured GitHub administrator posts approval.command verbatim as a new PR comment. Vectalon permits its owner to do this on their own PRs. Post approval.revoke to withdraw. Keep the comment history intact. Deleting a decision can expose an earlier decision. Edited and app-delegated decisions are rejected. The challenge includes both revisions, PR, author, policy and assignment. Restart with updated pins after changes.
 
-Only open, same-repository, non-draft PRs qualify. The evaluator rejects changed CI definitions, incomplete results, 100 or more comments, ambiguous runs and missing or unsuccessful jobs. Review scripts called by CI separately. Exit codes are 0 for passed, 1 for blocked and 2 for unavailable. Manual Actions dispatch is diagnostic only. PR, decision and CI events trigger evaluation and a separate status job. A status is a snapshot. Base updates, policy updates and permission changes may leave it stale. Recheck directly before merging. Multiple PRs sharing a head can share a GitHub status. Protect trusted workflows and launchers separately. Managed mode gates tool responses only. Local guidance, direct pushes and merges remain possible without additional repository controls.
+Only open, same-repository, non-draft PRs qualify. The evaluator rejects changed CI definitions, incomplete results, 100 or more comments, ambiguous runs and missing or unsuccessful jobs. Review scripts called by CI separately. Exit codes are 0 for passed, 1 for blocked and 2 for unavailable. Manual Actions dispatch is diagnostic only. PR, decision and CI events trigger evaluation and a separate status job. A status is a snapshot. Base updates, policy updates and permission changes may leave it stale. Recheck directly before merging. The managed evaluator withholds success unless exactly one open PR targeting the branch has that head. It stops if a complete listing cannot be obtained in ten pages of 50. A status can still be shared before reevaluation. Protect trusted workflows and launchers separately. Managed mode gates tool responses only. Local guidance, direct pushes and merges remain possible without additional repository controls.
+
+### Refresh previously passing decisions
+
+A main push runs **Refresh Vectalon approvals** for previously successful open PRs from this repository. After changes to an external policy or administrator access, run that workflow manually on main in each affected repository. It republishes results. The separate **Vectalon governance** diagnostic accepts one PR number and does not publish. A PR state change emits a read-only signal and the default-branch workflow reads the current PR independently.
+
+To verify invalidation, leave a passing PR open, advance main with a different reviewed change and inspect the refresh run. Confirm that the original head now has a failed status and the old decision is stale. Update the branch, wait for CI and obtain a fresh owner decision. Refresh is asynchronous. A failed discovery job or a list over 256 candidates requires operator attention.
+
+### Publish a signed policy and refresh both private repositories
+
+Use a trusted operator checkout at the Vectalon repository root. The operator needs Git push access over SSH for publication and GitHub CLI permission to run Actions in Core and Admin. Keep that write access out of the MCP server and public workflows.
+
+1. Run `node tools/mcp/publish-policy.mjs --check` to read the current signed policy revision from GitHub.
+2. Prepare a reviewed signed successor in a single commit directly above central main, changing only `.github/vectalon-policy.json`. Run `node tools/mcp/publish-policy.mjs --push` where direct pushes are permitted. The command verifies the signature, source, revision and gate order, pushes the exact commit, confirms the remote SHA and requests both refreshes concurrently.
+3. For a regular merge, external role change or partial delivery, use `node tools/mcp/publish-policy.mjs --refresh` from the trusted checkout. It requests the same two refreshes without pushing. A plain Git push or merge does not invoke this command. The private hourly schedules remain a fallback and may be delayed.
+4. Check both returned run URLs and the status for each affected head. Exit 2 means publication or delivery needs investigation. An accepted request establishes dispatch only. The Admin refresh report distinguishes empty discovery, evaluation, retention and publication. Check live eligibility before merge.
+
+Save the publisher's stdout as a JSON receipt in a private operator workspace. It includes the command mode, local UTC start and finish, confirmed commit, revision and per-repository run URLs. Missing or mismatched URLs leave delivery unconfirmed. Inspect Actions before retrying to avoid an unnecessary duplicate. The finish time measures dispatch completion. Use Admin's `refresh:compare` with `--dispatched` and the receipt to measure through actual status publication after a scheduled retention control.
+
+### Compare live eligibility and publication
+
+From the trusted checkout with read access to commit statuses and managed evidence, run `node tools/mcp/check-pr.mjs ORG/PROJECT PR_NUMBER --status`. This operator check reads the latest Vectalon status on the pinned SHA before and after evaluation. It makes no writes and does not alter the default gate.
+
+- Exit 0 requires `both-pass`. The current decision passed and the same green Actions status was visible on both reads. This comparison does not certify that the status was issued for this PR or authorize a merge.
+- Exit 1 includes `published-pass-live-block`, `published-failure-live-pass`, `both-block`, pending, error and missing statuses. Treat a shared head as blocked even if GitHub still shows green. After resolving the conflict, verify current eligibility before rerunning the trusted governance check. Never post a passing status directly.
+- Exit 2 means the comparison was unavailable. Check permissions, changed status IDs, unexpected publishers and incomplete history. If the first 100 statuses lack the context, the comparison cannot establish absence.
+
+### Add project guidance to an organization workflow
+
+A repository owner can request extra steps in the assignment reviewed and signed by the organization operator. Add either or both fields to the existing assignment before signing it.
+
+```json
+{
+  "beforeApproval": [
+    {"phase":"review","instruction":"Compare the new response fields with the published API contract."}
+  ],
+  "beforeHandoff": [
+    {"phase":"documentation","instruction":"Link the migration guide in the release notes."}
+  ]
+}
+```
+
+Each list accepts one to eight unique steps. Use requirements, design, plan, implementation, review or documentation. Keep the combined workflow at 32 steps or fewer. Organization steps remain in order. The assignment's jobs still extend the required CI checks. Changes invalidate old decisions and workflow bookmarks. Guidance alone cannot prove work was done.
+
+### Recovery after a duplicate closes
+
+Install the recovery workflow alongside the reusable governance gate. On closure of an unmerged same-repository PR targeting main, trusted discovery looks for one remaining open PR at that exact head. It skips drafts, foreign heads and ambiguous inventories. The gate checks the head again and evaluates current policy, reviewer access, approval and CI before publishing. A moved head cannot inherit the result. If eligibility changed, address the reported blocker and review the new decision. Use the read-only status comparison to confirm the outcome.
+
+### Use a reviewed registry release
+
+After installing the MCP dependencies, open [Workflow releases](https://vectalon.in/admin/workflows) as a platform operator. Choose a published repository and **Connect an MCP agent**. Put the read token in the trusted launcher's secret environment as `VECTALON_WORKFLOW_TOKEN`. Keep it out of prompts, arguments, project files and logs. Replace 123 with the numeric GitHub repository ID.
+
+```sh
+node /absolute/Vectalon/tools/mcp/server.mjs --published 123
+node /absolute/Vectalon/tools/mcp/server.mjs --published 123 --pr OWNER/REPO NUMBER HEAD_SHA
+```
+
+The first command streams guidance only. The second also needs `VECTALON_GITHUB_TOKEN` and uses the pinned organization and public key in managed-launcher.json. Publish the matching signed organization and assignment documents separately using the existing signing process. Repository ID, policy revision, ordered policy digest and composed workflow digest must match. Use `workflow_evidence` to see the actual approval and CI decision. Either command accepts a trailing `--run /absolute/project TASK`.
+
+The launcher reads the current release over HTTPS at startup and checks it on each call. Tokens expire after seven days and stop working on replacement publication. Obtain a fresh token and restart. Give each client a distinct named token. In **Connect an MCP agent**, select **Revoke** beside its name and ID. The feed checks the grant ledger on every request. Revocation stops subsequent reads while other tokens for that release remain valid. Previously delivered content cannot be recalled. For rollback, review and publish the old configuration as a new version. Offline downloads remain available for guidance.
+
+### Permanent GitHub CI enrollment
+
+Vectalon, Core and Admin require registry agreement in GitHub Actions. The gate asks GitHub for a short-lived OIDC token before each feed read, including its final verification. The website checks GitHub's signature, issuer, audience, lifetime, organization ID, repository name and ID, main ref, event and workflow paths. Reusable calls must come from the trusted refresh or recovery workflow. Only the evaluation job receives ID token permission. The evaluator never loads PR code.
+
+Install the gate, refresh and recovery workflows as a unit. Add new repositories to the reviewed enrollment map before activating their gates. No CI read secret or opt-in variable is needed. If issuance, verification or the registry fails, the decision cannot pass. Check for `registryAuth: github-oidc` and `publishedVersion` in the evaluation report. Operator-issued read tokens remain available for MCP clients. The server's GitHub dispatch credential has a separate lifetime and must be renewed independently.
+
+### Automatic status refresh
+
+Set the server-only production variable `VECTALON_REFRESH_TOKEN` to a dedicated GitHub credential limited to Actions write and metadata read on the enrolled repositories. Never give it to the agent. The website checks the numeric GitHub ID against its trusted repository map before requesting `vectalon-refresh.yml` on main. A new destination requires a reviewed map entry. A GitHub acceptance confirms dispatch only. Check the Actions run and commit status for the decision.
+
+Each publication supersedes previous agent tokens. CI automatically reads the latest release and blocks drift until the signed documents match. Retry from the published release after correcting drift. Publication refreshes include prior failures for enrolled repositories. Hourly scheduled runs recheck previously passing statuses and publish failures only. GitHub can delay scheduled runs. If dispatch fails, the publication or revocation stays committed and the panel offers a retry.
+
+### Verify a revocation in production
+
+As a freshly authenticated platform operator, open the published version, expand **Connect an MCP agent** and select **Verify live revocation**. The server issues two five-minute test grants, checks both against the production feed, revokes A, requests GitHub refresh, checks A and B again, then revokes B and checks it. The expected HTTP sequence is 200 → 200 → 403 → 200 → 403. Review any unconfirmed cleanup IDs in the token list. The test never returns a bearer to the browser.
+
+Match the request ID to **Registry refresh** in GitHub Actions. Verify the relevant PR's evaluation, publication and exact commit status separately. Discovery with no candidates proves no status change. Revoking a disposable agent token leaves CI access intact. To check green-to-red enforcement, start with a passing PR and invalidate its approval by advancing the base revision.

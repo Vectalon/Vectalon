@@ -1,7 +1,7 @@
 {
   "adapterVersion": 1,
   "source": "vectalon-admin",
-  "sourceCommit": "88cf692ae725ba5293d39a5782e566185d9af832",
+  "sourceCommit": "59660b4909ceca9c01a37281e0a3a6a6679079b5",
   "files": {
     "lib/admin-lifecycle/generated/types.ts": {
       "source": "lib/licenses/types.ts",
@@ -34,6 +34,10 @@
     "contracts/admin/lifecycle/LicenseCommandV1Response.schema.json": {
       "source": "contracts/schemas/LicenseCommandV1Response.schema.json",
       "sha256": "b3393a91bcec32b0e5235d2557ddf483bfd8ea5c8e4fc012816ffc1b5bf56b18"
+    },
+    "lib/admin-lifecycle/generated/operator/control-plane/workflow-registry.ts": {
+      "source": "lib/control-plane/workflow-registry.ts",
+      "sha256": "77b5729d002788b851d81eb9ab6c2b1a8dafcaa390f07753df309b25e719a538"
     },
     "lib/admin-lifecycle/generated/operator/control-plane/access.ts": {
       "source": "lib/control-plane/access.ts",

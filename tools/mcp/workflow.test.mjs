@@ -102,3 +102,19 @@ test('rejects weakening, reordering and pin errors before serving any step', t =
   assert.equal(failed.stdout, '')
   assert.ok(!failed.stderr.includes(path))
 })
+
+test('published stdio guidance requires no workflow file and stops on revocation',async t=>{
+  const row={repository:'9',version:3,revision:2,config:example,policyDigest:'b'.repeat(64),
+    workflowDigest:createHash('sha256').update(JSON.stringify(example)).digest('hex')}
+  const stub='let calls=0;globalThis.fetch=async()=>++calls<=2?Response.json('+JSON.stringify(row)+'):new Response(null,{status:403})'
+  const client=new Client({name:'feed',version:'1'})
+  t.after(()=>client.close())
+  await client.connect(new StdioClientTransport({command:process.execPath,
+    args:['--import','data:text/javascript,'+encodeURIComponent(stub),server,'--published','9'],
+    env:{VECTALON_WORKFLOW_TOKEN:'fixture'}}))
+  const call=()=>client.callTool({name:'workflow_step',arguments:{}})
+  const data=JSON.parse((await call()).content[0].text)
+  assert.equal(data.policy.version,3)
+  assert.equal(data.evidence,'unverified')
+  assert.equal((await call()).isError,true)
+})
