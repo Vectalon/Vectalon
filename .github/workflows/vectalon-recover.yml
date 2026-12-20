@@ -45,10 +45,9 @@ jobs:
       actions: read
       contents: read
       pull-requests: read
+      id-token: write
       statuses: write
     uses: ./.github/workflows/vectalon-gate.yml
-    secrets:
-      VECTALON_WORKFLOW_TOKEN: ${{ secrets.VECTALON_WORKFLOW_TOKEN }}
     with:
       refresh: true
       pr: ${{ needs.discover.outputs.pr }}

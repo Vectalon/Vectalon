@@ -18,7 +18,7 @@ on:
 permissions: {}
 jobs:
   discover:
-    if: github.ref == 'refs/heads/main' && (github.event_name != 'schedule' || vars.VECTALON_REQUIRE_PUBLISHED == 'true')
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
@@ -30,7 +30,7 @@ jobs:
       - id: find
         name: Find open PRs for status refresh
         env:
-          PUBLICATION: ${{ inputs.publication && vars.VECTALON_REQUIRE_PUBLISHED == 'true' }}
+          PUBLICATION: ${{ inputs.publication || false }}
           GH_TOKEN: ${{ github.token }}
         shell: bash
         run: |
@@ -57,10 +57,9 @@ jobs:
       actions: read
       contents: read
       pull-requests: read
+      id-token: write
       statuses: write
     uses: ./.github/workflows/vectalon-gate.yml
-    secrets:
-      VECTALON_WORKFLOW_TOKEN: ${{ secrets.VECTALON_WORKFLOW_TOKEN }}
     with:
       refresh: true
       pr: ${{ format('{0}', matrix.number) }}

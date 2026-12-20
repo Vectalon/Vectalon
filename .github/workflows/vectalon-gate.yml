@@ -6,9 +6,6 @@ on:
     workflows: [CI, Vectalon PR state]
     types: [in_progress, completed]
   workflow_call:
-    secrets:
-      VECTALON_WORKFLOW_TOKEN:
-        required: false
     inputs:
       pr:
         required: true
@@ -44,6 +41,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
+      id-token: write
       actions: read
       contents: read
       pull-requests: read
@@ -64,15 +62,14 @@ jobs:
           echo "sha=$sha" >> "$GITHUB_OUTPUT"
       - name: Install trusted evaluator without checking out the pull request
         run: |
-          pin=d1b0b61a9275c970acb7462b9ed30d0674e6ee77
+          pin=360b5af4df077779319ab86acc02fe322563d8ce
           git init -q
           git fetch --no-tags --depth=1 https://github.com/Vectalon/Vectalon.git "$pin"
           git checkout "$pin" -- tools/mcp
           npm ci --prefix tools/mcp --ignore-scripts --no-audit --no-fund
       - name: Verify signed policy, owner decision and CI
         env:
-          VECTALON_REQUIRE_PUBLISHED: ${{ vars.VECTALON_REQUIRE_PUBLISHED }}
-          VECTALON_WORKFLOW_TOKEN: ${{ vars.VECTALON_REQUIRE_PUBLISHED == 'true' && secrets.VECTALON_WORKFLOW_TOKEN || '' }}
+          VECTALON_REQUIRE_PUBLISHED: "true"
           VECTALON_GITHUB_TOKEN: ${{ github.token }}
           HEAD_SHA: ${{ steps.head.outputs.sha }}
         run: |
@@ -80,7 +77,7 @@ jobs:
           result=0
           node tools/mcp/check-pr.mjs "$GITHUB_REPOSITORY" "$PR_NUMBER" > "$report" || result=$?
           cat "$report"
-          jq -e --arg sha "$HEAD_SHA" '.revision == $sha and .passed == true' "$report"
+          jq -e --arg sha "$HEAD_SHA" '.revision == $sha and .registryAuth == "github-oidc" and .publishedVersion > 0 and .passed == true' "$report"
           exit "$result"
   publish:
     # Scheduled rechecks only invalidate. Avoid reposting green statuses.
