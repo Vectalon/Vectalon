@@ -2944,7 +2944,7 @@
     "kind": "claims",
     "name": "apps/website/app/admin/login/page.tsx",
     "source": "apps/website/app/admin/login/page.tsx",
-    "digest": "sha256:c0fb0eabf70e8be3f5ee68206cd5244439dea61e327f06b7e9e84a3a9e54b45a",
+    "digest": "sha256:b26b6d54ebf81aec334b133c34c851cb08ae983673dcc1060107e3b81e65aa29",
     "historical": false,
     "capabilityId": "rn.commercial-information",
     "capabilityLifecycle": "experimental",
