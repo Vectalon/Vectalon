@@ -6,6 +6,9 @@ on:
     workflows: [CI, Vectalon PR state]
     types: [in_progress, completed]
   workflow_call:
+    secrets:
+      VECTALON_WORKFLOW_TOKEN:
+        required: false
     inputs:
       pr:
         required: true
@@ -60,13 +63,15 @@ jobs:
           echo "sha=$sha" >> "$GITHUB_OUTPUT"
       - name: Install trusted evaluator without checking out the pull request
         run: |
-          pin=2fdef71e556a80a8de8a555a4c985c1cbb7ff51f
+          pin=d1b0b61a9275c970acb7462b9ed30d0674e6ee77
           git init -q
           git fetch --no-tags --depth=1 https://github.com/Vectalon/Vectalon.git "$pin"
           git checkout "$pin" -- tools/mcp
           npm ci --prefix tools/mcp --ignore-scripts --no-audit --no-fund
       - name: Verify signed policy, owner decision and CI
         env:
+          VECTALON_REQUIRE_PUBLISHED: ${{ vars.VECTALON_REQUIRE_PUBLISHED }}
+          VECTALON_WORKFLOW_TOKEN: ${{ vars.VECTALON_REQUIRE_PUBLISHED == 'true' && secrets.VECTALON_WORKFLOW_TOKEN || '' }}
           VECTALON_GITHUB_TOKEN: ${{ github.token }}
           HEAD_SHA: ${{ steps.head.outputs.sha }}
         run: |

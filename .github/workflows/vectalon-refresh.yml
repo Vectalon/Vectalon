@@ -47,6 +47,8 @@ jobs:
       pull-requests: read
       statuses: write
     uses: ./.github/workflows/vectalon-gate.yml
+    secrets:
+      VECTALON_WORKFLOW_TOKEN: ${{ secrets.VECTALON_WORKFLOW_TOKEN }}
     with:
       refresh: true
       pr: ${{ format('{0}', matrix.number) }}
