@@ -261,8 +261,9 @@ function AgentSetup({release}:{release:Version}) {
     <p className="my-2">Store the read token in VECTALON_WORKFLOW_TOKEN in the trusted launcher. It expires after seven days or when superseded. Keep it out of prompts and project files.</p>
     <code className="break-all">node /absolute/path/tools/mcp/server.mjs --published {repo}</code>
     <p className="my-2">For signed enforcement append <code>--pr OWNER/REPO NUMBER HEAD_SHA</code> and supply VECTALON_GITHUB_TOKEN. Both signed documents must match this release.</p>
+    <p className="my-2">Enrolled GitHub gates use short-lived job credentials. Issue a token here for your MCP launcher.</p>
     <label className="block">Token name
-      <input className="block my-2 rounded bg-slate-900 px-3 py-2" maxLength={80} placeholder="Agent or CI name" value={label} onChange={e=>setLabel(e.target.value)}/>
+      <input className="block my-2 rounded bg-slate-900 px-3 py-2" maxLength={80} placeholder="Agent name" value={label} onChange={e=>setLabel(e.target.value)}/>
     </label>
     <button disabled={busy||!label.trim()} className={button} type="button" onClick={()=>update('issue')}>Issue token</button>
     <button disabled={busy} className={button} type="button" onClick={()=>update('refresh')}>Refresh GitHub statuses</button>

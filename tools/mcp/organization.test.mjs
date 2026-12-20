@@ -348,3 +348,30 @@ test('published feed binds signed scope, checks every refresh and rejects drift'
   }
   await assert.rejects(published('42',null,async()=>new Response(null,{status:403}),'fixture'))
 })
+
+import {jobIdentity} from './published.mjs'
+test('CI renews its job credential for every release read and fails closed on issuance errors',async()=>{
+  const {scope,read}=fixture()
+  const control=await managed(scope,read)
+  const env={ACTIONS_ID_TOKEN_REQUEST_URL:'https://pipelines.actions.githubusercontent.com/oidc?api-version=1',
+    ACTIONS_ID_TOKEN_REQUEST_TOKEN:'job-request'}
+  const endpoint='https://vectalon.in/api/workflows/published'
+  let calls=0
+  const issue=async(url,options)=>{
+    assert.equal(url.searchParams.get('audience'),endpoint)
+    assert.equal(options.headers.Authorization,'Bearer job-request')
+    assert.equal(options.redirect,'error')
+    return ++calls>2?new Response(null,{status:403}):Response.json({value:'job.test.'+calls})
+  }
+  const feed=async(url,options)=>{
+    assert.equal(url,endpoint)
+    assert.equal(options.headers.Authorization,'GitHubActions job.test.'+calls)
+    return Response.json({repository:'42',version:1,revision:3,workflowDigest:control.digest,
+      policyDigest:control.policy.digest,config:control.config})
+  }
+  const release=await published('42',control,feed,()=>jobIdentity(env,issue))
+  await release.refresh()
+  assert.equal(calls,2)
+  await assert.rejects(release.refresh)
+  await assert.rejects(jobIdentity({...env,ACTIONS_ID_TOKEN_REQUEST_URL:'https://example.org'},issue))
+})

@@ -1,9 +1,4 @@
-// Only trusted deployment configuration can add destinations. Never take a URL from a draft.
-const enrolled:Readonly<Record<string,string>>={
-  '1317106228':'Vectalon/Vectalon',
-  '1326240923':'Vectalon/core',
-  '1325494881':'Vectalon/admin'
-}
+import {enrolled} from './workflow-repositories'
 
 export async function dispatchRefresh(repo:string,requestId?:string) {
   const token=process.env.VECTALON_REFRESH_TOKEN
