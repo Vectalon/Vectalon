@@ -4,7 +4,7 @@ import { useEffect,useState } from 'react'
 import { operatorMutationHeaders } from '../../../../lib/operator-client'
 import { prepareDraft } from '../../../../lib/workflow-draft'
 import type { Action,WorkflowEvent } from '../../../../lib/admin-lifecycle/generated/operator/control-plane/workflow-registry'
-import { getVersion,listHistory,listWorkflows,saveTransition } from './actions'
+import { grantWorkflowRead,getVersion,listHistory,listWorkflows,saveTransition } from './actions'
 import { WorkflowPreview } from './preview'
 
 type Version=NonNullable<Awaited<ReturnType<typeof getVersion>>>
@@ -176,6 +176,7 @@ export function WorkflowRegistry() {
         </label>
         {published && <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-emerald-700 bg-emerald-950/40 p-4">
           <strong>Published · {published.preview.name} v{published.version}</strong>
+          <AgentSetup key={published.version+"-"+published.digest} release={published}/>
           <button className={button} onClick={()=>download(JSON.stringify(published.preview.config),'workflow')}>Download workflow.json</button>
         </div>}
         <article className={panel}>
@@ -212,4 +213,18 @@ export function WorkflowRegistry() {
     </fieldset>
     <p role="status" className="sticky bottom-3 rounded-lg bg-slate-900 text-sm text-amber-200">{busy?'Working…':message}</p>
   </section>
+}
+
+function AgentSetup({release}:{release:Version}) {
+  const [grant,setGrant]=useState<Awaited<ReturnType<typeof grantWorkflowRead>>>()
+  const repo=String(release.preview.repository)
+  return <details className="w-full min-w-0 text-sm" onToggle={event=>{if (!event.currentTarget.open) setGrant(undefined)}}>
+    <summary className="cursor-pointer">Connect an MCP agent</summary>
+    <p className="my-2">Store the read token in VECTALON_WORKFLOW_TOKEN in the trusted launcher. It expires after seven days or when superseded. Keep it out of prompts and project files.</p>
+    <code className="break-all">node /absolute/path/tools/mcp/server.mjs --published {repo}</code>
+    <p className="my-2">For signed enforcement append <code>--pr OWNER/REPO NUMBER HEAD_SHA</code> and supply VECTALON_GITHUB_TOKEN. Both signed documents must match this release.</p>
+    <button className={button} type="button" onClick={async()=>setGrant(await grantWorkflowRead(repo,release.version,operatorMutationHeaders()['x-vectalon-csrf']??'').catch(()=>null))}>Get read token</button>
+    {grant===null && <p role="alert">Sign in again and reload the latest release.</p>}
+    {grant && <textarea spellCheck={false} className="w-full bg-transparent" aria-label="Read token. Select and copy." readOnly onFocus={e=>e.target.select()} value={grant.token}/>}
+  </details>
 }

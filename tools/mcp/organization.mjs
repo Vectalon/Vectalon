@@ -195,7 +195,7 @@ export async function managed(scope,read=get) {
       approval:owner,ci:validation,passed:owner.status==='approved' && validation.status==='passed'
     }
   }
-  return {config, digest:hash(config), policy, evaluate}
+  return {repositoryId:state.rule.repositoryId, config, digest:hash(config), policy, evaluate}
 }
 
 export function accessible(config, report, position) {

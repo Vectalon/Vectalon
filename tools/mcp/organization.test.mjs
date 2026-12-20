@@ -320,3 +320,31 @@ test('signed additions cannot supply gates, pretend to verify or overflow workfl
   f.org.workflow.steps.unshift(...Array(28).fill({phase:'plan',instruction:'Plan'}))
   await assert.rejects(f.open())
 })
+
+import { published } from './published.mjs'
+
+test('published feed binds signed scope, checks every refresh and rejects drift',async()=>{
+  const {scope,read}=fixture()
+  const control=await managed(scope,read)
+  const row={repository:'42',version:2,revision:3,policyDigest:control.policy.digest,
+    workflowDigest:control.digest,config:control.config}
+  let response=row
+  const request=async(url,options)=>{
+    assert.equal(url,'https://vectalon.in/api/workflows/published')
+    assert.equal(options.redirect,'error')
+    assert.equal(options.headers.Authorization,'Bearer fixture')
+    return Response.json(response)
+  }
+  const start=()=>published('42',control,request,'fixture')
+  const release=await start()
+  await release.refresh()
+  assert.equal(release.policy.version,2)
+  response={...row,version:3}
+  await assert.rejects(release.refresh)
+  for (const change of [{repository:'43'},{policyDigest:'0'.repeat(64)},{revision:4},{config:{}},
+      {workflowDigest:'1'.repeat(64)},{version:0},{extra:'x'.repeat(70000)}]) {
+    response={...row,...change}
+    await assert.rejects(start)
+  }
+  await assert.rejects(published('42',null,async()=>new Response(null,{status:403}),'fixture'))
+})

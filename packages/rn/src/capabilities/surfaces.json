@@ -5514,6 +5514,17 @@
     ]
   },
   {
+    "key": "route:/api/workflows/published",
+    "kind": "route",
+    "name": "/api/workflows/published",
+    "source": "apps/website/app/api/workflows/published/route.ts",
+    "capabilityId": "rn.commercial-information",
+    "capabilityLifecycle": "experimental",
+    "capabilityEvidence": [
+      "capabilities/evidence/rn.commercial-information.1.2.5.0.22.5.implementation.json"
+    ]
+  },
+  {
     "key": "route:/benchmarks",
     "kind": "route",
     "name": "/benchmarks",

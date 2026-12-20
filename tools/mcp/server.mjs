@@ -1,3 +1,5 @@
+import { readFileSync } from 'node:fs'
+import { published } from './published.mjs'
 import { gateDiagnostic, managed, target, accessible } from './organization.mjs'
 import { githubScope, inspect, evidenceTool } from './github.mjs'
 import { session } from './progress.mjs'
@@ -27,13 +29,24 @@ const advanceTool = {
 const failure = text => ({ isError: true, content: [{type: 'text', text}] })
 
 async function start(argv) {
+  const repository = argv[0]==='--published' ? argv[1] : null
+  if (repository!==null) {
+    if (!repository) throw Error('Missing repository.')
+    argv=argv.slice(2)
+    if (argv[0]==='--pr') {
+      const {central,publicKey}=JSON.parse(readFileSync(new URL('./managed-launcher.json',import.meta.url)))
+      argv=['--managed',central,publicKey,...argv.slice(1)]
+    } else if (argv.length && argv[0]!=='--run') throw Error('Invalid published arguments.')
+  }
   const organization = argv[0] === '--managed'
   if (organization && !(argv.length === 6 || (argv.length === 9 && argv[6] === '--run'))) throw Error('Invalid managed scope.')
   const binding = organization ? target(argv.slice(1,6)) : null
   const control = binding ? await managed(binding) : null
+  const release = repository ? await published(repository,control) : null
   if (control) argv = argv.slice(6)
+  if (release && argv.length && (argv.length!==3 || argv[0]!=='--run' || argv.includes('--github'))) throw Error('Invalid run.')
   const index = argv.indexOf('--github')
-  const { config, digest, policy, progress } = session(index < 0 ? argv : argv.slice(0,index), control)
+  const { config, digest, policy, progress } = session(index < 0 ? argv : argv.slice(0,index), release && control ? {...control,policy:{...control.policy,version:release.policy.version}} : control ?? release)
   const scope = index < 0 ? null : githubScope(argv.slice(index+1), config)
   if ((scope || binding) && progress && (scope?.sha ?? binding.revision) !== progress.status().revision) throw Error('Wrong local HEAD.')
   const server = new Server({ name: 'vectalon-workflow', version: '0.1.0' }, { capabilities: { tools: {} } })
@@ -46,12 +59,14 @@ async function start(argv) {
     }, ...(progress ? [advanceTool] : []), ...(control ? [{ ...evidenceTool, description: "Read the current owner approval command, CI evidence and managed gate decision. Cannot approve or merge." }] : scope ? [evidenceTool] : [])]
   }))
   server.setRequestHandler(CallToolRequestSchema, async ({ params }) => {
+    try { await release?.refresh() } catch { return failure('Release unavailable or superseded. Check the token and restart.') }
     const args = params.arguments ?? {}
     if ((scope || control) && params.name === 'workflow_evidence') {
       if (Object.keys(args).length) return failure('Evidence scope is fixed by the launcher.')
       try {
         progress?.status()
         const report = control ? await control.evaluate() : await inspect(scope)
+        await release?.refresh()
         progress?.status()
         return { content: [{type:'text', text:JSON.stringify({ ...report, workflowDigest:digest, policy })}] }
       } catch (error) {
@@ -67,6 +82,7 @@ async function start(argv) {
     try {
       if (control) {
         report = await control.evaluate()
+        await release?.refresh()
         if (!moving) bookmark = progress?.status()
         const requested = moving ? args.from + 1 : args.step ?? bookmark?.cursor ?? 1
         if (!accessible(config, report, requested)) {
@@ -95,6 +111,6 @@ async function start(argv) {
 try {
   await start(process.argv.slice(2))
 } catch {
-  console.error('Cannot start Vectalon. Check the signed policy, workflow, GitHub permissions and pinned revision.')
+  console.error('Cannot start Vectalon. Check the release token, signed policy, workflow, GitHub permissions and pinned revision.')
   process.exitCode = 1
 }

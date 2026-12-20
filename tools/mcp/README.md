@@ -122,4 +122,15 @@ Install the recovery workflow alongside the reusable governance gate. On closure
 
 ### Use a reviewed registry release
 
-A platform administrator can open [Workflow releases](https://vectalon.in/admin/workflows), choose a repository and download the current published workflow.json. Check its SHA-256 against the workflow digest on the published version. Place it at a trusted path and launch the existing local MCP server with that absolute path. A later publication does not rewrite a previously downloaded file. To roll back, copy the desired historical configuration into a new draft, review it and publish the new version. Continue using signed managed mode for GitHub approval and CI enforcement.
+After installing the MCP dependencies, open [Workflow releases](https://vectalon.in/admin/workflows) as a platform operator. Choose a published repository and **Connect an MCP agent**. Put the read token in the trusted launcher's secret environment as `VECTALON_WORKFLOW_TOKEN`. Keep it out of prompts, arguments, project files and logs. Replace 123 with the numeric GitHub repository ID.
+
+```sh
+node /absolute/Vectalon/tools/mcp/server.mjs --published 123
+node /absolute/Vectalon/tools/mcp/server.mjs --published 123 --pr OWNER/REPO NUMBER HEAD_SHA
+```
+
+The first command streams guidance only. The second also needs `VECTALON_GITHUB_TOKEN` and uses the pinned organization and public key in managed-launcher.json. Publish the matching signed organization and assignment documents separately using the existing signing process. Repository ID, policy revision, ordered policy digest and composed workflow digest must match. Use `workflow_evidence` to see the actual approval and CI decision. Either command accepts a trailing `--run /absolute/project TASK`.
+
+The launcher reads the current release over HTTPS at startup and checks it on each call. Tokens expire after seven days and stop working on replacement publication. Obtain a fresh token and restart. There is no individual early revocation. For rollback, review and publish the old configuration as a new version. Offline downloads remain available for guidance.
+
+To also require the registry in GitHub Actions, install the updated gate, refresh and recovery workflows together. Store the read token as repository secret `VECTALON_WORKFLOW_TOKEN`, then set repository variable `VECTALON_REQUIRE_PUBLISHED` to `true`. Rotate before expiry and on every publication. Trigger a refresh after setup or changes. An expired token, unreachable feed or mismatch blocks the next evaluation. Publication alone does not refresh an existing GitHub status. Without enrollment GitHub continues enforcing its signed documents.
