@@ -4,7 +4,7 @@ import { useEffect,useState } from 'react'
 import { operatorMutationHeaders } from '../../../../lib/operator-client'
 import { prepareDraft } from '../../../../lib/workflow-draft'
 import type { Action,WorkflowEvent } from '../../../../lib/admin-lifecycle/generated/operator/control-plane/workflow-registry'
-import { workflowTokens,retryRefresh,revokeWorkflowRead,grantWorkflowRead,getVersion,listHistory,listWorkflows,saveTransition } from './actions'
+import { checkRevocation,workflowTokens,retryRefresh,revokeWorkflowRead,grantWorkflowRead,getVersion,listHistory,listWorkflows,saveTransition } from './actions'
 import { WorkflowPreview } from './preview'
 
 type Version=NonNullable<Awaited<ReturnType<typeof getVersion>>>
@@ -229,11 +229,21 @@ function AgentSetup({release}:{release:Version}) {
   const [busy,setBusy]=useState(false)
   const [message,setMessage]=useState('')
   const csrf=()=>operatorMutationHeaders()['x-vectalon-csrf']??''
-  async function update(action:'issue'|'refresh'|'revoke',id='') {
+  async function update(action:'issue'|'refresh'|'revoke'|'probe',id='') {
     setBusy(true)
     setMessage('')
     try {
-      if (action==='issue') {
+      if (action==='probe') {
+        const result=await checkRevocation(repo,release.version,csrf())
+        if (!result) setMessage('Check unavailable. Confirm the production release and sign in again.')
+        else setMessage([
+          result.verified?'Revocation verified.':'Revocation check incomplete.',
+          'Feed responses '+(result.statuses.join(' → ')||'unavailable')+'.',
+          result.remaining.length?'Cleanup unconfirmed for '+result.remaining.join(', ')+'. Review the token list.':'',
+          result.refresh?refreshMessage(result.refresh):'No dispatch confirmed.',
+          result.requestId?'Request ID '+result.requestId:''
+        ].join(' '))
+      } else if (action==='issue') {
         const issued=await grantWorkflowRead(repo,release.version,label.trim(),csrf())
         setGrant(issued)
         if (issued) setLabel('')
@@ -256,6 +266,10 @@ function AgentSetup({release}:{release:Version}) {
     </label>
     <button disabled={busy||!label.trim()} className={button} type="button" onClick={()=>update('issue')}>Issue token</button>
     <button disabled={busy} className={button} type="button" onClick={()=>update('refresh')}>Refresh GitHub statuses</button>
+    <div className="mt-3">
+      <p>Test two disposable five-minute tokens against the live feed. This records both grants, revokes them and requests a GitHub refresh.</p>
+      <button disabled={busy} className={button} type="button" onClick={()=>update('probe')}>Verify live revocation</button>
+    </div>
     {grant===null && <p role="alert">Sign in again and reload the latest release.</p>}
     {grant && <label className="block my-3">Copy now. Closing this panel hides the token.
       <textarea spellCheck={false} className="w-full bg-transparent" aria-label="Read token" readOnly onFocus={e=>e.target.select()} value={grant.token}/>

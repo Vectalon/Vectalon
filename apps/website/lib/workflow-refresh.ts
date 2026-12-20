@@ -5,7 +5,7 @@ const enrolled:Readonly<Record<string,string>>={
   '1325494881':'Vectalon/admin'
 }
 
-export async function dispatchRefresh(repo:string) {
+export async function dispatchRefresh(repo:string,requestId?:string) {
   const token=process.env.VECTALON_REFRESH_TOKEN
   if (!token || !Object.hasOwn(enrolled,repo)) return 'unconfigured'
   try {
@@ -15,7 +15,7 @@ export async function dispatchRefresh(repo:string) {
     const destination=await fetch(url,options)
     if (!destination.ok || String((await destination.json()).id)!==repo) return 'failed'
     const response=await fetch(url+'/actions/workflows/vectalon-refresh.yml/dispatches',{
-      ...options,method:'POST',body:JSON.stringify({ref:'main',inputs:{publication:true}})
+      ...options,method:'POST',body:JSON.stringify({ref:'main',inputs:{publication:true,request_id:requestId}})
     })
     return response.ok?'requested':'failed'
   } catch { return 'failed' }

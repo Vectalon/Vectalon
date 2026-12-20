@@ -15,9 +15,9 @@ test('dispatch only to an enrolled repository with matching GitHub ID, on main',
     expect(await dispatchRefresh(repo)).toBe('failed')
     expect(request).toHaveBeenCalledTimes(1)
     request.mockResolvedValueOnce(Response.json({id:Number(repo)})).mockResolvedValueOnce(new Response(null,{status:204}))
-    expect(await dispatchRefresh(repo)).toBe('requested')
+    expect(await dispatchRefresh(repo,'trace')).toBe('requested')
     expect(request).toHaveBeenLastCalledWith('https://api.github.com/repos/Vectalon/core/actions/workflows/vectalon-refresh.yml/dispatches',
-      expect.objectContaining({redirect:'error',method:'POST',body:JSON.stringify({ref:'main',inputs:{publication:true}})}))
+      expect.objectContaining({redirect:'error',method:'POST',body:JSON.stringify({ref:'main',inputs:{publication:true,request_id:'trace'}})}))
     request.mockResolvedValueOnce(Response.json({id:Number(repo)})).mockResolvedValueOnce(new Response(null,{status:403}))
     expect(await dispatchRefresh(repo)).toBe('failed')
     expect(await dispatchRefresh(repo)).toBe('failed')

@@ -1,9 +1,14 @@
 name: Refresh Vectalon approvals
+run-name: ${{ inputs.request_id && format('Registry refresh {0}', inputs.request_id) || 'Refresh Vectalon approvals' }}
 on:
   schedule:
     - cron: '17 * * * *'
   workflow_dispatch:
     inputs:
+      request_id:
+        type: string
+        description: Optional registry request ID for tracing a refresh
+        required: false
       publication:
         type: boolean
         description: Recheck failed decisions too after a registry change

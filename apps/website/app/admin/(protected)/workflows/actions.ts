@@ -1,6 +1,7 @@
 'use server'
 
 import { headers } from 'next/headers'
+import { probeRevocation } from '../../../../lib/workflow-probe'
 import { dispatchRefresh } from '../../../../lib/workflow-refresh'
 import { issueFeed } from '../../../../lib/workflow-feed'
 import { operatorChallengeSecret,operatorAuthorization,operatorOrigin,operatorHash,operatorTokenHash } from '../../../../lib/operator-host'
@@ -107,5 +108,13 @@ export async function retryRefresh(repo:string,csrf:string) {
     await accessMutation(csrf,'Refresh workflow decisions')
     if (!(await readVersion(operatorDatabase(),repo))?.published) return null
     return await dispatchRefresh(repo)
+  } catch { return null }
+}
+
+export async function checkRevocation(repo:string,version:number,csrf:string) {
+  try {
+    if (operatorOrigin()!=='https://vectalon.in' || process.env.VERCEL_ENV!=='production') return null
+    const token=await accessMutation(csrf,'Verify two disposable workflow grants')
+    return await probeRevocation(operatorDatabase(),token,operatorHash(csrf),operatorChallengeSecret(),repo,version)
   } catch { return null }
 }

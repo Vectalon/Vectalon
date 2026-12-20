@@ -5,8 +5,8 @@ function mac(secret:string,claims:string) {
   return createHmac('sha256',secret).update('vectalon/workflow-read/v1:'+claims).digest('base64url')
 }
 
-export function issueFeed(secret:string,repo:string,version:number,digest:string) {
-  const expires=Math.floor(Date.now()/1000)+lifetime
+export function issueFeed(secret:string,repo:string,version:number,digest:string,ttl:300|604800=604800) {
+  const expires=Math.floor(Date.now()/1000)+ttl
   const id=randomUUID()
   const claims=[repo,version,digest,expires,id].join('.')
   return {id,token:claims+'.'+mac(secret,claims),expires}
