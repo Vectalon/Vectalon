@@ -70,3 +70,38 @@ export async function transition(db:Database,token:string,csrf:string,input:Tran
     [token,csrf,repo,expected,action,digest,configuration??null,reason.trim()])
   return result.rows[0]?.result??'unavailable'
 }
+
+type GrantScope={repo:string;version:number;id:string}
+const validGrant=({repo,version,id}:GrantScope)=>repository(repo)&&Number.isSafeInteger(version)&&version>0&&
+  typeof id==='string'&&/^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/.test(id)
+
+export async function recordGrant(db:Database,token:string,csrf:string,scope:GrantScope,
+  issue?:{label:string;expires:number}) {
+  if (!validGrant(scope)|| (issue && (typeof issue.label!=='string'||!issue.label.trim()||
+    issue.label.length>80||!Number.isSafeInteger(issue.expires)))) return false
+  const result=await db.query<{ok:boolean}>(
+    'select vectalon_private.workflow_grant($1,$2,$3,$4,$5,$6,$7,$8) as ok',
+    [token,csrf,scope.repo,scope.version,scope.id,issue?'issue':'revoke',issue?.label??null,issue?.expires??null])
+  return result.rows[0]?.ok===true
+}
+
+export async function activeGrant(db:Database,scope:GrantScope) {
+  if (!validGrant(scope)) return false
+  const result=await db.query(`
+    select 1 from vectalon_private.workflow_grants g
+    where g.grant_id=$1 and g.repository_id=$2 and g.version=$3 and g.action='issue'
+      and g.expires_at>clock_timestamp()
+      and not exists(select 1 from vectalon_private.workflow_grants r where r.grant_id=g.grant_id and r.action='revoke')
+      and g.version=(select max(version) from vectalon_private.workflow_events where repository_id=$2 and action='publish')`,
+    [scope.id,scope.repo,scope.version])
+  return result.rows.length===1
+}
+
+export async function listGrants(db:Database,repo:string,version:number) {
+  if (!repository(repo)||!Number.isSafeInteger(version)||version<1) throw Error('invalid')
+  return (await db.query<{id:string;label:string;issuer:string;expires:string;revoker:string|null;expired:boolean}>(`
+    select g.grant_id as id,g.label,g.login as issuer,g.expires_at::text as expires,r.login as revoker,
+      g.expires_at<=clock_timestamp() as expired from vectalon_private.workflow_grants g
+    left join vectalon_private.workflow_grants r on r.grant_id=g.grant_id and r.action='revoke'
+    where g.repository_id=$1 and g.version=$2 and g.action='issue' order by g.occurred_at desc`,[repo,version])).rows
+}

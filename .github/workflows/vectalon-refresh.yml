@@ -1,13 +1,19 @@
 name: Refresh Vectalon approvals
 on:
-  # Run on main after an external policy or administrator change.
+  schedule:
+    - cron: '17 * * * *'
   workflow_dispatch:
+    inputs:
+      publication:
+        type: boolean
+        description: Recheck failed decisions too after a registry change
+        default: false
   push:
     branches: [main]
 permissions: {}
 jobs:
   discover:
-    if: github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' && (github.event_name != 'schedule' || vars.VECTALON_REQUIRE_PUBLISHED == 'true')
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
@@ -17,8 +23,9 @@ jobs:
       numbers: ${{ steps.find.outputs.numbers }}
     steps:
       - id: find
-        name: Find open PRs with a previously passing status
+        name: Find open PRs for status refresh
         env:
+          PUBLICATION: ${{ inputs.publication && vars.VECTALON_REQUIRE_PUBLISHED == 'true' }}
           GH_TOKEN: ${{ github.token }}
         shell: bash
         run: |
@@ -29,7 +36,7 @@ jobs:
             [[ "$number" =~ ^[1-9][0-9]*$ && "$sha" =~ ^[0-9a-f]{40}$ ]]
             state=$(gh api --paginate "repos/$GITHUB_REPOSITORY/commits/$sha/statuses?per_page=100" \
               --jq '.[] | select(.context == "Vectalon / workflow") | .state' | sed -n '1p')
-            if [[ "$state" == success ]]; then echo "$number"; fi
+            if [[ "$state" == success || ( "$PUBLICATION" == true && "$state" == failure ) ]]; then echo "$number"; fi
           done < "$RUNNER_TEMP/prs" > "$RUNNER_TEMP/refresh"
           numbers=$(jq -sc 'if length > 256 then error("Too many PRs for one matrix") else . end' "$RUNNER_TEMP/refresh")
           echo "numbers=$numbers" >> "$GITHUB_OUTPUT"

@@ -28,7 +28,8 @@ on:
 permissions: {}
 concurrency:
   group: governance-${{ (github.event.issue.pull_request && (github.event.action != 'created' || contains(github.event.comment.body, '/vectalon')) && github.event.issue.number) || github.event.workflow_run.pull_requests[0].number || (inputs.refresh && inputs.pr) || github.run_id }}
-  cancel-in-progress: true
+  # Background checks should not interrupt a new owner decision.
+  cancel-in-progress: ${{ github.event_name != 'schedule' }}
 jobs:
   evaluate:
     if: >-
@@ -37,7 +38,7 @@ jobs:
         inputs.refresh && inputs.pr != '' && inputs.expected_head != '' &&
         inputs.expected_head == github.event.pull_request.head.sha) ||
        github.event_name == 'workflow_dispatch' ||
-       (github.event_name == 'push' && inputs.refresh && inputs.pr != '') ||
+       ((github.event_name == 'push' || github.event_name == 'schedule') && inputs.refresh && inputs.pr != '') ||
        (github.event.issue.pull_request && (github.event.action != 'created' || contains(github.event.comment.body, '/vectalon'))) ||
        (github.event.workflow_run.event == 'pull_request' && github.event.workflow_run.pull_requests[0].number))
     runs-on: ubuntu-latest
@@ -82,7 +83,11 @@ jobs:
           jq -e --arg sha "$HEAD_SHA" '.revision == $sha and .passed == true' "$report"
           exit "$result"
   publish:
-    if: always() && !cancelled() && (github.event_name != 'workflow_dispatch' || inputs.refresh) && needs.evaluate.outputs.sha
+    # Scheduled rechecks only invalidate. Avoid reposting green statuses.
+    if: >-
+      always() && !cancelled() && needs.evaluate.outputs.sha &&
+      (github.event_name != 'workflow_dispatch' || inputs.refresh) &&
+      (github.event_name != 'schedule' || needs.evaluate.result == 'failure')
     needs: evaluate
     runs-on: ubuntu-latest
     timeout-minutes: 2

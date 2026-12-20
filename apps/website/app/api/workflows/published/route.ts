@@ -1,6 +1,6 @@
 import { operatorChallengeSecret } from '../../../../lib/operator-host'
 import { operatorDatabase } from '../../../../lib/admin-lifecycle/generated/operator/control-plane/database'
-import { readVersion } from '../../../../lib/admin-lifecycle/generated/operator/control-plane/workflow-registry'
+import { activeGrant,readVersion } from '../../../../lib/admin-lifecycle/generated/operator/control-plane/workflow-registry'
 import { prepareDraft } from '../../../../lib/workflow-draft'
 import { verifyFeed } from '../../../../lib/workflow-feed'
 
@@ -11,7 +11,8 @@ export async function GET(request:Request) {
     const grant=verifyFeed(operatorChallengeSecret(),request.headers.get('authorization'))
     if (!grant) return new Response(null,{status:401,headers})
     const row=await readVersion(operatorDatabase(),grant.repo)
-    if (!row?.published || row.version!==grant.version || row.digest!==grant.digest)
+    if (!row?.published || row.version!==grant.version || row.digest!==grant.digest ||
+        !await activeGrant(operatorDatabase(),grant))
       return new Response(null,{status:403,headers})
     const {preview}=await prepareDraft(row.configuration)
     if (String(preview.repository)!==grant.repo) throw Error('Invalid release')

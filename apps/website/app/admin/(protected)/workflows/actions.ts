@@ -1,10 +1,11 @@
 'use server'
 
 import { headers } from 'next/headers'
+import { dispatchRefresh } from '../../../../lib/workflow-refresh'
 import { issueFeed } from '../../../../lib/workflow-feed'
 import { operatorChallengeSecret,operatorAuthorization,operatorOrigin,operatorHash,operatorTokenHash } from '../../../../lib/operator-host'
 import { operatorDatabase } from '../../../../lib/admin-lifecycle/generated/operator/control-plane/database'
-import { history,readVersion,registryIndex,transition,type Transition } from '../../../../lib/admin-lifecycle/generated/operator/control-plane/workflow-registry'
+import { listGrants,recordGrant,history,readVersion,registryIndex,transition,type Transition } from '../../../../lib/admin-lifecycle/generated/operator/control-plane/workflow-registry'
 import { prepareDraft } from '../../../../lib/workflow-draft'
 
 async function authorize() {
@@ -58,19 +59,53 @@ export async function saveTransition(input:Transition,csrf:string) {
       const {preview}=await prepareDraft(row.configuration)
       if (String(preview.repository)!==input.repo) return 'invalid'
     }
-    return await transition(operatorDatabase(),token,operatorHash(csrf),input)
+    const result=await transition(operatorDatabase(),token,operatorHash(csrf),input)
+    if (result==='ok' && input.action==='publish') return 'published-'+await dispatchRefresh(input.repo)
+    return result
   } catch { return 'unavailable' }
 }
 
-export async function grantWorkflowRead(repo:string,version:number,csrf:string) {
+async function accessMutation(csrf:string,reason:string) {
+  if (typeof csrf!=='string'||!/^[A-Za-z0-9_-]{43}$/.test(csrf)) throw Error('invalid')
+  const origin=(await headers()).get('origin')??''
+  const request=new Request(operatorOrigin(),{headers:{origin,'x-vectalon-csrf':csrf}})
+  const access=await operatorAuthorization('operator:manage',request,reason)
+  const token=access.ok && await operatorTokenHash()
+  if (!token) throw Error('denied')
+  return token
+}
+
+export async function grantWorkflowRead(repo:string,version:number,label:string,csrf:string) {
   try {
-    if (typeof csrf!=='string'||!/^[A-Za-z0-9_-]{43}$/.test(csrf)) return null
-    const origin=(await headers()).get('origin')??''
-    const request=new Request(operatorOrigin(),{headers:{origin,'x-vectalon-csrf':csrf}})
-    const access=await operatorAuthorization('operator:manage',request,'Issue published workflow read token')
-    if (!access.ok) return null
-    const row=await readVersion(operatorDatabase(),repo)
+    const token=await accessMutation(csrf,'Issue published workflow read token')
+    const db=operatorDatabase()
+    const row=await readVersion(db,repo)
     if (!row?.published || row.version!==version) return null
-    return issueFeed(operatorChallengeSecret(),repo,version,row.digest)
+    const grant=issueFeed(operatorChallengeSecret(),repo,version,row.digest)
+    const ok=await recordGrant(db,token,operatorHash(csrf),{repo,version,id:grant.id},{label,expires:grant.expires})
+    return ok?grant:null
+  } catch { return null }
+}
+
+export async function workflowTokens(repo:string,version:number) {
+  try {
+    await authorize()
+    return await listGrants(operatorDatabase(),repo,version)
+  } catch { return null }
+}
+
+export async function revokeWorkflowRead(repo:string,version:number,id:string,csrf:string) {
+  try {
+    const token=await accessMutation(csrf,'Revoke published workflow read token')
+    if (!await recordGrant(operatorDatabase(),token,operatorHash(csrf),{repo,version,id})) return null
+    return await dispatchRefresh(repo)
+  } catch { return null }
+}
+
+export async function retryRefresh(repo:string,csrf:string) {
+  try {
+    await accessMutation(csrf,'Refresh workflow decisions')
+    if (!(await readVersion(operatorDatabase(),repo))?.published) return null
+    return await dispatchRefresh(repo)
   } catch { return null }
 }

@@ -24,7 +24,9 @@ test('only the active publication is delivered and internal fields stay private'
     mockQuery.mockResolvedValueOnce({rows:other})
     expect((await call()).status).toBe(403)
   }
-  mockQuery.mockResolvedValueOnce({rows:[row]})
+  mockQuery.mockResolvedValueOnce({rows:[row]}).mockResolvedValueOnce({rows:[]})
+  expect((await call()).status).toBe(403)
+  mockQuery.mockResolvedValueOnce({rows:[row]}).mockResolvedValueOnce({rows:[{}]})
   const result=await call()
   expect(result.status).toBe(200)
   expect(result.headers.get('cache-control')).toContain('no-store')

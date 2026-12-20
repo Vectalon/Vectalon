@@ -4,7 +4,7 @@ import { useEffect,useState } from 'react'
 import { operatorMutationHeaders } from '../../../../lib/operator-client'
 import { prepareDraft } from '../../../../lib/workflow-draft'
 import type { Action,WorkflowEvent } from '../../../../lib/admin-lifecycle/generated/operator/control-plane/workflow-registry'
-import { grantWorkflowRead,getVersion,listHistory,listWorkflows,saveTransition } from './actions'
+import { workflowTokens,retryRefresh,revokeWorkflowRead,grantWorkflowRead,getVersion,listHistory,listWorkflows,saveTransition } from './actions'
 import { WorkflowPreview } from './preview'
 
 type Version=NonNullable<Awaited<ReturnType<typeof getVersion>>>
@@ -114,7 +114,7 @@ export function WorkflowRegistry() {
         b=>b.toString(16).padStart(2,'0')).join(''):selected!.digest
       const result=await saveTransition({repo,expected,action,digest,reason,configuration:draft?.configuration},
         operatorMutationHeaders()['x-vectalon-csrf']??'')
-      if (result!=='ok') {
+      if (result!=='ok' && !result.startsWith('published-')) {
         setMessage(result==='conflict'?'Another version or decision arrived. Reload before continuing.':
           result==='reauth-required'||result==='unauthorized'?'Sign in again to confirm this action.':
           result==='invalid'?'Check the version state, reason and configuration.':'Action unconfirmed. Reload the audit trail before retrying.')
@@ -125,7 +125,7 @@ export function WorkflowRegistry() {
       setTab('history')
       setRaw('')
       setChecked(null)
-      setMessage(action==='publish'?'Published to the operator registry. GitHub policy is unchanged.':'Recorded in version history.')
+      setMessage(action==='publish'?'Published. '+refreshMessage(result.slice(10)):'Recorded in version history.')
     })
   }
   function decisions(options:Action[]) {
@@ -176,7 +176,7 @@ export function WorkflowRegistry() {
         </label>
         {published && <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-emerald-700 bg-emerald-950/40 p-4">
           <strong>Published · {published.preview.name} v{published.version}</strong>
-          <AgentSetup key={published.version+"-"+published.digest} release={published}/>
+          <AgentSetup key={published.preview.repository+"-"+published.version+"-"+published.digest} release={published}/>
           <button className={button} onClick={()=>download(JSON.stringify(published.preview.config),'workflow')}>Download workflow.json</button>
         </div>}
         <article className={panel}>
@@ -215,16 +215,59 @@ export function WorkflowRegistry() {
   </section>
 }
 
+function refreshMessage(status:string|null) {
+  if (status==='requested') return 'GitHub accepted the refresh request. Check Actions for the outcome.'
+  if (status==='unconfigured') return 'Immediate refresh is unavailable. Check repository enrollment and VECTALON_REFRESH_TOKEN.'
+  return 'Refresh unconfirmed. Check GitHub Actions and retry.'
+}
+
 function AgentSetup({release}:{release:Version}) {
   const [grant,setGrant]=useState<Awaited<ReturnType<typeof grantWorkflowRead>>>()
   const repo=String(release.preview.repository)
-  return <details className="w-full min-w-0 text-sm" onToggle={event=>{if (!event.currentTarget.open) setGrant(undefined)}}>
+  const [tokens,setTokens]=useState<Awaited<ReturnType<typeof workflowTokens>>>()
+  const [label,setLabel]=useState('')
+  const [busy,setBusy]=useState(false)
+  const [message,setMessage]=useState('')
+  const csrf=()=>operatorMutationHeaders()['x-vectalon-csrf']??''
+  async function update(action:'issue'|'refresh'|'revoke',id='') {
+    setBusy(true)
+    setMessage('')
+    try {
+      if (action==='issue') {
+        const issued=await grantWorkflowRead(repo,release.version,label.trim(),csrf())
+        setGrant(issued)
+        if (issued) setLabel('')
+      } else if (action==='revoke') {
+        const status=await revokeWorkflowRead(repo,release.version,id,csrf())
+        if (grant?.id===id) setGrant(undefined)
+        setMessage(status?'Revoked. '+refreshMessage(status):'Revocation unconfirmed. Sign in again and reload.')
+      } else setMessage(refreshMessage(await retryRefresh(repo,csrf())))
+      setTokens(await workflowTokens(repo,release.version))
+    } catch { setMessage('Action unconfirmed. Reload the token list before retrying.') }
+    finally { setBusy(false) }
+  }
+  return <details className="w-full min-w-0 text-sm" onToggle={event=>{if (!event.currentTarget.open) setGrant(undefined); else void workflowTokens(repo,release.version).then(setTokens).catch(()=>setTokens(null))}}>
     <summary className="cursor-pointer">Connect an MCP agent</summary>
     <p className="my-2">Store the read token in VECTALON_WORKFLOW_TOKEN in the trusted launcher. It expires after seven days or when superseded. Keep it out of prompts and project files.</p>
     <code className="break-all">node /absolute/path/tools/mcp/server.mjs --published {repo}</code>
     <p className="my-2">For signed enforcement append <code>--pr OWNER/REPO NUMBER HEAD_SHA</code> and supply VECTALON_GITHUB_TOKEN. Both signed documents must match this release.</p>
-    <button className={button} type="button" onClick={async()=>setGrant(await grantWorkflowRead(repo,release.version,operatorMutationHeaders()['x-vectalon-csrf']??'').catch(()=>null))}>Get read token</button>
+    <label className="block">Token name
+      <input className="block my-2 rounded bg-slate-900 px-3 py-2" maxLength={80} placeholder="Agent or CI name" value={label} onChange={e=>setLabel(e.target.value)}/>
+    </label>
+    <button disabled={busy||!label.trim()} className={button} type="button" onClick={()=>update('issue')}>Issue token</button>
+    <button disabled={busy} className={button} type="button" onClick={()=>update('refresh')}>Refresh GitHub statuses</button>
     {grant===null && <p role="alert">Sign in again and reload the latest release.</p>}
-    {grant && <textarea spellCheck={false} className="w-full bg-transparent" aria-label="Read token. Select and copy." readOnly onFocus={e=>e.target.select()} value={grant.token}/>}
+    {grant && <label className="block my-3">Copy now. Closing this panel hides the token.
+      <textarea spellCheck={false} className="w-full bg-transparent" aria-label="Read token" readOnly onFocus={e=>e.target.select()} value={grant.token}/>
+    </label>}
+    <p role="status">{message}</p>
+    {tokens===null && <p role="alert">Token history unavailable.</p>}
+    {tokens?.map(item=><div className="border-t border-emerald-700 py-2 break-words" key={item.id}>
+      <strong>{item.label}</strong> · {item.id.slice(0,8)} · issued by {item.issuer} · expires {item.expires}
+      {item.revoker?' · Revoked by '+item.revoker:item.expired?' · Expired':
+        <button className={button} type="button" disabled={busy} onClick={()=>{
+          if (window.confirm('Revoke '+item.label+' ('+item.id.slice(0,8)+')?')) void update('revoke',item.id)
+        }}>Revoke</button>}
+    </div>)}
   </details>
 }
