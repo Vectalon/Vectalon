@@ -375,3 +375,39 @@ test('CI renews its job credential for every release read and fails closed on is
   await assert.rejects(release.refresh)
   await assert.rejects(jobIdentity({...env,ACTIONS_ID_TOKEN_REQUEST_URL:'https://example.org'},issue))
 })
+
+import { Client } from '@modelcontextprotocol/sdk/client/index.js'
+import { StdioClientTransport } from '@modelcontextprotocol/sdk/client/stdio.js'
+import { fileURLToPath } from 'node:url'
+
+test('managed stdio distinguishes a published green from live CI failure on the pinned head',async t=>{
+  const f=fixture()
+  const control=await f.open()
+  f.rows.push(f.comment((await control.evaluate()).approval.command))
+  f.job.conclusion='failure'
+  const responses={}
+  const snapshot=await managed(f.scope,async path=>(responses[path]=await f.read(path)))
+  await snapshot.evaluate()
+  responses[f.scope.repo+'/commits/'+revision+'/statuses?per_page=100']=[{
+    id:37,context:'Vectalon / workflow',state:'success',creator:{login:'github-actions[bot]'},
+    target_url:'https://github.com/'+f.scope.repo+'/actions/runs/123'
+  }]
+  const stub='const data='+JSON.stringify(responses)+';globalThis.fetch=async url=>Response.json(data[url.slice("https://api.github.com/repos/".length)])'
+  const client=new Client({name:'comparison-test',version:'1'})
+  t.after(()=>client.close())
+  await client.connect(new StdioClientTransport({command:process.execPath,args:[
+    '--import','data:text/javascript,'+encodeURIComponent(stub),fileURLToPath(new URL('./server.mjs',import.meta.url)),
+    '--managed',f.scope.central,pin,f.scope.repo,'7',revision
+  ]}))
+  const call=args=>client.callTool({name:'workflow_evidence',arguments:args})
+  const plain=JSON.parse((await call({})).content[0].text)
+  assert.equal(plain.approval.status,'approved')
+  assert.equal(plain.ci.status,'blocked')
+  const compared=JSON.parse((await call({comparePublication:true})).content[0].text)
+  assert.equal(compared.comparison,'published-pass-live-block')
+  assert.equal(compared.published.id,37)
+  assert.equal(compared.decision.ci.status,'blocked')
+  assert.equal(compared.passed,false)
+  for(const bad of [{comparePublication:'yes'},{comparePublication:true,repo:'other/project'}])
+    assert.equal((await call(bad)).isError,true)
+})

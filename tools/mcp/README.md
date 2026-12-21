@@ -93,6 +93,8 @@ Save the publisher's stdout as a JSON receipt in a private operator workspace. I
 
 ### Compare live eligibility and publication
 
+In managed MCP sessions, including published releases launched with `--pr`, call `workflow_evidence` with `{"comparePublication":true}`. Grant read access to commit statuses alongside the existing evidence permissions. The launcher fixes the repository, PR and head. The result includes the live `decision`, the stable GitHub `published` status ID and run URL, and a `comparison`. If the status changes mid-read, retry. If the live gate blocks a green status, stop and report the discrepancy. Only `both-pass` produces a top-level pass. The comparison never approves or merges. An empty argument object retains the original live evidence response.
+
 From the trusted checkout with read access to commit statuses and managed evidence, run `node tools/mcp/check-pr.mjs ORG/PROJECT PR_NUMBER --status`. This operator check reads the latest Vectalon status on the pinned SHA before and after evaluation. It makes no writes and does not alter the default gate.
 
 - Exit 0 requires `both-pass`. The current decision passed and the same green Actions status was visible on both reads. This comparison does not certify that the status was issued for this PR or authorize a merge.
