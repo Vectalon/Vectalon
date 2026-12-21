@@ -2,7 +2,7 @@
 
 import { headers } from 'next/headers'
 import { probeRevocation } from '../../../../lib/workflow-probe'
-import { dispatchRefresh } from '../../../../lib/workflow-refresh'
+import { dispatchRefresh,recentRefreshes } from '../../../../lib/workflow-refresh'
 import { issueFeed } from '../../../../lib/workflow-feed'
 import { operatorChallengeSecret,operatorAuthorization,operatorOrigin,operatorHash,operatorTokenHash } from '../../../../lib/operator-host'
 import { operatorDatabase } from '../../../../lib/admin-lifecycle/generated/operator/control-plane/database'
@@ -116,5 +116,13 @@ export async function checkRevocation(repo:string,version:number,csrf:string) {
     if (operatorOrigin()!=='https://vectalon.in' || process.env.VERCEL_ENV!=='production') return null
     const token=await accessMutation(csrf,'Verify two disposable workflow grants')
     return await probeRevocation(operatorDatabase(),token,operatorHash(csrf),operatorChallengeSecret(),repo,version)
+  } catch { return null }
+}
+
+export async function refreshHistory(repo:string) {
+  try {
+    await authorize()
+    if (typeof repo!=='string') return null
+    return await recentRefreshes(repo)
   } catch { return null }
 }
