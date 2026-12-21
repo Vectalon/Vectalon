@@ -20,7 +20,7 @@ export default async function AdminLicensesPage() {
 
       <IssueLicenseForm />
 
-      <div className="card !p-0 overflow-x-auto">
+      {!licenses.length ? <p className="empty-report">No licenses yet.</p> : <div className="card !p-0 overflow-x-auto">
         <table className="tbl">
           <thead>
             <tr>
@@ -57,7 +57,7 @@ export default async function AdminLicensesPage() {
             ))}
           </tbody>
         </table>
-      </div>
+      </div>}
     </div>
   )
 }

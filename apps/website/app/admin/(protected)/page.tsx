@@ -36,17 +36,18 @@ export default async function AdminOverviewPage() {
       <div className="grid gap-6 lg:grid-cols-2">
         <div className="card">
           <h2 className="mb-5 font-semibold text-slate-50">Monthly recurring revenue</h2>
-          <div className="flex h-44 items-end gap-3">
+          {!data.revenueByMonth.length && <p className="empty-report">No monthly revenue recorded yet.</p>}
+          <div className="revenue-bars">
             {data.revenueByMonth.map(m => (
               <div key={m.month} className="group flex flex-1 flex-col items-center gap-1.5">
-                <div className="text-[10px] text-slate-500 opacity-0 transition group-hover:opacity-100">
+                <div className="text-[10px] text-slate-500">
                   {fmtMoney(m.mrrCents)}
                 </div>
                 <div
-                  className="w-full rounded-t bg-gradient-to-t from-brand/70 to-brand transition hover:from-brand hover:to-emerald-300"
-                  style={{ height: `${Math.max(4, (m.mrrCents / maxRevenue) * 140)}px` }}
+                  className="w-full rounded-t bg-brand"
+                  style={{ height: `${Math.max(0, (m.mrrCents / maxRevenue) * 140)}px` }}
                 />
-                <div className="text-[10px] text-slate-600">{m.month.slice(5)}</div>
+                <div className="text-[10px] text-slate-600">{m.month}</div>
               </div>
             ))}
           </div>
@@ -55,13 +56,14 @@ export default async function AdminOverviewPage() {
         <div className="card">
           <h2 className="mb-5 font-semibold text-slate-50">Top features</h2>
           <div className="space-y-3">
+            {!stats.topFeatures.length && <p className="empty-report">No feature usage recorded yet.</p>}
             {stats.topFeatures.map((f, i) => (
               <div key={f.feature} className="flex items-center gap-3">
                 <span className="w-20 font-mono text-xs text-slate-400">{f.feature}</span>
                 <div className="h-2.5 flex-1 overflow-hidden rounded-full code-bg">
                   <div
                     className="h-full rounded-full bg-brand"
-                    style={{ width: `${(f.count / stats.topFeatures[0].count) * 100}%` }}
+                    style={{ width: `${(f.count / Math.max(1, stats.topFeatures[0].count)) * 100}%` }}
                   />
                 </div>
                 <span className="w-12 text-right font-mono text-xs text-slate-400">

@@ -7,6 +7,15 @@ export default function Verification() {
     <article className="guide mx-auto max-w-3xl px-5 py-16">
       <h1>What we’ve verified</h1>
       <p>These checks cover the workflow server and its connection to a coding client. They do not measure whether a model writes better code or follows approvals.</p>
+      <h2>When the base branch changed</h2>
+      <p>Three approved pull requests kept the same head commit. After a push to each base branch, GitHub automatically refreshed the check. All three changed from passing to failing.</p>
+      <figure className="timings">
+        <figcaption>Time from refresh run creation to failing status</figcaption>
+        {([['Vectalon #83',41],['Core #22',40],['Admin #19',43]] as const).map(([label, seconds]) =>
+          <div key={label}><span>{label}</span><div><i style={{width:seconds*2+'%'}} /></div><strong>{seconds} s</strong></div>
+        )}
+      </figure>
+      <p>Each approval was stale and CI evidence for the new base was missing. These are three individual observations. <a href="https://github.com/Vectalon/Vectalon/blob/main/docs/release-roadmap/README.md">Read the run records</a>.</p>
       <h2>Browser to Codex</h2>
       <p>On 17 December 2026 we exported four templates with six project examples each, including Angular, JavaScript, TypeScript, Swift, Ruby and custom labels. We tested the 24 configurations and matching minimums through the Codex CLI 0.172.0 app server. All 114 calls matched the expected phase, sequence, checks and file fingerprints.</p>
       <p>The examples use check labels. No model ran, no application was compiled and no CI result was inferred.</p>

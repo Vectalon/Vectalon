@@ -121,6 +121,7 @@ export function WorkflowBuilder({ compact = false }: { compact?: boolean }) {
   return (
     <div className="proof builder">
       <div className="record">
+        <div className="settings">
         <div className="revision"><strong>Workflow preview</strong><code aria-live="polite">{steps.length} steps</code></div>
         <label>Project example
           <select value={project} onChange={event => {
@@ -150,6 +151,9 @@ export function WorkflowBuilder({ compact = false }: { compact?: boolean }) {
             <input value={labels} onChange={event => update({labels:event.target.value})} />
           </label>
         )}
+        {!compact && <p className="mt-3 text-sm">Changing the project resets check labels for this template.</p>}
+        </div>
+        <div>
         {compact ? (
           <>
             <label>
@@ -192,6 +196,7 @@ export function WorkflowBuilder({ compact = false }: { compact?: boolean }) {
         )}
         {!compact && valid && <MinimumDownload name={name} phases={phases} checks={checks} />}
         {!compact && <details className="mt-5"><summary>Inspect JSON</summary><pre>{json}</pre></details>}
+        </div>
       </div>
     </div>
   )

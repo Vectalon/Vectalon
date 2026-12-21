@@ -15,7 +15,7 @@ export default async function AdminCustomersPage() {
         </p>
       </div>
 
-      <div className="card !p-0 overflow-x-auto">
+      {!customers.length ? <p className="empty-report">No customers yet.</p> : <div className="card !p-0 overflow-x-auto">
         <table className="tbl">
           <thead>
             <tr>
@@ -48,7 +48,7 @@ export default async function AdminCustomersPage() {
             ))}
           </tbody>
         </table>
-      </div>
+      </div>}
     </div>
   )
 }

@@ -145,7 +145,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
-        <link href="https://api.fontshare.com/v2/css?f[]=satoshi@700,500,400&display=swap" rel="stylesheet" />
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <script dangerouslySetInnerHTML={{ __html: animWatchdog }} />
         <script dangerouslySetInnerHTML={{ __html: motionBudget }} />
@@ -164,7 +163,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <span aria-hidden="true" className="brand-symbol" />Vectalon
             </Link>
             <SiteNav />
-            <div className="tools"><ThemeToggle /><MobileMenu /><Link className="btn-primary" href="/demo">Configure</Link></div>
+            <div className="tools"><ThemeToggle /><MobileMenu /><Link className="btn-primary" href="/docs">Get started</Link></div>
           </div>
         </header>
         <main id="main" className="flex-1">{children}</main>

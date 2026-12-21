@@ -1,8 +1,12 @@
-:root {color-scheme:light dark;--bg:#f8fafe;--text:#273755;--link:#2448c8}
-@media(prefers-color-scheme:dark){:root{--bg:#0d172b;--text:#d3def1;--link:#96b8ff}}
+:root {color-scheme:light dark;--bg:#fff;--text:#2e323c;--link:#2b52e6}
+@media(prefers-color-scheme:dark){:root{--bg:#101115;--text:#d3def1;--link:#96b8ff}}
 body {max-width:740px;margin:48px auto;padding:0 22px;background:var(--bg);color:var(--text);font:16px/1.7 system-ui;overflow-wrap:anywhere}
 a {color:var(--link);text-underline-offset:3px}
 h1,h2 {line-height:1.1;letter-spacing:-.035em;margin-top:1.4em}
 h1 {font-size:clamp(2rem,6vw,3.5rem);margin-bottom:12px}
 footer {border-top:1px solid currentColor;margin-top:3rem;padding-top:1.5rem}
 @media print {body{background:white;color:black}a{color:inherit}}
+body>a:first-child {display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:600}
+body>a:first-child:before {content:'';width:32px;height:32px;background:center/contain no-repeat url('/assets/vectalon-logo-light.svg')}
+@media(prefers-color-scheme:dark){body>a:first-child:before{background-image:url('/assets/vectalon-logo-dark.svg')}}
+h2 {border-top:1px solid color-mix(in srgb,currentColor 15%,transparent);padding-top:24px}
