@@ -1,131 +1,120 @@
 ---
 name: Vectalon
-description: Adaptive AI harness for developers — an engineering control plane.
+description: Shared development workflows for coding agents over MCP.
 colors:
-  primary: "#E35336"
-  surface: "#F5F5DC"
-  accent: "#F4A460"
-  secondary: "#A0522D"
-  graphite-dark: "#1A120E"
-  warm-dark: "#261C14"
+  primary: "#2B52E6"
+  surface: "#FFFFFF"
+  inset: "#F5F6F9"
+  ink: "#15171E"
+  muted: "#545B6B"
+  line: "#E0E3EA"
+  dark-primary: "#96B8FF"
+  dark-surface: "#101115"
+  dark-panel: "#191B21"
+  dark-ink: "#F2F6FF"
+  dark-line: "#353944"
 typography:
-  headings:
-    fontFamily: "Satoshi, system-ui, sans-serif"
-  ui:
-    fontFamily: "Inter, system-ui, sans-serif"
-    fontSize: "15px"
-    fontWeight: 400
-    lineHeight: 1.6
   display:
-    fontFamily: "Satoshi, Inter, system-ui, sans-serif"
-    fontSize: "clamp(2rem, 5vw, 3.4rem)"
-    fontWeight: 700
-    lineHeight: 1.1
-    letterSpacing: "-0.02em"
-  code:
-    fontFamily: "JetBrains Mono, ui-monospace, SFMono-Regular, monospace"
-    fontSize: "13px"
+    fontFamily: "Inter Variable, sans-serif"
+    fontSize: "5.3rem"
+    fontWeight: 650
+    lineHeight: 1.04
+    letterSpacing: "-0.04em"
+  body:
+    fontFamily: "Inter Variable, sans-serif"
+    fontSize: "17px"
     fontWeight: 400
+    lineHeight: 1.75
+  control:
+    fontFamily: "Inter Variable, sans-serif"
+    fontSize: "15px"
+    fontWeight: 550
 rounded:
-  card: "12px"
-  button: "8px"
-  chip: "8px"
+  field: "7px"
+  button: "9px"
+  node: "12px"
+  panel: "16px"
 spacing:
-  section: "96px"
-  card-pad: "24px"
+  action-gap: "12px"
+  toolbar: "24px"
+  editor: "56px"
+components:
+  button-primary:
+    backgroundColor: "{colors.primary}"
+    textColor: "{colors.surface}"
+    rounded: "{rounded.button}"
+    padding: "0 21px"
+  button-secondary:
+    backgroundColor: "{colors.surface}"
+    rounded: "{rounded.button}"
+  field:
+    rounded: "{rounded.field}"
+    padding: "10px 12px"
+  node:
+    rounded: "{rounded.node}"
+    backgroundColor: "{colors.surface}"
+  view-switch:
+    textColor: "{colors.primary}"
 ---
 
-# Design System: Vectalon — Adaptive AI Harness
+# Vectalon design system
 
 ## Overview
 
-Vectalon is an adaptive AI harness for developers — an engineering control plane that understands, reviews, diagnoses, upgrades, and validates code. The design reflects warmth, precision, and trust through an earthy terracotta palette.
+**Creative North Star: "Follow the change"**
+
+A developer should be able to trace a change from issue to merge and see who makes each decision. The homepage pairs an interactive example with an editable workflow and sample review evidence.
+
+The same layout principles carry through the operator console and setup guides. Leave space around the task, keep controls near their effects and label the source of each result.
+
+**Key Characteristics:**
+- Neutral surfaces with cobalt actions
+- Connected workflow steps
+- Separate views for guidance and evidence
 
 ## Colors
 
-### Brand Family
-- **Terracotta** (#E35336): Primary brand, CTAs, active states, the "live" indicator
-- **Sandy Brown** (#F4A460): Secondary accent, data highlights, decorative
-- **Sienna** (#A0522D): Tertiary accent, depth, hover states, dark mode text
-- **Beige Cream** (#F5F5DC): Primary surface, light mode background
+Cobalt marks the hero emphasis, primary actions and selection. Use white type on cobalt. In dark mode use pale blue controls with deep navy text (#091836) over graphite. Keep the original light and dark Vectalon logo assets.
 
-### Surfaces
-- **Beige Cream** (#F5F5DC): Light mode primary background
-- **Warm Cream** (#FAF8E8): Light mode elevated surfaces
-- **Warm Dark** (#18120E): Dark mode primary background
-- **Deep Warm** (#261C14): Dark mode elevated surfaces
-
-### Semantic Status
-- **Emerald**: Pass / live / success
-- **Amber**: Watch / in-progress
-- **Red**: Alert / failure
+**The Selection Rule.** Mark the current step with an outline and tint. Show completion with a check mark so status remains readable without color.
 
 ## Typography
 
-### Primary: Satoshi (Headings)
-Used for all headings and display text. Bold, distinctive, modern.
-
-### Secondary: Inter
-UI text, body copy, navigation, buttons. Clean, readable, professional.
-
-### Tertiary: JetBrains Mono
-Code blocks, terminal output, CLI commands, technical labels. Monospace for precision.
-
-### Hierarchy
-- **Display** (Satoshi 700, clamp(2rem, 5vw, 3.4rem)): Hero headlines
-- **Headline** (Satoshi 700, 36px): Section titles
-- **Title** (Satoshi 600, 16px): Card titles, feature names
-- **Body** (Inter 400, 15px): Paragraphs, descriptions
-- **Code** (JetBrains Mono 400, 13px): CLI commands, code blocks
-- **Label** (Inter 600, 11px, uppercase): Status labels, metadata
+Inter Variable carries headings, navigation and controls. Scale the hero from 2rem to 5.3rem on desktop and switch to 8.65vw on mobile. Keep guide copy at 17px, workflow labels at 14px and code blocks at 13px. Reserve monospace for code, revisions and data.
 
 ## Layout
 
-Single column, max-width 1152px (max-w-6xl). Sections separated by subtle borders. Spacing: 96px between major sections, 24px card padding.
+Center the workspace at 92% width up to 1120px. Keep the builder settings beside instructions until 840px, then stack them. At 760px turn the workflow vertical and preserve the parallel branches. Keep guide text within the 48rem article.
 
 ## Elevation & Depth
 
-Flat surfaces with subtle ambient shadows. Cards lift on hover with a soft glow in the brand terracotta color. No hard offset shadows.
+Thin outlines separate panels. Use the shared shadow `0 2px 3px #11193312, 0 5px 8px #11193306` for the workspace and graph nodes. Give the active node a small blue shadow. Use dots only on the graph canvas.
 
 ## Shapes
 
-Rounded corners at 12px for cards and panels, 8px for buttons and chips. Consistent, modern, approachable.
+Use 7px field corners, 9px action corners, 12px workflow nodes and 16px outer panels. Circular playback controls and check marks distinguish actions and state from content.
 
 ## Components
 
-### Buttons
-- **Primary**: Terracotta fill, cream text, soft glow on hover
-- **Ghost**: Bordered outline, warm text, terracotta border on hover
-- **Accent**: Sandy Brown fill, dark text
+### Buttons and fields
 
-### Cards
-- Warm cream background, subtle border, 12px radius
-- Hover: slight lift, border warms to terracotta
+Pair the 48px primary action with an outlined secondary action. Keep field labels visible above the input and validation next to the draft.
 
-### Chips / Badges
-- Bordered segments, 8px radius
-- Status colors: emerald (pass), amber (watch), red (alert)
+### Navigation
 
-## Motion
+Use the shared wordmark and theme switch. Keep operator destinations accessible by horizontal scrolling on small screens.
 
-- **Entrance**: fade-up animations with staggered delays
-- **Hover**: subtle lift and border color transitions
-- **Live indicator**: pulsing terracotta dot
-- **Beam**: ambient terracotta-to-sandy-brown gradient sweep across the hero
-- Respect `prefers-reduced-motion`
+### Workflow studio
+
+Workflow, Builder and Evidence share a view switch. Trace connections over 1.4 seconds. Only advance steps after the visitor starts playback. Keep pause and manual navigation available. The verification chart uses a separate 0.8 second reveal. Disable both entrance effects for reduced motion.
 
 ## Do's and Don'ts
 
 ### Do:
-- Use Terracotta for primary actions and active states
-- Keep the design spacious and breathable
-- Use Satoshi for headings, Inter for body text
-- Use JetBrains Mono for code and terminal content
-- Maintain WCAG AA contrast ratios
+- Label examples and identify measured results.
+- Show CI and human approval as separate gates.
+- Preserve keyboard access and visible focus.
 
 ### Don't:
-- Use gradient text effects (except hero gradient)
-- Add glassmorphism or excessive blur
-- Overuse animations
-- Mix too many accent colors in one section
-- Create card-in-card-in-card layouts
+- Treat an agent instruction as proof that a check passed.
+- Present refresh times as model performance.

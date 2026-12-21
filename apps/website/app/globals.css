@@ -19,6 +19,8 @@
    LIGHT MODE (default)
    ═══════════════════════════════════════════════════════════════ */
 :root {
+  --font-sans: 'Inter Variable';
+  --font-mono: 'JetBrains Mono Variable';
   color-scheme: light;
 
   /* ── Brand (Terracotta) ── */

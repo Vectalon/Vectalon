@@ -7,7 +7,10 @@ export default function Connect() {
     <article className="guide mx-auto max-w-3xl px-5 py-16">
       <h1>Connect your MCP agent</h1>
       <p>The local preview requires Node.js 22 or newer and a client that can start an MCP server over standard input and output. The target project can use any language.</p>
-      <h2>1. Install the server separately</h2>
+      <nav className="quicklinks" aria-label="Connection options">
+        <a href="#local">Local file</a><a href="#published">Published workflow</a><a href="#managed">GitHub checks</a>
+      </nav>
+      <h2 id="local">1. Install the server separately</h2>
       <p>From a trusted checkout of <a href="https://github.com/Vectalon/Vectalon">Vectalon</a>, install the server dependencies and run the protocol tests.</p>
       <pre>{'npm ci --prefix tools/mcp --ignore-scripts\nnpm test --prefix tools/mcp'}</pre>
       <h2>2. Select a reviewed workflow</h2>
@@ -23,6 +26,11 @@ export default function Connect() {
       <h2>4. Ask for the first step</h2>
       <blockquote>Call workflow_step with an empty object. Follow the instructions for this issue. Request each next step by number. Pause for human approval when asked and report any checks you could not verify.</blockquote>
       <p>For the second step, send <code>{'{"step":2}'}</code>. A null next value means you reached the end of the list. It says nothing about test results.</p>
+      <h2 id="published">Connect a published workflow</h2>
+      <p>For an enrolled repository, an operator can issue a read token in <Link href="/admin/workflows">Workflow releases</Link>. Store it as <code>VECTALON_WORKFLOW_TOKEN</code> in the launcher’s secret environment. Keep it out of prompts and project files.</p>
+      <p>Replace the local workflow path with <code>--published</code> and your numeric GitHub repository ID. For example, a repository with ID 123 would use this command.</p>
+      <pre>node /absolute/Vectalon/tools/mcp/server.mjs --published 123</pre>
+      <p>This loads guidance only. For approval and CI decisions, follow the <a href="https://github.com/Vectalon/Vectalon/tree/main/tools/mcp">managed launcher instructions</a>.</p>
       <h2 id="minimum">Optional team minimum</h2>
       <p>In the <Link href="/demo">workflow builder</Link>, expand “Draft a team minimum”. An owner should review the required phases and check labels, verify the downloaded bytes and distribute the approved SHA-256 fingerprint independently. Increase the revision for each update.</p>
       <pre>shasum -a 256 /absolute/team/minimum.json</pre>

@@ -9,7 +9,7 @@ const policies = [
 
 export default function Legal() {
   return (
-    <div className="mx-auto max-w-3xl px-5 py-16">
+    <div className="guide mx-auto max-w-3xl px-5 py-16">
       <h1>Policy center</h1>
       <p className="mt-5">The workflow preview runs locally without a Vectalon account or checkout. The builder creates files in your browser. Your MCP client may send instructions and revision identifiers to its model provider. Billing and trial provisions below apply only to separately offered services.</p>
       <div className="directory my-8">

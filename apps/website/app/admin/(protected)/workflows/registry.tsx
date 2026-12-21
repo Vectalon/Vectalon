@@ -4,7 +4,7 @@ import { useEffect,useState } from 'react'
 import { operatorMutationHeaders } from '../../../../lib/operator-client'
 import { prepareDraft } from '../../../../lib/workflow-draft'
 import type { Action,WorkflowEvent } from '../../../../lib/admin-lifecycle/generated/operator/control-plane/workflow-registry'
-import { checkRevocation,workflowTokens,retryRefresh,revokeWorkflowRead,grantWorkflowRead,getVersion,listHistory,listWorkflows,saveTransition } from './actions'
+import { refreshHistory,checkRevocation,workflowTokens,retryRefresh,revokeWorkflowRead,grantWorkflowRead,getVersion,listHistory,listWorkflows,saveTransition } from './actions'
 import { WorkflowPreview } from './preview'
 
 type Version=NonNullable<Awaited<ReturnType<typeof getVersion>>>
@@ -176,6 +176,7 @@ export function WorkflowRegistry() {
         </label>
         {published && <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-emerald-700 bg-emerald-950/40 p-4">
           <strong>Published · {published.preview.name} v{published.version}</strong>
+          <RefreshRuns repo={String(published.preview.repository)} key={published.preview.repository+"/"+published.version}/>
           <AgentSetup key={published.preview.repository+"-"+published.version+"-"+published.digest} release={published}/>
           <button className={button} onClick={()=>download(JSON.stringify(published.preview.config),'workflow')}>Download workflow.json</button>
         </div>}
@@ -284,5 +285,30 @@ function AgentSetup({release}:{release:Version}) {
           if (window.confirm('Revoke '+item.label+' ('+item.id.slice(0,8)+')?')) void update('revoke',item.id)
         }}>Revoke</button>}
     </div>)}
+  </details>
+}
+
+function RefreshRuns({repo}:{repo:string}) {
+  const [rows,setRows]=useState<Awaited<ReturnType<typeof refreshHistory>>>()
+  const [loading,setLoading]=useState(false)
+  async function reload() {
+    setLoading(true)
+    try { setRows(await refreshHistory(repo)) }
+    catch { setRows(null) }
+    finally { setLoading(false) }
+  }
+  return <details className="w-full text-sm" onToggle={event=>{if(event.currentTarget.open)void reload()}}>
+    <summary className="cursor-pointer">GitHub refresh history</summary>
+    <p className="my-2">Latest five main runs. A successful publish job can post a failing PR status. Follow the run link to check the decision.</p>
+    <button type="button" className={button} disabled={loading} onClick={reload}>{loading?'Checking GitHub…':'Reload history'}</button>
+    {rows===null && <p role="alert">History unavailable. Check Actions access or sign in again.</p>}
+    {rows?.length===0 && <p>No refresh runs found.</p>}
+    {rows?.map(row=><article key={row.id} className="mt-3 border-t border-emerald-800 pt-2">
+      <a className="underline" href={row.url} target="_blank" rel="noopener noreferrer">Run {row.id} · attempt {row.attempt}</a>
+      <p>{row.created} · {row.event} · {row.state}</p>
+      {row.decisions===null?<p>Job history incomplete.</p>:row.decisions.length===0?
+        <p>{row.skipped?'Refresh skipped.':'No PR evaluation reported.'}</p>:
+        row.decisions.map(item=><p key={item.pr}>PR #{item.pr} · evaluation {item.evaluate??'unknown'} · publication {item.publish??'unreported'}</p>)}
+    </article>)}
   </details>
 }

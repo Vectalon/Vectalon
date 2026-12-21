@@ -52,12 +52,11 @@ export function ThemeToggle() {
       {/* key={theme} remounts the glyph so the swap animation replays */}
       <span key={theme} className="icon-swap grid place-items-center">
         {theme === 'dark' ? (
-          <Sun size={15} weight="regular" aria-hidden />
+          <Sun size={20} weight="regular" aria-hidden />
         ) : (
-          <Moon size={15} weight="regular" aria-hidden />
+          <Moon size={20} weight="regular" aria-hidden />
         )}
       </span>
-      <span className="hidden sm:inline">{theme === 'dark' ? 'light' : 'dark'}</span>
     </button>
   )
 }

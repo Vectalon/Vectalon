@@ -17,7 +17,7 @@ export default async function AdminTrialsPage() {
         </p>
       </div>
 
-      <div className="card !p-0 overflow-x-auto">
+      {!trials.length ? <p className="empty-report">No trials yet.</p> : <div className="card !p-0 overflow-x-auto">
         <table className="tbl">
           <thead>
             <tr>
@@ -44,7 +44,7 @@ export default async function AdminTrialsPage() {
             ))}
           </tbody>
         </table>
-      </div>
+      </div>}
     </div>
   )
 }

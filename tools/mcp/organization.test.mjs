@@ -1,3 +1,7 @@
+import { execFileSync } from 'node:child_process'
+import { mkdtempSync, rmSync, realpathSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { generateKeyPairSync, sign } from 'node:crypto'
@@ -13,7 +17,7 @@ function signed(kind, value) {
   return {type:'file',encoding:'base64',content:Buffer.from(JSON.stringify({payload,signature})).toString('base64')}
 }
 
-function fixture(id=42) {
+function fixture(id=42, revision='a'.repeat(40)) {
   const repo = 'org/product'+id
   const scope = target(['org/policy',pin,repo,'7',revision])
   const org = {version:1,revision:3,organizationId:10,sourceRepositoryId:11,ownerId:12,allowOwnerAuthor:true,
@@ -374,4 +378,84 @@ test('CI renews its job credential for every release read and fails closed on is
   assert.equal(calls,2)
   await assert.rejects(release.refresh)
   await assert.rejects(jobIdentity({...env,ACTIONS_ID_TOKEN_REQUEST_URL:'https://example.org'},issue))
+})
+
+import { Client } from '@modelcontextprotocol/sdk/client/index.js'
+import { StdioClientTransport } from '@modelcontextprotocol/sdk/client/stdio.js'
+import { fileURLToPath } from 'node:url'
+
+test('managed stdio distinguishes a published green from live CI failure on the pinned head',async t=>{
+  const f=fixture()
+  const control=await f.open()
+  f.rows.push(f.comment((await control.evaluate()).approval.command))
+  f.job.conclusion='failure'
+  const responses={}
+  const snapshot=await managed(f.scope,async path=>(responses[path]=await f.read(path)))
+  await snapshot.evaluate()
+  responses[f.scope.repo+'/commits/'+revision+'/statuses?per_page=100']=[{
+    id:37,context:'Vectalon / workflow',state:'success',creator:{login:'github-actions[bot]'},
+    target_url:'https://github.com/'+f.scope.repo+'/actions/runs/123'
+  }]
+  const stub='const data='+JSON.stringify(responses)+';globalThis.fetch=async url=>Response.json(data[url.slice("https://api.github.com/repos/".length)])'
+  const client=new Client({name:'comparison-test',version:'1'})
+  t.after(()=>client.close())
+  await client.connect(new StdioClientTransport({command:process.execPath,args:[
+    '--import','data:text/javascript,'+encodeURIComponent(stub),fileURLToPath(new URL('./server.mjs',import.meta.url)),
+    '--managed',f.scope.central,pin,f.scope.repo,'7',revision
+  ]}))
+  const call=args=>client.callTool({name:'workflow_evidence',arguments:args})
+  const plain=JSON.parse((await call({})).content[0].text)
+  assert.equal(plain.approval.status,'approved')
+  assert.equal(plain.ci.status,'blocked')
+  const compared=JSON.parse((await call({comparePublication:true})).content[0].text)
+  assert.equal(compared.comparison,'published-pass-live-block')
+  assert.equal(compared.published.id,37)
+  assert.equal(compared.decision.ci.status,'blocked')
+  assert.equal(compared.passed,false)
+  for(const bad of [{comparePublication:'yes'},{comparePublication:true,repo:'other/project'}])
+    assert.equal((await call(bad)).isError,true)
+})
+
+test('strict managed stdio guards direct reads, evidence and durable handoff moves',async t=>{
+  const home=realpathSync(mkdtempSync(join(tmpdir(),'vectalon-green-')))
+  t.after(()=>rmSync(home,{recursive:true,force:true}))
+  const git=(...args)=>execFileSync('git',args,{cwd:home,encoding:'utf8',env:{PATH:process.env.PATH,HOME:home}})
+  git('init','-q')
+  git('-c','user.name=Test','-c','user.email=test@example.invalid','commit','--allow-empty','-qm','sample')
+  const head=git('rev-parse','HEAD').trim()
+  const f=fixture(42,head)
+  const responses={}
+  const control=await managed(f.scope,async path=>responses[path]=await f.read(path))
+  f.rows.push(f.comment((await control.evaluate()).approval.command))
+  assert.equal((await control.evaluate()).passed,true)
+  const path=f.scope.repo+'/commits/'+head+'/statuses?per_page=100'
+  const connect=async state=>{
+    responses[path]=[{context:'Vectalon / workflow',state,id:31,creator:{login:'github-actions[bot]'},
+      target_url:'https://github.com/'+f.scope.repo+'/actions/runs/101'}]
+    const stub='const data='+JSON.stringify(responses)+';globalThis.fetch=async url=>Response.json(data[url.split("/repos/")[1]])'
+    const client=new Client({name:'strict-test',version:'1'})
+    t.after(()=>client.close())
+    await client.connect(new StdioClientTransport({command:process.execPath,env:{HOME:home},
+      args:['--import','data:text/javascript,'+encodeURIComponent(stub),fileURLToPath(new URL('./server.mjs',import.meta.url)),
+        '--require-green','--managed','org/policy',pin,f.scope.repo,'7',head,'--run',home,'sample']}))
+    return (name,args={})=>client.callTool({name,arguments:args})
+  }
+  const data=result=>JSON.parse(result.content[0].text)
+  const blocked=await connect('failure')
+  assert.equal(data(await blocked('workflow_evidence',{comparePublication:false})).passed,false)
+  assert.equal((await blocked('workflow_step',{step:4})).isError,true)
+  const first=data(await blocked('workflow_step'))
+  assert.equal(first.evidence.passed,false)
+  const move=(call,from)=>call('workflow_advance',{run:first.progress.id,from})
+  assert.equal(data(await move(blocked,1)).step,2)
+  assert.equal(data(await move(blocked,2)).step,3)
+  assert.equal((await move(blocked,3)).isError,true)
+  const green=await connect('success')
+  assert.equal(data(await green('workflow_step')).step,3)
+  assert.equal(data(await move(green,3)).comparison,'both-pass')
+  assert.equal((await blocked('workflow_step')).isError,true)
+  f.rows.push(f.comment((await control.evaluate()).approval.revoke))
+  const stale=await connect('success')
+  assert.equal(data(await stale('workflow_evidence')).comparison,'published-pass-live-block')
+  assert.equal((await stale('workflow_step')).isError,true)
 })

@@ -93,6 +93,8 @@ Save the publisher's stdout as a JSON receipt in a private operator workspace. I
 
 ### Compare live eligibility and publication
 
+In managed MCP sessions, including published releases launched with `--pr`, call `workflow_evidence` with `{"comparePublication":true}`. Grant read access to commit statuses alongside the existing evidence permissions. The launcher fixes the repository, PR and head. The result includes the live `decision`, the stable GitHub `published` status ID and run URL, and a `comparison`. If the status changes mid-read, retry. If the live gate blocks a green status, stop and report the discrepancy. Only `both-pass` produces a top-level pass. The comparison never approves or merges. An empty argument object retains the original live evidence response.
+
 From the trusted checkout with read access to commit statuses and managed evidence, run `node tools/mcp/check-pr.mjs ORG/PROJECT PR_NUMBER --status`. This operator check reads the latest Vectalon status on the pinned SHA before and after evaluation. It makes no writes and does not alter the default gate.
 
 - Exit 0 requires `both-pass`. The current decision passed and the same green Actions status was visible on both reads. This comparison does not certify that the status was issued for this PR or authorize a merge.
@@ -150,3 +152,23 @@ Each publication supersedes previous agent tokens. CI automatically reads the la
 As a freshly authenticated platform operator, open the published version, expand **Connect an MCP agent** and select **Verify live revocation**. The server issues two five-minute test grants, checks both against the production feed, revokes A, requests GitHub refresh, checks A and B again, then revokes B and checks it. The expected HTTP sequence is 200 → 200 → 403 → 200 → 403. Review any unconfirmed cleanup IDs in the token list. The test never returns a bearer to the browser.
 
 Match the request ID to **Registry refresh** in GitHub Actions. Verify the relevant PR's evaluation, publication and exact commit status separately. Discovery with no candidates proves no status change. Revoking a disposable agent token leaves CI access intact. To check green-to-red enforcement, start with a passing PR and invalidate its approval by advancing the base revision.
+
+### Require live and published agreement at handoff
+
+A trusted launcher can put `--require-green` immediately before `--managed` or `--published` with `--pr`. For example, use the same operator read grant and GitHub read permissions as the published PR setup above, including read access to commit statuses.
+
+```sh
+node tools/mcp/server.mjs --require-green --published 123 --pr OWNER/REPO NUMBER HEAD_SHA
+```
+
+Every managed step and move in this mode compares the GitHub status before and after the live approval and CI evaluation. This adds two status reads per call. Publication changes during evaluation, incomplete evidence reads and unavailable permissions fail closed. The ordinary approval and verification gates still apply. Only a stable green with live eligibility unlocks handoff. A blocked move leaves the bookmark in place. Reading a previously reached handoff evaluates the gate again.
+
+The server includes `comparison` alongside the step and sets `evidence.passed` to the combined result. In this mode `workflow_evidence` always returns the comparison object, even when the client sends `comparePublication:false`. Use the nested `decision` for the live result. After a disagreement, obtain fresh approval or CI as needed and wait for publication before retrying. The flag is a launcher choice. It cannot prevent a client from operating outside MCP or replace GitHub branch protection. Keep the ordinary CI publisher independent of this option so it can issue the first status.
+
+### Local decision replay
+
+Run `node tools/mcp/eval/run-local.mjs` from the repository root on a Mac with Swift 6.4, Foundation Models and the default on-device language model available. This optional evaluation uses no project files as prompts, no GitHub credentials and no alternate model. The default test suite tests scoring without invoking a model.
+
+The probe emits JSON Lines with a configuration fingerprint followed by each attempt. It rotates condition order across seven cases. The baseline sees a published status with the option to request current facts. The guided condition adds the handoff rule and supplies the comparison on request. The prefetched condition supplies those facts and comparison before the first choice. Each condition allows at most two evidence deliveries and one terminal choice. A first read supplied by the harness counts toward that budget. Each classification starts a fresh session. Outputs outside CHECK, READY and STOP are counted as incomplete and discarded. Exit 1 indicates an incomplete run or execution error. Inspect missed stops and false holds even when the process exits successfully.
+
+The three reconstructed stale-green cases reuse one pattern. Four synthetic controls cover a valid handoff, revocation, a red publication despite live eligibility and pending CI. No model operates a repository, issues real tool calls, writes code or grants approval. Timings include process startup. The OS build identifies the environment but cannot pin the exact system model weights. See the [roadmap](../../docs/release-roadmap/README.md) for the measured boundaries.
