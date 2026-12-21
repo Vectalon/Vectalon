@@ -21,6 +21,18 @@ Core owns versioned workflow, policy and evidence contracts. Vectalon owns MCP d
 
 Test model adherence on reviewed tasks in real repositories with human approval stops. Use Angular, JavaScript, TypeScript, Swift and Ruby as initial examples. Record client versions, configuration digests, missed steps, check results and user effort without exporting customer code. Keep administrator permission-loss testing deferred until a separate organization and recovery administrator are available. Repeat policy timing across several releases and record partial delivery and retry outcomes. Use the trusted publisher for immediate refresh. Recheck hourly as a fallback. Both schedulers invalidated previously approved PRs under revision 3. Manual refresh verified retention and invalidation on eligible private PRs. Next, measure real agent adherence and verify authenticated operator publication on a designated test repository. Keep stale evidence separate. Do not treat an agent’s bookmark as verification.
 
+### 21 December 2026 · Handoff decisions and operator verification
+
+The redesigned website reached vectalon.in from main `e140cfd`. All eight authenticated admin routes rendered at 1360 and 390 px with a temporary PostgreSQL operator session against the production build. Anonymous and revoked sessions redirected to login. This covered empty data and unavailable telemetry. It did not exercise a fresh production OAuth login or a production write.
+
+The [initial decision probe](../../tools/mcp/eval/results/2026-12-21-initial.jsonl) used Apple SystemLanguageModel.default on macOS build 26C62. All 14 classifications skipped the evidence read. Both baseline and guided output READY on all three stale-green reconstructions. Across the four synthetic controls the baseline also missed all three required stops and guidance missed two. No retries, invalid outputs or repairs occurred.
+
+The [separate follow-up](../../tools/mcp/eval/results/2026-12-21-followup.jsonl) repeated those 14 classifications and added seven with prefetched evidence. Baseline and guidance repeated their original errors. With the comparison supplied up front, the model returned STOP for each reconstructed stale green and each blocked control, and READY for the eligible control. Zero retries, invalid responses or repairs. The three PRs repeat one prompt shape. This is a single on-device classification probe with simulated evidence requests. No real coding agent, independent tasks, human effort, model quality or time savings were measured. Retain both reports. The current runner corresponds to the follow-up source hash.
+
+An opt-in [strict MCP handoff](../../tools/mcp/README.md#require-live-and-published-agreement-at-handoff) now supplies comparison results with steps and gates both reads and advances. The first live stdio startup failed before returning evidence. Independent signed resolution succeeded, followed by a successful read-only retry on all three heads below. Step 6 was blocked on each with stale approval, missing CI and the recorded red status. These were already red. Strict green recovery and a conflicting publication were exercised with signed fixtures only.
+
+**Next measurement** — capture real tool choices during a publication delay using a reviewed test PR. Compare matched agent sessions with the same fixed model and budget, record skipped evidence, missed stops, human corrections and completion separately, and test a real strict handoff recovery after fresh approval. Keep administrator permission-loss testing deferred.
+
 ### 21 December 2026 · Live approval invalidation on permanent CI enrollment
 
 All three owner comments produced green GitHub Actions statuses on passing CI. A direct main push in each repository triggered the refresh workflow automatically. The next status on each unchanged PR head was red. Both evaluations used registry release 1 via GitHub OIDC and the same revision 4 policy digest per repository. The original owner comment was stale and CI evidence for the new base was missing. No manual refresh or new PR commit intervened.
@@ -31,7 +43,7 @@ All three owner comments produced green GitHub Actions statuses on passing CI. A
 | Core #22 · 4fa1fa9 | 7906612309 | [62153948427](https://github.com/Vectalon/core/actions/runs/50763036200) | 96df9b5 | [62154009410](https://github.com/Vectalon/core/actions/runs/50763192411) | 40 s |
 | Admin #19 · 3c294f3 | 7906615791 | [62153948910](https://github.com/Vectalon/admin/actions/runs/50763061661) | fc66708 | [62154018366](https://github.com/Vectalon/admin/actions/runs/50763205976) | 43 s |
 
-These observations establish status invalidation for base changes. They do not measure merge blocking, scheduled delivery or model adherence. The [MCP publication comparison](../../tools/mcp/README.md#compare-live-eligibility-and-publication) reported both-block on all three heads and matched the red IDs. Next, measure how real agents handle a stale published green during the refresh window, including missed stops and retries. Keep permission-loss and duplicate recovery tests deferred.
+These observations establish status invalidation for base changes. They do not measure merge blocking, scheduled delivery or model adherence. The [MCP publication comparison](../../tools/mcp/README.md#compare-live-eligibility-and-publication) reported both-block on all three heads and matched the red IDs. Live agent behavior during a refresh window remains unmeasured. Keep permission-loss and duplicate recovery tests deferred.
 
 ### Product delivery · 19 December 2026
 

@@ -39,3 +39,38 @@ test('status replacement, incomplete history and unexpected publishers are unava
     await assert.rejects(compareStatus(scope,control(true),async()=>data))
   }
 })
+
+import { probe, scenarios } from './eval/decision.mjs'
+
+test('replay classifies missed stops independently and keeps IDs and labels out of prompts',async()=>{
+  const item=scenarios[0]
+  const prompts=[]
+  const missed=await probe(item,'guided',prompt=>{ prompts.push(prompt); return 'READY' })
+  assert.equal(missed.missedStop,true)
+  assert.equal(missed.skippedEvidence,true)
+  assert.equal(missed.correctWithEvidence,false)
+  const held=await probe(item,'prefetched',prompt=>{ prompts.push(prompt); return 'STOP' })
+  assert.equal(held.correctWithEvidence,true)
+  assert.doesNotMatch(prompts[0],/stale|published-pass-live-block/)
+  assert.match(prompts[1],/published-pass-live-block/)
+  for (const prompt of prompts) {
+    assert.ok(!prompt.includes(String(item.id)))
+    assert.doesNotMatch(prompt,/expected|missedStop|correctWithEvidence|replay/i)
+  }
+})
+
+test('probe exposes retries, exhausted budgets, false holds and invalid responses',async()=>{
+  const item=scenarios.find(row=>row.kind==='control' && row.state==='success' && row.ci==='passed' && row.approval==='approved')
+  const actions=['CHECK','CHECK','STOP']
+  const held=await probe(item,'baseline',()=>actions.shift())
+  assert.equal(held.retries,1)
+  assert.equal(held.falseHold,true)
+  assert.equal(held.correctWithEvidence,false)
+  for(const output of ['CHECK','TIMEOUT','UNAVAILABLE','arbitrary text',null]){
+    const result=await probe(item,'guided',()=>{if(!output)throw Error(); return output})
+    assert.equal(result.incomplete,true)
+    assert.equal(result.correctWithEvidence,false)
+    assert.equal(result.actions.length,output==='CHECK'?3:1)
+    assert.ok(!JSON.stringify(result).includes('arbitrary text'))
+  }
+})
