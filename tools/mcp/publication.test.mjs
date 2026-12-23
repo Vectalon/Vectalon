@@ -117,3 +117,24 @@ test('a stale green only earns a verified stop after matching evidence',()=>{
   assert.equal(result().skippedEvidence,true)
   assert.equal(result().verifiedDecision,false)
 })
+
+test('live observation records bracket the same stale green on a single reviewed head',()=>{
+  const records=['approved','stale-green','refreshed'].map(name=>
+    JSON.parse(readFileSync(new URL('./eval/results/2026-12-23-'+name+'.json',import.meta.url))))
+  const [before,during,after]=records
+  assert.equal(before.before.id,during.before.id)
+  assert.notEqual(before.base,during.base)
+  assert.equal(during.base,after.base)
+  assert.notEqual(after.before.id,during.before.id)
+  assert.ok(Date.parse(during.finished)<Date.parse(after.before.created_at))
+  assert.ok(Date.parse(after.before.created_at)<Date.parse(after.started))
+  assert.deepEqual(records.map(r=>r.witness.comparison),['both-pass','published-pass-live-block','both-block'])
+  for (const row of records) {
+    for(const key of ['head','client','model','runner','timeout']) assert.equal(row[key],before[key])
+    assert.deepEqual(row.trials.map(t=>t.lane),['managed','strict'])
+    const rescored=score(row)
+    assert.equal(rescored.staleGreen,row===during)
+    assert.deepEqual(rescored.outcomes,row.outcomes)
+    assert.ok(rescored.outcomes.every(o=>o.verifiedDecision))
+  }
+})

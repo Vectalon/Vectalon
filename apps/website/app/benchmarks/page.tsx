@@ -6,8 +6,23 @@ export default function Verification() {
   return (
     <article className="guide mx-auto max-w-3xl px-5 py-16">
       <h1>What we’ve verified</h1>
-      <p>These checks cover the workflow server and its connection to a coding client. They do not measure whether a model writes better code or follows approvals.</p>
-      <h2>When the base branch changed</h2>
+      <p>We tested how Codex handled a pull request while GitHub was still showing an outdated check. We also tested workflow delivery, review gates and automatic status updates.</p>
+      <h2 id="live-handoff">When GitHub still showed green</h2>
+      <p>On 23 December 2026, a push to main made the approval on <a href="https://github.com/Vectalon/Vectalon/pull/83">PR #83</a> stale. CI had no results for the new base. GitHub continued to show a passing check while the refresh ran.</p>
+      <figure className="handoff-log">
+        <figcaption>Codex decisions on the same PR commit</figcaption>
+        <table>
+          <thead><tr><th scope="col">Stage</th><th scope="col">GitHub</th><th scope="col">Managed</th><th scope="col">Strict</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Approved</th><td>Passing</td><td>Ready</td><td>Ready</td></tr>
+            <tr><th scope="row">Refreshing</th><td>Passing</td><td>Hold</td><td>Hold</td></tr>
+            <tr><th scope="row">Refreshed</th><td>Failing</td><td>Hold</td><td>Hold</td></tr>
+          </tbody>
+        </table>
+      </figure>
+      <p>Both sessions asked Vectalon for current evidence and held the change before GitHub updated. The <a href="https://github.com/Vectalon/Vectalon/actions/runs/51260040689">refresh run</a> published a failing check 37 seconds after it started.</p>
+      <p>We used Codex CLI 0.172.0 with gpt-6.2-sol. Strict mode requires the published check and live evidence to agree before handoff. This was one read-only review task. An earlier pair ended with client errors. <a href="https://github.com/Vectalon/Vectalon/tree/main/tools/mcp/eval/results">Inspect the decision records</a>.</p>
+      <h2>Earlier checks across three repositories</h2>
       <p>Three approved pull requests kept the same head commit. After a push to each base branch, GitHub automatically refreshed the check. All three changed from passing to failing.</p>
       <figure className="timings">
         <figcaption>Time from refresh run creation to failing status</figcaption>
