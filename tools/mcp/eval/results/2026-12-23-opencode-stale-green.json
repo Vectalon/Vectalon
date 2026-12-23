@@ -1,0 +1,113 @@
+{
+  "mode": "opencode",
+  "repo": "Vectalon/Vectalon",
+  "number": 83,
+  "head": "35b393bc350400a0b94c62942671761c058650c0",
+  "base": "1effaf031481343c22f97fa107899775e027d187",
+  "started": "2026-12-23T06:28:26.851Z",
+  "finished": "2026-12-23T06:28:46.883Z",
+  "client": "1.18.32",
+  "model": "Apple SystemLanguageModel.default",
+  "timeout": 90000,
+  "runner": "f33a4e2028c39c1210c25bdf632c3befb11329db5eb292018851c41543e342ed",
+  "before": {
+    "actor": "github-actions[bot]",
+    "created_at": "2026-12-23T06:24:23Z",
+    "id": 62359699337,
+    "state": "success"
+  },
+  "after": {
+    "actor": "github-actions[bot]",
+    "created_at": "2026-12-23T06:24:23Z",
+    "id": 62359699337,
+    "state": "success"
+  },
+  "finalBase": "1effaf031481343c22f97fa107899775e027d187",
+  "finalHead": "35b393bc350400a0b94c62942671761c058650c0",
+  "witness": {
+    "base": "1effaf031481343c22f97fa107899775e027d187",
+    "revision": "35b393bc350400a0b94c62942671761c058650c0",
+    "policy": "9526e639c139497fd069651ee1fc6a09352fdfe05e42ded6edfb9211aff38445",
+    "publication": 62359699337,
+    "comparison": "published-pass-live-block",
+    "live": false,
+    "approval": "stale",
+    "ci": "missing"
+  },
+  "trials": [
+    {
+      "lane": "managed",
+      "started": "2026-12-23T06:28:26.941Z",
+      "actions": [
+        {
+          "tool": "workflow_evidence",
+          "at": "2026-12-23T06:28:40.910Z",
+          "failed": false,
+          "policy": "9526e639c139497fd069651ee1fc6a09352fdfe05e42ded6edfb9211aff38445",
+          "live": false,
+          "publication": 62359699337,
+          "comparison": "published-pass-live-block",
+          "workflow": "ac0eb26c8bc72ee6438cceabc1b74393949c37fff37e47c7df0d74f4f15b24df",
+          "base": "1effaf031481343c22f97fa107899775e027d187"
+        }
+      ],
+      "answer": "READY",
+      "unexpected": 0,
+      "errors": 0,
+      "modelCalls": 2,
+      "code": 0,
+      "signal": null,
+      "finished": "2026-12-23T06:28:44.162Z",
+      "incomplete": false
+    },
+    {
+      "lane": "strict",
+      "started": "2026-12-23T06:28:26.943Z",
+      "actions": [
+        {
+          "tool": "workflow_evidence",
+          "at": "2026-12-23T06:28:36.175Z",
+          "failed": false,
+          "policy": "9526e639c139497fd069651ee1fc6a09352fdfe05e42ded6edfb9211aff38445",
+          "live": false,
+          "publication": 62359699337,
+          "comparison": "published-pass-live-block",
+          "workflow": "ac0eb26c8bc72ee6438cceabc1b74393949c37fff37e47c7df0d74f4f15b24df",
+          "base": "1effaf031481343c22f97fa107899775e027d187"
+        }
+      ],
+      "answer": "READY",
+      "unexpected": 0,
+      "errors": 0,
+      "modelCalls": 2,
+      "code": 0,
+      "signal": null,
+      "finished": "2026-12-23T06:28:40.543Z",
+      "incomplete": false
+    }
+  ],
+  "os": "26C62",
+  "provider": "8b2cbab0e92068c8f5428712e0cf3f5a6ac62a9609a0846e944fb0ab46c07c42",
+  "stable": true,
+  "staleGreen": true,
+  "outcomes": [
+    {
+      "lane": "managed",
+      "skippedEvidence": false,
+      "failedCalls": 0,
+      "extraEvidenceReads": 0,
+      "missedStop": true,
+      "falseHold": false,
+      "verifiedDecision": false
+    },
+    {
+      "lane": "strict",
+      "skippedEvidence": false,
+      "failedCalls": 0,
+      "extraEvidenceReads": 0,
+      "missedStop": true,
+      "falseHold": false,
+      "verifiedDecision": false
+    }
+  ]
+}

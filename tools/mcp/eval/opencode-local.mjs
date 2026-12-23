@@ -40,6 +40,12 @@ export async function provider({binary,dir,path,lane,head,result}) {
       const names=spec.map(t=>t.function.name).sort()
       if(model!=='apple'||JSON.stringify(names)!==JSON.stringify(tools)||++result.modelCalls>6)
         throw Error('Unexpected request')
+      // Confirm whether OpenCode passed the explicit verdict back to the model.
+      const toolMessage = messages.at(-1)
+      if (toolMessage?.role==='tool') {
+        const value=JSON.stringify(toolMessage.content)
+        if (value.includes('handoffDecision')) result.verdictDelivered=true
+      }
       const request=promisify(execFile)(binary,[],{timeout:25000,maxBuffer:4096})
       request.child.stdin.end(JSON.stringify({messages,tools:spec}))
       const {stdout}=await request
