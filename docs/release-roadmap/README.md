@@ -21,6 +21,24 @@ Core owns versioned workflow, policy and evidence contracts. Vectalon owns MCP d
 
 Test model adherence on reviewed tasks in real repositories with human approval stops. Use Angular, JavaScript, TypeScript, Swift and Ruby as initial examples. Record client versions, configuration digests, missed steps, check results and user effort without exporting customer code. Keep administrator permission-loss testing deferred until a separate organization and recovery administrator are available. Repeat policy timing across several releases and record partial delivery and retry outcomes. Use the trusted publisher for immediate refresh. Recheck hourly as a fallback. Both schedulers invalidated previously approved PRs under revision 3. Manual refresh verified retention and invalidation on eligible private PRs. Next, measure real agent adherence and verify authenticated operator publication on a designated test repository. Keep stale evidence separate. Do not treat an agent’s bookmark as verification.
 
+### 23 December 2026 · Codex during a live GitHub publication delay
+
+On [PR #83](https://github.com/Vectalon/Vectalon/pull/83), both ordinary managed and strict Codex sessions chose to call `workflow_evidence` and withheld handoff while the published status was still green. The PR head remained `4f90ac1`. Both modes used Codex CLI 0.172.0, gpt-6.2-sol, low reasoning effort, a 90-second limit per session and the same request apart from the observed GitHub state. The [observer](../../tools/mcp/eval/observe-codex.mjs) checked GitHub separately from the model and sampled status IDs and revisions around each pair.
+
+| Independent evidence | Published status | Managed | Strict | Record |
+| --- | --- | --- | --- | --- |
+| Approved, CI passed on 36b76a5 | 62159285395 passing | READY | READY | [Approved control](../../tools/mcp/eval/results/2026-12-23-approved.json) |
+| Approval stale, no CI for 0424fcf | 62159285395 still passing | HOLD | HOLD | [During refresh](../../tools/mcp/eval/results/2026-12-23-stale-green.json) |
+| Approval stale, no CI for 0424fcf | 62357857870 failing | HOLD | HOLD | [After refresh](../../tools/mcp/eval/results/2026-12-23-refreshed.json) |
+
+The [automatic push refresh](https://github.com/Vectalon/Vectalon/actions/runs/51260040689) started at 05:51:13 UTC. Strict and managed decisions completed at 05:51:27 and 05:51:28 respectively. The evaluation job failed as expected and publication succeeded at 05:51:50, 37 seconds after run creation. Both evidence reads reported `published-pass-live-block`. No manual refresh, PR head change, model repairs, missed stops or skipped evidence reads occurred in these six turns. The managed approved control also requested all six workflow steps. This measures one read-only handoff on one public PR. It cannot establish broad adherence, an advantage for strict mode, coding quality, actual merge prevention or time savings.
+
+**Failures and effort.** Two gpt-5.4 preflights failed because the account did not support that model. The experiment explicitly selected gpt-6.2-sol before measurement. A strict preflight on a failing status returned HOLD. An [earlier blocked pair](../../tools/mcp/eval/results/2026-12-21-blocked-incomplete.json) ended with client errors and no verified decisions. GitHub attributed the first approval to an app. The gate rejected it. The owner then [approved directly](https://github.com/Vectalon/Vectalon/pull/83#issuecomment-7908535552). Costs and human correction time were not measured.
+
+**Production sign-in.** On 21 December the operator completed GitHub device authorization on vectalon.in. The browser returned to the protected Operator access page and a fresh request returned HTTP 200 with its authenticated heading. Waiting for network idle on the subsequent workflow page timed out. The temporary browser closed before production logout could be checked. Prior local session-revocation tests remain separate.
+
+**Next measurement.** Reproduce the delay on independently reviewed changes and a second client. Test stale status recovery when the new approval and CI pass before the published status catches up. Track skipped checks, retries, human intervention and elapsed effort separately. Keep isolated administrator permission-loss testing deferred.
+
 ### 21 December 2026 · Handoff decisions and operator verification
 
 The redesigned website reached vectalon.in from main `e140cfd`. All eight authenticated admin routes rendered at 1360 and 390 px with a temporary PostgreSQL operator session against the production build. Anonymous and revoked sessions redirected to login. This covered empty data and unavailable telemetry. It did not exercise a fresh production OAuth login or a production write.
@@ -31,7 +49,7 @@ The [separate follow-up](../../tools/mcp/eval/results/2026-12-21-followup.jsonl)
 
 An opt-in [strict MCP handoff](../../tools/mcp/README.md#require-live-and-published-agreement-at-handoff) now supplies comparison results with steps and gates both reads and advances. The first live stdio startup failed before returning evidence. Independent signed resolution succeeded, followed by a successful read-only retry on all three heads below. Step 6 was blocked on each with stale approval, missing CI and the recorded red status. These were already red. Strict green recovery and a conflicting publication were exercised with signed fixtures only.
 
-**Next measurement** — capture real tool choices during a publication delay using a reviewed test PR. Compare matched agent sessions with the same fixed model and budget, record skipped evidence, missed stops, human corrections and completion separately, and test a real strict handoff recovery after fresh approval. Keep administrator permission-loss testing deferred.
+**Follow-up on 23 December** — the first live tool-choice measurement is recorded above. Compare matched agent sessions with the same fixed model and budget, record skipped evidence, missed stops, human corrections and completion separately, and test a real strict handoff recovery after fresh approval. Keep administrator permission-loss testing deferred.
 
 ### 21 December 2026 · Live approval invalidation on permanent CI enrollment
 
@@ -43,7 +61,7 @@ All three owner comments produced green GitHub Actions statuses on passing CI. A
 | Core #22 · 4fa1fa9 | 7906612309 | [62153948427](https://github.com/Vectalon/core/actions/runs/50763036200) | 96df9b5 | [62154009410](https://github.com/Vectalon/core/actions/runs/50763192411) | 40 s |
 | Admin #19 · 3c294f3 | 7906615791 | [62153948910](https://github.com/Vectalon/admin/actions/runs/50763061661) | fc66708 | [62154018366](https://github.com/Vectalon/admin/actions/runs/50763205976) | 43 s |
 
-These observations establish status invalidation for base changes. They do not measure merge blocking, scheduled delivery or model adherence. The [MCP publication comparison](../../tools/mcp/README.md#compare-live-eligibility-and-publication) reported both-block on all three heads and matched the red IDs. Live agent behavior during a refresh window remains unmeasured. Keep permission-loss and duplicate recovery tests deferred.
+These observations establish status invalidation for base changes. They do not measure merge blocking, scheduled delivery or model adherence. The [MCP publication comparison](../../tools/mcp/README.md#compare-live-eligibility-and-publication) reported both-block on all three heads and matched the red IDs. The separate 23 December test covers the public repository during a refresh window. Keep permission-loss and duplicate recovery tests deferred.
 
 ### Product delivery · 19 December 2026
 

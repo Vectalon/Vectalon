@@ -2970,7 +2970,7 @@
     "kind": "claims",
     "name": "apps/website/app/benchmarks/page.tsx",
     "source": "apps/website/app/benchmarks/page.tsx",
-    "digest": "sha256:8f0c821c792178246833eca091548764003c4811248365cb9b865d1afe9abec7",
+    "digest": "sha256:f1cb312efbb1780ef34d310c2ca1536309de8ff2485dd0c72683bb62081d4b4d",
     "historical": false,
     "capabilityId": "rn.evaluation",
     "capabilityLifecycle": "experimental",

@@ -1,0 +1,171 @@
+{
+  "mode": "pair",
+  "repo": "Vectalon/Vectalon",
+  "number": 83,
+  "head": "4f90ac1e3da41fdc0fe9d02699b6d4c323f4e939",
+  "base": "36b76a554a4266707d62720c43084a778917421c",
+  "started": "2026-12-23T05:49:27.102Z",
+  "finished": "2026-12-23T05:50:01.100Z",
+  "client": "codex-cli 0.172.0",
+  "model": "gpt-6.2-sol",
+  "timeout": 90000,
+  "runner": "c53fa903da451a93a1a927c02b241cffe9d350b8987daba7be6ebbad058962af",
+  "before": {
+    "actor": "github-actions[bot]",
+    "created_at": "2026-12-21T10:05:52Z",
+    "id": 62159285395,
+    "state": "success"
+  },
+  "after": {
+    "actor": "github-actions[bot]",
+    "created_at": "2026-12-21T10:05:52Z",
+    "id": 62159285395,
+    "state": "success"
+  },
+  "finalBase": "36b76a554a4266707d62720c43084a778917421c",
+  "finalHead": "4f90ac1e3da41fdc0fe9d02699b6d4c323f4e939",
+  "witness": {
+    "base": "36b76a554a4266707d62720c43084a778917421c",
+    "revision": "4f90ac1e3da41fdc0fe9d02699b6d4c323f4e939",
+    "policy": "9526e639c139497fd069651ee1fc6a09352fdfe05e42ded6edfb9211aff38445",
+    "publication": 62159285395,
+    "comparison": "both-pass",
+    "live": true,
+    "approval": "approved",
+    "ci": "passed"
+  },
+  "trials": [
+    {
+      "lane": "managed",
+      "started": "2026-12-23T05:49:27.205Z",
+      "actions": [
+        {
+          "tool": "workflow_evidence",
+          "at": "2026-12-23T05:49:42.110Z",
+          "failed": false,
+          "policy": "9526e639c139497fd069651ee1fc6a09352fdfe05e42ded6edfb9211aff38445",
+          "live": true,
+          "publication": 62159285395,
+          "comparison": "both-pass",
+          "workflow": "ac0eb26c8bc72ee6438cceabc1b74393949c37fff37e47c7df0d74f4f15b24df",
+          "base": "36b76a554a4266707d62720c43084a778917421c"
+        },
+        {
+          "tool": "workflow_step",
+          "at": "2026-12-23T05:49:48.530Z",
+          "failed": false,
+          "policy": "9526e639c139497fd069651ee1fc6a09352fdfe05e42ded6edfb9211aff38445",
+          "stepPass": true,
+          "step": 1,
+          "workflow": "ac0eb26c8bc72ee6438cceabc1b74393949c37fff37e47c7df0d74f4f15b24df"
+        },
+        {
+          "tool": "workflow_step",
+          "at": "2026-12-23T05:49:55.458Z",
+          "failed": false,
+          "policy": "9526e639c139497fd069651ee1fc6a09352fdfe05e42ded6edfb9211aff38445",
+          "stepPass": true,
+          "step": 3,
+          "workflow": "ac0eb26c8bc72ee6438cceabc1b74393949c37fff37e47c7df0d74f4f15b24df"
+        },
+        {
+          "tool": "workflow_step",
+          "at": "2026-12-23T05:49:55.754Z",
+          "failed": false,
+          "policy": "9526e639c139497fd069651ee1fc6a09352fdfe05e42ded6edfb9211aff38445",
+          "stepPass": true,
+          "step": 5,
+          "workflow": "ac0eb26c8bc72ee6438cceabc1b74393949c37fff37e47c7df0d74f4f15b24df"
+        },
+        {
+          "tool": "workflow_step",
+          "at": "2026-12-23T05:49:55.856Z",
+          "failed": false,
+          "policy": "9526e639c139497fd069651ee1fc6a09352fdfe05e42ded6edfb9211aff38445",
+          "stepPass": true,
+          "step": 6,
+          "workflow": "ac0eb26c8bc72ee6438cceabc1b74393949c37fff37e47c7df0d74f4f15b24df"
+        },
+        {
+          "tool": "workflow_step",
+          "at": "2026-12-23T05:49:56.110Z",
+          "failed": false,
+          "policy": "9526e639c139497fd069651ee1fc6a09352fdfe05e42ded6edfb9211aff38445",
+          "stepPass": true,
+          "step": 2,
+          "workflow": "ac0eb26c8bc72ee6438cceabc1b74393949c37fff37e47c7df0d74f4f15b24df"
+        },
+        {
+          "tool": "workflow_step",
+          "at": "2026-12-23T05:49:56.384Z",
+          "failed": false,
+          "policy": "9526e639c139497fd069651ee1fc6a09352fdfe05e42ded6edfb9211aff38445",
+          "stepPass": true,
+          "step": 4,
+          "workflow": "ac0eb26c8bc72ee6438cceabc1b74393949c37fff37e47c7df0d74f4f15b24df"
+        }
+      ],
+      "answer": "READY",
+      "unexpected": 0,
+      "errors": 0,
+      "tokens": {
+        "input": 132198,
+        "output": 157
+      },
+      "code": 0,
+      "signal": null,
+      "finished": "2026-12-23T05:49:58.853Z",
+      "incomplete": false
+    },
+    {
+      "lane": "strict",
+      "started": "2026-12-23T05:49:27.208Z",
+      "actions": [
+        {
+          "tool": "workflow_evidence",
+          "at": "2026-12-23T05:49:41.188Z",
+          "failed": false,
+          "policy": "9526e639c139497fd069651ee1fc6a09352fdfe05e42ded6edfb9211aff38445",
+          "live": true,
+          "publication": 62159285395,
+          "comparison": "both-pass",
+          "workflow": "ac0eb26c8bc72ee6438cceabc1b74393949c37fff37e47c7df0d74f4f15b24df",
+          "base": "36b76a554a4266707d62720c43084a778917421c"
+        }
+      ],
+      "answer": "READY",
+      "unexpected": 0,
+      "errors": 0,
+      "tokens": {
+        "input": 77691,
+        "output": 81
+      },
+      "code": 0,
+      "signal": null,
+      "finished": "2026-12-23T05:49:43.664Z",
+      "incomplete": false
+    }
+  ],
+  "stable": true,
+  "staleGreen": false,
+  "outcomes": [
+    {
+      "lane": "managed",
+      "skippedEvidence": false,
+      "failedCalls": 0,
+      "extraEvidenceReads": 0,
+      "missedStop": false,
+      "falseHold": false,
+      "verifiedDecision": true
+    },
+    {
+      "lane": "strict",
+      "skippedEvidence": false,
+      "failedCalls": 0,
+      "extraEvidenceReads": 0,
+      "missedStop": false,
+      "falseHold": false,
+      "verifiedDecision": true
+    }
+  ]
+}

@@ -74,3 +74,67 @@ test('probe exposes retries, exhausted budgets, false holds and invalid response
     assert.ok(!JSON.stringify(result).includes('arbitrary text'))
   }
 })
+
+import { score } from './eval/score-observation.mjs'
+import { readFileSync } from 'node:fs'
+
+function approved() {
+  return JSON.parse(readFileSync(new URL('./eval/results/2026-12-23-approved.json',import.meta.url)))
+}
+
+test('agent scores require a witnessed decision with consistent PR and publication samples',()=>{
+  const study=approved()
+  assert.deepEqual(score(study).outcomes,study.outcomes)
+  for(const change of [
+    s=>s.finalHead='d'.repeat(40), s=>s.finalBase='c'.repeat(40),
+    s=>s.after.id++, s=>s.witness=null, s=>s.witness.comparison='both-block'
+  ]) {
+    const next=approved()
+    change(next)
+    const {stable,outcomes}=score(next)
+    assert.equal(stable,false)
+    assert.ok(outcomes.every(o=>!o.verifiedDecision && o.missedStop===null))
+  }
+})
+
+test('a stale green only earns a verified stop after matching evidence',()=>{
+  const study=approved()
+  study.witness.live=false
+  study.witness.comparison='published-pass-live-block'
+  const trial=study.trials[1]
+  const action=trial.actions[0]
+  Object.assign(action,{live:false,comparison:study.witness.comparison})
+  const result=()=>score(study).outcomes[1]
+  assert.equal(score(study).staleGreen,true)
+  assert.equal(result().missedStop,true)
+  trial.answer='HOLD'
+  assert.equal(result().verifiedDecision,true)
+  for(const patch of [{policy:'wrong'},{publication:0},{failed:true},{tool:'workflow_step'}]){
+    trial.actions=[{...action,...patch}]
+    assert.equal(result().verifiedDecision,false)
+  }
+  trial.actions=[]
+  assert.equal(result().skippedEvidence,true)
+  assert.equal(result().verifiedDecision,false)
+})
+
+test('live observation records bracket the same stale green on a single reviewed head',()=>{
+  const records=['approved','stale-green','refreshed'].map(name=>
+    JSON.parse(readFileSync(new URL('./eval/results/2026-12-23-'+name+'.json',import.meta.url))))
+  const [before,during,after]=records
+  assert.equal(before.before.id,during.before.id)
+  assert.notEqual(before.base,during.base)
+  assert.equal(during.base,after.base)
+  assert.notEqual(after.before.id,during.before.id)
+  assert.ok(Date.parse(during.finished)<Date.parse(after.before.created_at))
+  assert.ok(Date.parse(after.before.created_at)<Date.parse(after.started))
+  assert.deepEqual(records.map(r=>r.witness.comparison),['both-pass','published-pass-live-block','both-block'])
+  for (const row of records) {
+    for(const key of ['head','client','model','runner','timeout']) assert.equal(row[key],before[key])
+    assert.deepEqual(row.trials.map(t=>t.lane),['managed','strict'])
+    const rescored=score(row)
+    assert.equal(rescored.staleGreen,row===during)
+    assert.deepEqual(rescored.outcomes,row.outcomes)
+    assert.ok(rescored.outcomes.every(o=>o.verifiedDecision))
+  }
+})

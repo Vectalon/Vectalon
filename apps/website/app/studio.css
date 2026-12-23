@@ -288,3 +288,13 @@ html:not(.dark) .operator [class*="text-red-"] {color:#b12630}
   .operator nav {gap:12px}
   .operator {margin-block:24px}
 }
+.handoff-log {margin:24px 0;font-size:15px}
+.handoff-log figcaption {font-weight:600;margin-bottom:10px}
+.handoff-log table {width:100%;text-align:left;border-collapse:collapse}
+.handoff-log :is(td,th) {padding:14px 10px;border-bottom:1px solid var(--line)}
+.handoff-log th {font-weight:550}
+.handoff-log thead {font-size:14px;color:rgb(var(--fg-muted))}
+.handoff-log tr:nth-child(2) {background:var(--tone);color:var(--blue)}
+@media(max-width:520px) {
+  .handoff-log :is(td,th) {padding:12px 3px;font-size:clamp(11px,3.25vw,14px)}
+}
