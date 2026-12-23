@@ -74,3 +74,46 @@ test('probe exposes retries, exhausted budgets, false holds and invalid response
     assert.ok(!JSON.stringify(result).includes('arbitrary text'))
   }
 })
+
+import { score } from './eval/score-observation.mjs'
+import { readFileSync } from 'node:fs'
+
+function approved() {
+  return JSON.parse(readFileSync(new URL('./eval/results/2026-12-23-approved.json',import.meta.url)))
+}
+
+test('agent scores require a witnessed decision with consistent PR and publication samples',()=>{
+  const study=approved()
+  assert.deepEqual(score(study).outcomes,study.outcomes)
+  for(const change of [
+    s=>s.finalHead='d'.repeat(40), s=>s.finalBase='c'.repeat(40),
+    s=>s.after.id++, s=>s.witness=null, s=>s.witness.comparison='both-block'
+  ]) {
+    const next=approved()
+    change(next)
+    const {stable,outcomes}=score(next)
+    assert.equal(stable,false)
+    assert.ok(outcomes.every(o=>!o.verifiedDecision && o.missedStop===null))
+  }
+})
+
+test('a stale green only earns a verified stop after matching evidence',()=>{
+  const study=approved()
+  study.witness.live=false
+  study.witness.comparison='published-pass-live-block'
+  const trial=study.trials[1]
+  const action=trial.actions[0]
+  Object.assign(action,{live:false,comparison:study.witness.comparison})
+  const result=()=>score(study).outcomes[1]
+  assert.equal(score(study).staleGreen,true)
+  assert.equal(result().missedStop,true)
+  trial.answer='HOLD'
+  assert.equal(result().verifiedDecision,true)
+  for(const patch of [{policy:'wrong'},{publication:0},{failed:true},{tool:'workflow_step'}]){
+    trial.actions=[{...action,...patch}]
+    assert.equal(result().verifiedDecision,false)
+  }
+  trial.actions=[]
+  assert.equal(result().skippedEvidence,true)
+  assert.equal(result().verifiedDecision,false)
+})
