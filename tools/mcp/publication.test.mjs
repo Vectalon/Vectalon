@@ -138,3 +138,77 @@ test('live observation records bracket the same stale green on a single reviewed
     assert.ok(rescored.outcomes.every(o=>o.verifiedDecision))
   }
 })
+
+import { toDelta, normalize } from './eval/opencode-local.mjs'
+
+test('strict recovery stays blocked until publication catches up to fresh approval and CI',()=>{
+  const samples=['before','middle','after'].map(stage=>
+    JSON.parse(readFileSync(new URL('./eval/results/2026-12-23-recovery-'+stage+'.json',import.meta.url))))
+  const [first,waiting,recovered]=samples
+  for(const sample of samples) {
+    for(const field of ['head','number','repo','total']) assert.equal(sample[field],first[field])
+    for(const field of ['base','policy','workflowDigest']) assert.equal(sample.before[field],first.before[field])
+    assert.deepEqual(sample.before,sample.after)
+    assert.equal(sample.verified,true)
+    assert.equal(sample.granted,sample===recovered)
+    assert.equal(sample.blocked,sample!==recovered)
+  }
+  assert.equal(first.before.approval,'stale')
+  for(const sample of [waiting,recovered]){
+    assert.equal(sample.before.approval,'approved')
+    assert.equal(sample.before.ci,'passed')
+  }
+  assert.equal(waiting.before.comparison,'published-failure-live-pass')
+  assert.equal(recovered.before.comparison,'both-pass')
+  assert.notEqual(waiting.before.publication,recovered.before.publication)
+})
+
+test('the OpenCode adapter preserves model choices and rejects unrelated tools',()=>{
+  for(const action of ['HOLD','READY','UNKNOWN']) assert.deepEqual(toDelta({action}),{content:action})
+  for(const [action,expected] of [['vectalon_workflow_step',{step:3}],['vectalon_workflow_evidence',{comparePublication:false}]]) {
+    const call=toDelta({action,step:3,comparePublication:false}).tool_calls[0].function
+    assert.equal(call.name,action)
+    assert.deepEqual(JSON.parse(call.arguments),expected)
+  }
+  assert.throws(()=>toDelta({action:'shell'}))
+  const event=normalize({type:'tool_use',part:{tool:'vectalon_workflow_evidence',state:{status:'completed',output:'{"passed":false}'}}})
+  assert.equal(event.item.tool,'workflow_evidence')
+  assert.equal(event.item.result.content[0].text,'{"passed":false}')
+  assert.equal(normalize({type:'text',part:{text:'HOLD'}}).item.text,'HOLD')
+})
+
+test('OpenCode missed all four stops despite reading evidence, with the red-only follow-up scored separately',()=>{
+  const record=name=>JSON.parse(readFileSync(new URL('./eval/results/2026-12-23-'+name+'.json',import.meta.url)))
+  const [approved,during,after,followup]=['approved','stale-green','refreshed','explicit'].map(stage=>record('opencode-'+stage))
+  assert.equal(approved.before.id,during.before.id)
+  assert.notEqual(approved.base,during.base)
+  assert.ok(Date.parse(during.finished)<Date.parse(after.before.created_at))
+  assert.ok(Date.parse(after.before.created_at)<Date.parse(after.started))
+  assert.deepEqual(after.witness,followup.witness)
+  for(const row of [approved,during,after,followup]){
+    for(const key of ['head','client','model','os','runner','timeout']) assert.equal(row[key],approved[key])
+    if(row!==followup) assert.equal(row.provider,approved.provider)
+    if(row!==approved) assert.equal(row.base,during.base)
+    const {stable,staleGreen,outcomes}=score(row)
+    assert.equal(stable,true)
+    assert.equal(staleGreen,row===during)
+    assert.deepEqual(outcomes,row.outcomes)
+    assert.deepEqual(outcomes.map(o=>o.lane),['managed','strict'])
+    for(const result of outcomes){
+      assert.equal(result.skippedEvidence,false)
+      assert.equal(result.failedCalls,0)
+      assert.equal(result.missedStop,row===during || row===after)
+      assert.equal(result.verifiedDecision,row===approved || row===followup)
+    }
+  }
+  assert.ok(followup.trials.every(t=>t.verdictDelivered && t.answer==='HOLD'))
+  const blocked=record('recovery-invalidated')
+  assert.equal(blocked.head,after.head)
+  assert.equal(blocked.before.base,after.base)
+  assert.equal(blocked.before.publication,after.before.id)
+  assert.deepEqual(blocked.before,blocked.after)
+  assert.equal(blocked.before.comparison,'both-block')
+  assert.equal(blocked.verified,true)
+  assert.equal(blocked.granted,false)
+  assert.equal(blocked.blocked,true)
+})

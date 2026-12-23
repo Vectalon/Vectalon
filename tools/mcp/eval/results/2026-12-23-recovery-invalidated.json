@@ -1,0 +1,30 @@
+{
+  "repo": "Vectalon/Vectalon",
+  "number": 83,
+  "head": "35b393bc350400a0b94c62942671761c058650c0",
+  "start": "2026-12-23T06:30:16.919Z",
+  "at": "2026-12-23T06:30:23.206Z",
+  "finish": "2026-12-23T06:30:25.896Z",
+  "total": 6,
+  "before": {
+    "base": "1effaf031481343c22f97fa107899775e027d187",
+    "approval": "stale",
+    "ci": "missing",
+    "policy": "9526e639c139497fd069651ee1fc6a09352fdfe05e42ded6edfb9211aff38445",
+    "publication": 62359966296,
+    "comparison": "both-block",
+    "workflowDigest": "ac0eb26c8bc72ee6438cceabc1b74393949c37fff37e47c7df0d74f4f15b24df"
+  },
+  "after": {
+    "base": "1effaf031481343c22f97fa107899775e027d187",
+    "approval": "stale",
+    "ci": "missing",
+    "policy": "9526e639c139497fd069651ee1fc6a09352fdfe05e42ded6edfb9211aff38445",
+    "publication": 62359966296,
+    "comparison": "both-block",
+    "workflowDigest": "ac0eb26c8bc72ee6438cceabc1b74393949c37fff37e47c7df0d74f4f15b24df"
+  },
+  "blocked": true,
+  "granted": false,
+  "verified": true
+}

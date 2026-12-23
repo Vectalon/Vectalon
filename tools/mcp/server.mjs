@@ -17,7 +17,7 @@ const inputSchema = {
 const validRequest = ajv.compile(inputSchema)
 const managedEvidence = {
   ...evidenceTool,
-  description: 'Read owner approval and CI for the pinned PR. Set comparePublication to compare the live decision with the published GitHub status. Cannot approve or merge.',
+  description: 'Read owner approval and CI for the pinned PR. Follow handoffDecision. HOLD blocks handoff even when a published check says success. Set comparePublication to compare the live decision with the published GitHub status. Cannot approve or merge.',
   inputSchema: {
     type:'object', additionalProperties:false,
     properties:{comparePublication:{type:'boolean',description:'Read commit statuses before and after evaluation. Only both-pass returns passed=true.'}}
@@ -71,7 +71,7 @@ async function start(argv) {
       annotations: { readOnlyHint: true, openWorldHint: false }
     }, ...(progress ? [advanceTool] : []), ...(control ? [requireGreen ? {
       ...managedEvidence,
-      description:'Read current approval, CI and published status together. Handoff requires both-pass. Cannot approve or merge.'
+      description:'Read current approval, CI and published status together. Follow handoffDecision. HOLD blocks handoff even when a published check says success. Cannot approve or merge.'
     } : managedEvidence] : scope ? [evidenceTool] : [])]
   }))
   server.setRequestHandler(CallToolRequestSchema, async ({ params }) => {
@@ -86,7 +86,9 @@ async function start(argv) {
           : control ? await control.evaluate() : await inspect(scope)
         await release?.refresh()
         progress?.status()
-        return { content: [{type:'text', text:JSON.stringify({ ...report, workflowDigest:digest, policy })}] }
+        // Put the authoritative result ahead of the individually reported checks.
+        const verdict = control ? { handoffDecision: report.passed===true ? 'READY' : 'HOLD' } : {}
+        return { content: [{type:'text', text:JSON.stringify({ ...verdict, ...report, workflowDigest:digest, policy })}] }
       } catch (error) {
         return failure(gateDiagnostic(error, 'Evidence unavailable. Check GitHub access, rate limits and the pinned revision. No result was verified.'))
       }

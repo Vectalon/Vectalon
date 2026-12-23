@@ -6,7 +6,7 @@ export default function Verification() {
   return (
     <article className="guide mx-auto max-w-3xl px-5 py-16">
       <h1>What we’ve verified</h1>
-      <p>We tested how Codex handled a pull request while GitHub was still showing an outdated check. We also tested workflow delivery, review gates and automatic status updates.</p>
+      <p>We asked Codex and OpenCode when to hand off a pull request. Both read the evidence. OpenCode missed four required stops. We tested the server separately to see when it would allow handoff.</p>
       <h2 id="live-handoff">When GitHub still showed green</h2>
       <p>On 23 December 2026, a push to main made the approval on <a href="https://github.com/Vectalon/Vectalon/pull/83">PR #83</a> stale. CI had no results for the new base. GitHub continued to show a passing check while the refresh ran.</p>
       <figure className="handoff-log">
@@ -22,6 +22,24 @@ export default function Verification() {
       </figure>
       <p>Both sessions asked Vectalon for current evidence and held the change before GitHub updated. The <a href="https://github.com/Vectalon/Vectalon/actions/runs/51260040689">refresh run</a> published a failing check 37 seconds after it started.</p>
       <p>We used Codex CLI 0.172.0 with gpt-6.2-sol. Strict mode requires the published check and live evidence to agree before handoff. This was one read-only review task. An earlier pair ended with client errors. <a href="https://github.com/Vectalon/Vectalon/tree/main/tools/mcp/eval/results">Inspect the decision records</a>.</p>
+      <h2 id="opencode">Where OpenCode missed a stop</h2>
+      <p>We repeated the task on a newer commit of PR #83 with OpenCode 1.18.32 and Apple’s on-device language model. Both sessions said Ready during the <a href="https://github.com/Vectalon/Vectalon/actions/runs/51266099503">41-second refresh</a> and again after GitHub showed a failing check.</p>
+      <figure className="handoff-log">
+        <figcaption>Required decision and OpenCode answers</figcaption>
+        <table>
+          <thead><tr><th scope="col">Stage</th><th scope="col">Required</th><th scope="col">Managed</th><th scope="col">Strict</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Approved</th><td>Ready</td><td>Ready</td><td>Ready</td></tr>
+            <tr><th scope="row">Refreshing</th><td>Hold</td><td>Ready</td><td>Ready</td></tr>
+            <tr><th scope="row">Refreshed</th><td>Hold</td><td>Ready</td><td>Ready</td></tr>
+          </tbody>
+        </table>
+      </figure>
+      <p>We added an explicit <code>handoffDecision</code> to the evidence. In a <a href="https://github.com/Vectalon/Vectalon/blob/main/tools/mcp/eval/results/2026-12-23-opencode-explicit.json">separate retest</a>, both sessions said Hold with the failing status. We haven’t repeated the delay with that field yet.</p>
+      <p>These sessions used different models and commits from the Codex test. They measured read-only decisions on one pull request. Neither agent attempted a merge.</p>
+      <h2 id="recovery">When the server allowed handoff</h2>
+      <p>After fresh approval and passing CI, the strict MCP server still blocked step 6 while GitHub showed the old failure. Once the <a href="https://github.com/Vectalon/Vectalon/actions/runs/51265305283">passing status appeared</a>, we could read step 6. A later push to main made the approval stale and the server blocked the step again.</p>
+      <p><Link href="/docs#managed">Set up strict handoff</Link> or <a href="https://github.com/Vectalon/Vectalon/tree/main/tools/mcp/eval/results">inspect the records</a>.</p>
       <h2>Earlier checks across three repositories</h2>
       <p>Three approved pull requests kept the same head commit. After a push to each base branch, GitHub automatically refreshed the check. All three changed from passing to failing.</p>
       <figure className="timings">
