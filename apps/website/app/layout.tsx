@@ -9,7 +9,13 @@ import { ThemeToggle } from '../components/ThemeToggle'
 import './studio.css'
 
 export const metadata: Metadata = {
-  icons: { icon: [{ url: '/assets/favicon-32.png', sizes: '32x32' }, { url: '/favicon.svg', type: 'image/svg+xml', sizes: 'any' }], apple: '/assets/apple-touch-icon.png' },
+  icons: {
+    icon: [
+      { url: '/assets/favicon-32.png?v=2', type: 'image/png', sizes: '32x32' },
+      { url: '/vectalon-logo.svg?v=2', type: 'image/svg+xml', sizes: 'any' },
+    ],
+    apple: { url: '/assets/apple-touch-icon.png?v=2', sizes: '180x180' },
+  },
   title: 'Vectalon — Configurable SDLC workflows for MCP agents',
   description:
     'Configure a development workflow for your coding agent. Try the read-only MCP preview with any project language.',
