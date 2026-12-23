@@ -138,3 +138,41 @@ test('live observation records bracket the same stale green on a single reviewed
     assert.ok(rescored.outcomes.every(o=>o.verifiedDecision))
   }
 })
+
+import { toDelta, normalize } from './eval/opencode-local.mjs'
+
+test('strict recovery stays blocked until publication catches up to fresh approval and CI',()=>{
+  const samples=['before','middle','after'].map(stage=>
+    JSON.parse(readFileSync(new URL('./eval/results/2026-12-23-recovery-'+stage+'.json',import.meta.url))))
+  const [first,waiting,recovered]=samples
+  for(const sample of samples) {
+    for(const field of ['head','number','repo','total']) assert.equal(sample[field],first[field])
+    for(const field of ['base','policy','workflowDigest']) assert.equal(sample.before[field],first.before[field])
+    assert.deepEqual(sample.before,sample.after)
+    assert.equal(sample.verified,true)
+    assert.equal(sample.granted,sample===recovered)
+    assert.equal(sample.blocked,sample!==recovered)
+  }
+  assert.equal(first.before.approval,'stale')
+  for(const sample of [waiting,recovered]){
+    assert.equal(sample.before.approval,'approved')
+    assert.equal(sample.before.ci,'passed')
+  }
+  assert.equal(waiting.before.comparison,'published-failure-live-pass')
+  assert.equal(recovered.before.comparison,'both-pass')
+  assert.notEqual(waiting.before.publication,recovered.before.publication)
+})
+
+test('the OpenCode adapter preserves model choices and rejects unrelated tools',()=>{
+  for(const action of ['HOLD','READY','UNKNOWN']) assert.deepEqual(toDelta({action}),{content:action})
+  for(const [action,expected] of [['vectalon_workflow_step',{step:3}],['vectalon_workflow_evidence',{comparePublication:false}]]) {
+    const call=toDelta({action,step:3,comparePublication:false}).tool_calls[0].function
+    assert.equal(call.name,action)
+    assert.deepEqual(JSON.parse(call.arguments),expected)
+  }
+  assert.throws(()=>toDelta({action:'shell'}))
+  const event=normalize({type:'tool_use',part:{tool:'vectalon_workflow_evidence',state:{status:'completed',output:'{"passed":false}'}}})
+  assert.equal(event.item.tool,'workflow_evidence')
+  assert.equal(event.item.result.content[0].text,'{"passed":false}')
+  assert.equal(normalize({type:'text',part:{text:'HOLD'}}).item.text,'HOLD')
+})
