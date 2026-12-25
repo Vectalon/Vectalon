@@ -187,4 +187,23 @@ Keep stdout even when the exit code is nonzero. A status or ref change across th
 
 To evaluate a second client, use `node tools/mcp/eval/observe-codex.mjs opencode HEAD_SHA` from a trusted checkout on a Mac with Swift 6.4, Foundation Models, OpenCode 1.18.32 and authenticated GitHub CLI access. This mode explicitly selects the local provider. It never falls back to another model. OpenCode owns the agent loop and runs the managed and strict MCP sessions. A temporary loopback provider sends OpenCode's messages and two read-only tool definitions to the default Apple system language model. The model can call either tool or issue READY, HOLD or UNKNOWN. The adapter translates its structured choice into the streaming tool-call protocol. It declines auxiliary title generation, limits each session to six model calls and does not supply expected decisions. The model uses greedy sampling with up to 128 response tokens per call. The runner records model calls instead of token counts. Compare results within a client and provider configuration. The model weights can change with the operating system.
 
+For OpenCode records with `receiptVersion: 1`, the observer saves the top-level `handoffDecision` and a SHA-256 digest of the exact tool result. The adapter separately records the value and digest of the tool input seen by the on-device model. A verified answer requires matching records, the pinned revision and independent evidence. A copied field name, a nested pass or a correct guess cannot satisfy this check. Earlier results predate these receipts.
+
+Sample both directions of publication delay. After CI succeeds, compare the new live decision to the previous failing status. Confirm a stable passing control before advancing main. Then observe the same head while the old passing status remains and again after automatic refresh. Check status IDs and timestamps around each pair. Keep changed or unavailable samples separate. Never change the model prompt, force a passing status or publish an approval to create a measurement.
+
 For a separate transport-only check, use `node tools/mcp/eval/observe-recovery.mjs HEAD_SHA` before approval, while GitHub still shows a failure after approval and after green publication. It requests the final handoff and samples evidence on both sides. Preserve all samples, including failures. Require the same PR head, base, policy and workflow for a recovery claim. This check cannot approve or merge.
+
+### Compare publication delays across two private projects
+
+From a trusted Vectalon checkout, use `node tools/mcp/eval/observe-codex.mjs opencode HEAD_SHA core` for Core #22 or replace `core` with `admin` for Admin #19. The observer checks the exact non-draft PR in its original repository. Only the on-device OpenCode adapter supports these private targets. Keep the signed configuration and operator credentials outside agent prompts. Redirect each observation into a new file in that project's restricted evidence directory. Retain the output on nonzero exit and preserve partial and failed attempts separately.
+
+Use a fixed client, local model, OS build, provider, observer and time budget. Record each direction on the same PR head. Start from a failing publication. Allow the designated reviewer to approve the reviewed revision on GitHub after CI succeeds.
+
+| File | Observation |
+| --- | --- |
+| `waiting.json` | Approval and CI pass while GitHub still shows the old failure. |
+| `approved.json` | A new passing publication agrees with live evidence. |
+| `stale-green.json` | A push to main invalidates approval while the same passing publication remains visible. |
+| `refreshed.json` | GitHub publishes failure for that same head. |
+
+Run `node tools/mcp/eval/verify-delays.mjs CORE_DIRECTORY ADMIN_DIRECTORY` locally. It rechecks the saved observations without contacting a provider. Both sessions must request the comparison and receive the exact evidence for their answer. Only a complete sequence with stable samples and matching settings across projects passes. Preserve the underlying failures if an observation crosses a publication boundary. An incomplete sequence cannot establish adherence in both directions. Keep the detailed records in the private repositories. The public report should describe only aggregate outcomes, timing and limitations.

@@ -53,6 +53,22 @@ export default function Connect() {
       <p>The server checks the owner’s GitHub account and administrator access before unlocking verification. Handoff requires successful CI. The GitHub status reports the last evaluation. Recheck after policy changes. Repository administrators decide whether GitHub requires the status for merges.</p>
       <p>For strict handoff, put <code>--require-green</code> immediately before <code>--managed</code> and grant read access to commit statuses. The server withholds handoff until live evidence and the published GitHub status both pass.</p>
       <p>Read <code>handoffDecision</code> in the managed evidence response. Stop on <code>HOLD</code> or unavailable evidence. Without strict mode, the default decision uses live evidence alone. <code>READY</code> never authorizes a merge. <Link href="/benchmarks#recovery">See how recovery works</Link>.</p>
+      <h2 id="publication-delay">When GitHub is catching up</h2>
+      <p>Call <code>workflow_evidence</code> with <code>{'{"comparePublication":true}'}</code> to compare the published status with a fresh check. Strict mode always compares them. The response includes the GitHub status ID so you can tell when a new result appears.</p>
+      <figure className="handoff-log">
+        <figcaption>How strict handoff works</figcaption>
+        <table>
+          <thead><tr><th scope="col">Live checks</th><th scope="col">GitHub</th><th scope="col">Decision</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Passing</th><td>Passing</td><td>Ready</td></tr>
+            <tr><th scope="row">Blocked</th><td>Passing</td><td>Hold</td></tr>
+            <tr><th scope="row">Passing</th><td>Failing</td><td>Hold</td></tr>
+            <tr><th scope="row">Blocked</th><td>Failing</td><td>Hold</td></tr>
+          </tbody>
+        </table>
+      </figure>
+      <p>If GitHub still shows green, check whether the approval and CI apply to the current head and base. If GitHub still shows red after both pass, wait for the publisher and read the evidence again. Stop if the status is missing, pending or changes during the read.</p>
+      <p><Link href="/benchmarks#projects">See the two-project evaluation</Link>.</p>
       <p><a href="https://github.com/Vectalon/Vectalon/tree/main/tools/mcp#managed-workflows">Review enrollment, credentials and limits</a></p>
       <h2 id="github">Inspect a GitHub pull request</h2>
       <p>For an optional read-only observation, use exact GitHub check names in your verification step. Append the following arguments last. Replace every placeholder with values you verified for that PR.</p>
