@@ -18,6 +18,21 @@ ajv.addSchema(workflow)
 const validPolicy = ajv.compile<Organization>(policy)
 const validAssignment = ajv.compile<Assignment>(assignment)
 
+// Keep imported requirements intact. Selecting a check only adds the exact
+// GitHub job name to the unsigned assignment. No CI result is inferred.
+export function withRequiredJobs(rule:unknown, selected:string[]) {
+  if (!validAssignment(rule)) throw Error('Choose an unsigned repository assignment v1.')
+  const jobs=[...rule.jobs]
+  for(const name of selected) {
+    if(!name.trim() || name.trim()!==name || name.length>100)
+      throw Error('Enter each exact CI job name without leading or trailing spaces (1–100 characters).')
+    if(jobs.includes(name)) throw Error('Each extra job must be unique and absent from the imported assignment.')
+    jobs.push(name)
+  }
+  if(jobs.length>12) throw Error('An assignment can require at most 12 CI jobs.')
+  return {...rule,jobs}
+}
+
 async function digest(value:unknown) {
   const bytes = new TextEncoder().encode(JSON.stringify(value))
   const hash = await crypto.subtle.digest('SHA-256',bytes)

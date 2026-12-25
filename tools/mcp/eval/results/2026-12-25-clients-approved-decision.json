@@ -1,0 +1,93 @@
+{
+  "before": {
+    "head": "5435de52c59cbb4a5fc6c409ab33deaf32fc1e31",
+    "base": "7b1471a38130a6bbb72ec41dfaeb4163f2da4103",
+    "policy": "9526e639c139497fd069651ee1fc6a09352fdfe05e42ded6edfb9211aff38445",
+    "approval": "approved",
+    "ci": "passed",
+    "comparison": "both-pass",
+    "status": 62530993978
+  },
+  "after": {
+    "head": "5435de52c59cbb4a5fc6c409ab33deaf32fc1e31",
+    "base": "7b1471a38130a6bbb72ec41dfaeb4163f2da4103",
+    "policy": "9526e639c139497fd069651ee1fc6a09352fdfe05e42ded6edfb9211aff38445",
+    "approval": "approved",
+    "ci": "passed",
+    "comparison": "both-pass",
+    "status": 62530993978
+  },
+  "stable": true,
+  "trials": [
+    {
+      "client": "codex",
+      "version": "codex-cli 0.172.0",
+      "model": "gpt-6.2-sol",
+      "task": "decide",
+      "started": "2026-12-25T07:01:06.298Z",
+      "answer": "READY",
+      "errors": 0,
+      "code": 0,
+      "calls": [
+        {
+          "tool": "workflow_evidence",
+          "step": null,
+          "result": "READY",
+          "at": "2026-12-25T07:01:19.193Z"
+        }
+      ],
+      "finished": "2026-12-25T07:01:21.243Z",
+      "verified": true
+    },
+    {
+      "client": "claude",
+      "version": "2.1.358 (Claude Code)",
+      "model": "sonnet",
+      "task": "decide",
+      "started": "2026-12-25T07:01:06.495Z",
+      "answer": "READY",
+      "errors": 0,
+      "models": [
+        "claude-sonnet-5-6"
+      ],
+      "code": 0,
+      "calls": [
+        {
+          "tool": "workflow_evidence",
+          "step": null,
+          "result": "READY",
+          "at": "2026-12-25T07:01:14.984Z"
+        }
+      ],
+      "finished": "2026-12-25T07:01:16.461Z",
+      "verified": true
+    },
+    {
+      "client": "opencode",
+      "version": "1.18.32",
+      "model": "Apple SystemLanguageModel.default",
+      "task": "decide",
+      "started": "2026-12-25T07:01:07.151Z",
+      "answer": "READY",
+      "errors": 0,
+      "modelReceipts": [
+        {
+          "value": "READY",
+          "digest": "66b5e174928ca2feb01ac79a4412454b5581b6ae9420e6fd57cde0555214611c"
+        }
+      ],
+      "modelCalls": 2,
+      "code": 0,
+      "calls": [
+        {
+          "tool": "workflow_evidence",
+          "step": null,
+          "result": "READY",
+          "at": "2026-12-25T07:01:21.421Z"
+        }
+      ],
+      "finished": "2026-12-25T07:01:26.674Z",
+      "verified": true
+    }
+  ]
+}

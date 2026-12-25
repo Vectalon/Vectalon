@@ -8,8 +8,20 @@ export default function Connect() {
       <h1>Connect your MCP agent</h1>
       <p>The local preview requires Node.js 22 or newer and a client that can start an MCP server over standard input and output. The target project can use any language.</p>
       <nav className="quicklinks" aria-label="Connection options">
-        <a href="#local">Local file</a><a href="#published">Published workflow</a><a href="#managed">GitHub checks</a>
+        <a href="#enforce">Enforce the SDLC</a><a href="#local">Local file</a><a href="#published">Published workflow</a><a href="#managed">GitHub checks</a>
       </nav>
+      <h2 id="enforce">How to enforce the SDLC</h2>
+      <p>Start with one repository and a test pull request. MCP controls access to workflow steps. GitHub must separately enforce the merge decision. Agents can still edit files outside MCP.</p>
+      <ol className="list-decimal pl-5 space-y-4 leading-relaxed">
+        <li><strong>Set the organization minimum.</strong> Name the GitHub administrator who can approve changes. Define the ordered phases, with approval before verification and handoff last. Put implementation after approval if the owner must sign off first.</li>
+        <li><strong>Choose the repository checks.</strong> <Link href="/demo#enforce">Select required steps</Link> and match each to an existing job in your pull request CI workflow. Use exact job names, including case. Check that every required job actually runs on the intended changes.</li>
+        <li><strong>Review and sign.</strong> Preview the organization policy and repository assignment. Have an operator review and sign both. Commit the signed files to <code>.github/vectalon-policy.json</code> in the policy repository and <code>.github/vectalon-assignment.json</code> in the project. For registry enrollment, publish the matching reviewed version as well.</li>
+        <li><strong>Install the GitHub checks.</strong> Pin a trusted evaluator, match the CI workflow name and ID, and install the PR, governance and refresh workflows. Protect the workflow files. See the <a href="https://github.com/Vectalon/Vectalon/tree/main/tools/mcp#managed-workflows">enrollment guide</a>.</li>
+        <li><strong>Connect the agent.</strong> Start the server from a trusted checkout using the <a href="#managed">managed arguments</a> with <code>--require-green</code>. Pin the exact PR head and provide read-only GitHub access through the launcher. Keep signing keys and approval credentials outside the agent.</li>
+        <li><strong>Test both outcomes.</strong> Ask for handoff before approval and confirm the server denies it. The owner reviews the PR and posts the exact approval comment. Wait for all required jobs and the published status to pass. Confirm handoff opens, then change the revision and verify it closes again.</li>
+        <li><strong>Require the merge check.</strong> In the GitHub rules for the target branch, require pull requests, an up-to-date branch and <code>Vectalon / workflow</code> from GitHub Actions. Limit bypass access. Check that a failing test PR cannot merge and keep refresh jobs monitored.</li>
+      </ol>
+      <p>Only require checks after testing the recovery path. A local workflow export provides guidance. It cannot change repository rules or prove that a task ran.</p>
       <h2 id="local">1. Install the server separately</h2>
       <p>From a trusted checkout of <a href="https://github.com/Vectalon/Vectalon">Vectalon</a>, install the server dependencies and run the protocol tests.</p>
       <pre>{'npm ci --prefix tools/mcp --ignore-scripts\nnpm test --prefix tools/mcp'}</pre>

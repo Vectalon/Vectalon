@@ -463,3 +463,37 @@ test('strict managed stdio guards direct reads, evidence and durable handoff mov
   assert.equal(data(await stale('workflow_evidence')).comparison,'published-pass-live-block')
   assert.equal((await stale('workflow_step')).isError,true)
 })
+
+test('each selected CI job must succeed on the right attempt even after owner approval', async()=>{
+  const f=fixture()
+  f.org.workflow.steps.find(s=>s.phase==='verification').checks=['verify']
+  f.rule.jobs=['Unit tests','Accessibility','API compatibility']
+  const jobs=[f.job,...f.rule.jobs.map((name,i)=>({...f.job,id:103+i,name}))]
+  const open=()=>managed(f.scope,async path=>path.endsWith('/jobs?per_page=100')
+    ? {total_count:jobs.length,jobs}:f.read(path))
+  const control=await open()
+  f.rows.push(f.comment((await control.evaluate()).approval.command))
+  assert.equal((await control.evaluate()).passed,true)
+  for (const job of jobs) {
+    for(const conclusion of ['failure','skipped','cancelled','neutral']){
+      job.conclusion=conclusion
+      const report=await control.evaluate()
+      assert.equal(report.approval.status,'approved')
+      assert.equal(report.passed,false)
+      assert.equal(accessible(control.config,report,4),false)
+    }
+    job.conclusion='success'
+  }
+  const last=jobs.pop()
+  assert.equal((await control.evaluate()).passed,false)
+  jobs.push({...last,name:last.name.toLowerCase()})
+  assert.equal((await control.evaluate()).passed,false)
+  jobs.pop()
+  jobs.push({...last,run_attempt:1})
+  assert.equal((await control.evaluate()).passed,false)
+  jobs.pop()
+  jobs.push(last)
+  assert.equal((await control.evaluate()).passed,true)
+  f.rule.jobs.pop()
+  assert.equal((await (await open()).evaluate()).approval.status,'stale')
+})

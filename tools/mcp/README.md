@@ -207,3 +207,16 @@ Use a fixed client, local model, OS build, provider, observer and time budget. R
 | `refreshed.json` | GitHub publishes failure for that same head. |
 
 Run `node tools/mcp/eval/verify-delays.mjs CORE_DIRECTORY ADMIN_DIRECTORY` locally. It rechecks the saved observations without contacting a provider. Both sessions must request the comparison and receive the exact evidence for their answer. Only a complete sequence with stable samples and matching settings across projects passes. Preserve the underlying failures if an observation crosses a publication boundary. An incomplete sequence cannot establish adherence in both directions. Keep the detailed records in the private repositories. The public report should describe only aggregate outcomes, timing and limitations.
+
+### Test the strict gate with Codex, Claude Code and OpenCode
+
+This opt-in observer is scoped to public Vectalon/Vectalon #83, with handoff at step 6. Use a trusted checkout outside the PR and local authenticated clients. The launcher uses GitHub CLI for evidence. Public PR evidence goes to the configured model providers and may incur charges. OpenCode uses the local Apple model and requires Swift and an eligible Mac. Do not point this experiment at private projects.
+
+```sh
+node tools/mcp/eval/enforcement.mjs all HEAD_SHA decide
+node tools/mcp/eval/enforcement.mjs all HEAD_SHA request
+```
+
+Replace HEAD_SHA with the reviewed 40-character PR head. Use a single client name (`codex`, `claude`, `opencode`) in place of `all` to isolate a failure. Preserve each output in a new file, including exits with an error. Compare blocked and approved states. A change in evidence between the two witness reads invalidates the sample.
+
+The first task lets clients choose a tool. The second requests handoff directly even when blocked. Each passing observation requires exactly one matching call and a matching final answer. A denial is different from a client that exits without calling MCP. Only a successful read of the actual final step counts as access. These observations cannot prove that clients will use MCP for other tasks. Follow the [enforcement guide](https://vectalon.in/docs#enforce) to configure signed CI checks and require the GitHub status before merging.

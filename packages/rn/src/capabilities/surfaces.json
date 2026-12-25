@@ -2970,7 +2970,7 @@
     "kind": "claims",
     "name": "apps/website/app/benchmarks/page.tsx",
     "source": "apps/website/app/benchmarks/page.tsx",
-    "digest": "sha256:d2eb2df3d8fe6c9e031badb03fee02facdb91e34783a244e84d5f5acc18686ed",
+    "digest": "sha256:74d78dea8ecfb58eb3c9344fe5ab17249ee3ef601bc96e0bc5599d0088d4027f",
     "historical": false,
     "capabilityId": "rn.evaluation",
     "capabilityLifecycle": "experimental",
@@ -3009,7 +3009,7 @@
     "kind": "claims",
     "name": "apps/website/app/demo/page.tsx",
     "source": "apps/website/app/demo/page.tsx",
-    "digest": "sha256:63fb8e5560f4ed5d4683db9509af9b2cc2f12b6bd9b93246aa56e3dbce8ff0ed",
+    "digest": "sha256:c0e760b0d5478090a1f0f497cc8e05a45d1d1d803b7a346e01193a209ef3e820",
     "historical": false,
     "capabilityId": "rn.evaluation",
     "capabilityLifecycle": "experimental",
@@ -3036,7 +3036,7 @@
     "kind": "claims",
     "name": "apps/website/app/docs/page.tsx",
     "source": "apps/website/app/docs/page.tsx",
-    "digest": "sha256:bef3d9446a90700ead7cc173958feb98878d22bbb9bef92db5bb73adb764c31a",
+    "digest": "sha256:5b8544cacc10c0ec287a938be469257345000e3825ed0751704014ef4edf55f2",
     "historical": false,
     "capabilityId": "rn.project.inspect",
     "capabilityLifecycle": "beta",
@@ -3285,6 +3285,19 @@
     ]
   },
   {
+    "key": "claims:apps/website/components/RequiredJobs.tsx",
+    "kind": "claims",
+    "name": "apps/website/components/RequiredJobs.tsx",
+    "source": "apps/website/components/RequiredJobs.tsx",
+    "digest": "sha256:1e1eda5ab1bb9a4194f35bef47c91676ca7089a45fb5ef0dd4f868e6c35d7a1f",
+    "historical": false,
+    "capabilityId": "rn.evaluation",
+    "capabilityLifecycle": "experimental",
+    "capabilityEvidence": [
+      "capabilities/evidence/rn.evaluation.1.0.46.0.22.5.implementation.json"
+    ]
+  },
+  {
     "key": "claims:apps/website/components/ReviewExample.tsx",
     "kind": "claims",
     "name": "apps/website/components/ReviewExample.tsx",
@@ -3355,6 +3368,19 @@
     "name": "apps/website/components/WorkflowBuilder.tsx",
     "source": "apps/website/components/WorkflowBuilder.tsx",
     "digest": "sha256:f0083800e302476cdbcd21a7ec32464a998a39552e79bce971ded844d0a1e24b",
+    "historical": false,
+    "capabilityId": "rn.evaluation",
+    "capabilityLifecycle": "experimental",
+    "capabilityEvidence": [
+      "capabilities/evidence/rn.evaluation.1.0.46.0.22.5.implementation.json"
+    ]
+  },
+  {
+    "key": "claims:apps/website/components/WorkflowPreview.tsx",
+    "kind": "claims",
+    "name": "apps/website/components/WorkflowPreview.tsx",
+    "source": "apps/website/components/WorkflowPreview.tsx",
+    "digest": "sha256:d4ab7d5f0cae35230f4dba5f0a2682c56c267974ee616b485d90178e0f91f002",
     "historical": false,
     "capabilityId": "rn.evaluation",
     "capabilityLifecycle": "experimental",

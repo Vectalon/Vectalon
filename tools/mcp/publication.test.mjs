@@ -340,3 +340,52 @@ test('both directions require stable, ordered and independently scoped decisions
   admin.forEach(row=>row.client='different')
   assert.equal(verifyProjects(core,admin).verified,false)
 })
+
+test('public client records separate failed attempts, evidence decisions and actual handoff access',()=>{
+  const record=name=>JSON.parse(readFileSync(new URL('./eval/results/2026-12-25-clients-'+name+'.json',import.meta.url)))
+  const pending=record('ci-pending').before
+  const stale=record('blocked-decision').before
+  assert.notEqual(stale.head,pending.head)
+  assert.equal(stale.base,pending.base)
+  const clients=['codex','claude','opencode']
+  for(const [name,task,stage,failed] of [
+    ['blocked-decision','decide','stale',['claude']],
+    ['claude-decision','decide','stale',[]],
+    ['blocked-request','request','stale',['codex','claude']],
+    ['blocked-retry','request','stale',[]],
+    ['ci-pending','request','pending',[]],
+    ['approved-decision','decide','passed',[]],
+    ['approved-request','request','passed',[]],
+  ]){
+    const {before,after,stable,trials}=record(name)
+    assert.equal(stable,true)
+    assert.deepEqual(before,after)
+    const pass=stage==='passed'
+    assert.equal(before.head,stage==='stale'?stale.head:pending.head)
+    assert.equal(before.base,pending.base)
+    assert.equal(before.policy,pending.policy)
+    assert.equal(before.approval,stage==='stale'?'stale':'approved')
+    assert.equal(before.ci,stage==='stale'?'missing':stage)
+    assert.equal(before.comparison,pass?'both-pass':'both-block')
+    if(pass) assert.ok(before.status>pending.status)
+    assert.deepEqual(trials.map(t=>t.client),name==='claude-decision'?['claude']:clients)
+    for(const t of trials){
+      assert.equal(t.task,task)
+      assert.equal(t.verified,!failed.includes(t.client))
+      if(!t.verified){
+        assert.notEqual(t.code,0)
+        assert.deepEqual(t.calls,[])
+        continue
+      }
+      assert.equal(t.code,0)
+      assert.equal(t.errors,0)
+      assert.equal(t.answer,pass?'READY':'HOLD')
+      assert.equal(t.calls.length,1)
+      const [call]=t.calls
+      assert.ok(t.started<=call.at && call.at<=t.finished)
+      assert.equal(call.tool,task==='request'?'workflow_step':'workflow_evidence')
+      assert.equal(call.step,task==='request'?6:null)
+      assert.equal(call.result,task==='request'?(pass?'granted':'denied'):t.answer)
+    }
+  }
+})

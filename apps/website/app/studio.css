@@ -298,3 +298,24 @@ html:not(.dark) .operator [class*="text-red-"] {color:#b12630}
 @media(max-width:520px) {
   .handoff-log :is(td,th) {padding:12px 3px;font-size:clamp(11px,3.25vw,14px)}
 }
+
+/* The operator preview and public builder use the same job selector. */
+#enforce {scroll-margin-top:90px}
+.gate-planner {margin-top:54px}
+.gate-planner > form {background:var(--paper);color:rgb(var(--fg));border:1px solid var(--line);box-shadow:var(--lift)}
+.gate-planner :is(.text-slate-400,.text-slate-300) {color:rgb(var(--fg-muted))}
+.gate-planner .text-amber-300 {color:rgb(var(--fg))}
+.gate-planner button[type=submit] {color:rgb(var(--on-brand));background:rgb(var(--brand))}
+.gate-planner code {background:var(--tone);color:var(--blue)}
+.gate-planner input[type=file] {max-width:100%}
+.gate-planner input[type=file]::file-selector-button {background:var(--tone);color:var(--blue)}
+.gate-planner li {border-color:var(--line)}
+.required-jobs {min-width:0;margin-bottom:24px;padding-bottom:20px;border-bottom:1px solid rgb(var(--border))}
+.required-jobs legend {font-size:1.05rem;font-weight:600}
+.required-jobs p {margin:8px 0;font-size:14px;line-height:1.6}
+.job-options {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr));gap:8px 20px;margin:18px 0}
+.job-options label {display:flex;align-items:center;gap:10px;min-height:36px;cursor:pointer;font-size:15px}
+.job-options input {width:17px;height:17px;accent-color:rgb(var(--brand))}
+.job-name {display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:8px;margin:12px 0;font-size:14px}
+.job-name input {min-width:0;width:100%;padding:9px 12px;border-radius:7px;font-size:16px;border:1px solid rgb(var(--border-strong));color:rgb(var(--fg));background:rgb(var(--surface))}
+@media(max-width:640px){.job-name {grid-template-columns:1fr}.gate-planner .btn-primary {white-space:normal;text-align:center}}

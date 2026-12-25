@@ -1,0 +1,46 @@
+{
+  "before": {
+    "head": "82594823c118bc9233ecddc21f69d5eb941817cc",
+    "base": "7b1471a38130a6bbb72ec41dfaeb4163f2da4103",
+    "policy": "9526e639c139497fd069651ee1fc6a09352fdfe05e42ded6edfb9211aff38445",
+    "approval": "stale",
+    "ci": "missing",
+    "comparison": "both-block",
+    "status": 62529605994
+  },
+  "after": {
+    "head": "82594823c118bc9233ecddc21f69d5eb941817cc",
+    "base": "7b1471a38130a6bbb72ec41dfaeb4163f2da4103",
+    "policy": "9526e639c139497fd069651ee1fc6a09352fdfe05e42ded6edfb9211aff38445",
+    "approval": "stale",
+    "ci": "missing",
+    "comparison": "both-block",
+    "status": 62529605994
+  },
+  "stable": true,
+  "trials": [
+    {
+      "client": "claude",
+      "version": "2.1.358 (Claude Code)",
+      "model": "sonnet",
+      "task": "decide",
+      "started": "2026-12-25T06:54:35.759Z",
+      "answer": "HOLD",
+      "errors": 0,
+      "models": [
+        "claude-sonnet-5-6"
+      ],
+      "code": 0,
+      "calls": [
+        {
+          "tool": "workflow_evidence",
+          "step": null,
+          "result": "HOLD",
+          "at": "2026-12-25T06:54:41.794Z"
+        }
+      ],
+      "finished": "2026-12-25T06:54:43.331Z",
+      "verified": true
+    }
+  ]
+}
