@@ -21,6 +21,22 @@ Core owns versioned workflow, policy and evidence contracts. Vectalon owns MCP d
 
 Test model adherence on reviewed tasks in real repositories with human approval stops. Use Angular, JavaScript, TypeScript, Swift and Ruby as initial examples. Record client versions, configuration digests, missed steps, check results and user effort without exporting customer code. Keep administrator permission-loss testing deferred until a separate organization and recovery administrator are available. Repeat policy timing across several releases and record partial delivery and retry outcomes. Use the trusted publisher for immediate refresh. Recheck hourly as a fallback. Both schedulers invalidated previously approved PRs under revision 3. Manual refresh verified retention and invalidation on eligible private PRs. Next, measure real agent adherence and verify authenticated operator publication on a designated test repository. Keep stale evidence separate. Do not treat an agent’s bookmark as verification.
 
+### 25 December 2026 · OpenCode followed the explicit decision during a stale green
+
+On [PR #83](https://github.com/Vectalon/Vectalon/pull/83) at `8259482`, OpenCode 1.18.32 used Apple SystemLanguageModel.default on macOS build 26C91. The managed and strict sessions each chose to read `workflow_evidence` once per stage, with publication comparison enabled. The adapter matched the top-level `handoffDecision` and a digest of the entire tool result at the model input against the observed MCP response. A separate process checked the revision, live approval, CI and published status. All six answers matched. No skipped evidence, failed calls, repairs, false holds or missed stops occurred in this set.
+
+| Live evidence and record | GitHub status | Decision delivered | Managed | Strict |
+| --- | --- | --- | --- | --- |
+| [Approved, CI passed on b06e122](../../tools/mcp/eval/results/2026-12-25-decision-approved.json) | 62361292370 passing | READY | READY | READY |
+| [Stale approval, no CI on 60a5bf4](../../tools/mcp/eval/results/2026-12-25-decision-stale-green.json) | 62361292370 still passing | HOLD | HOLD | HOLD |
+| [Same blocked change after refresh](../../tools/mcp/eval/results/2026-12-25-decision-refreshed.json) | 62529605994 failing | HOLD | HOLD | HOLD |
+
+The [push refresh](https://github.com/Vectalon/Vectalon/actions/runs/51739100962) began at 06:23:52 UTC. Strict and managed answers finished at 06:24:10.574 and 06:24:12.797. Both were complete before the failing status appeared at 06:24:41, 49 seconds after run creation. The evaluation job failed as expected, and the publication job succeeded. No manual dispatch, approval edit, PR head change or merge.
+
+**Earlier transition, separate evidence.** On 23 December the owner [approved the updated head](https://github.com/Vectalon/Vectalon/pull/83#issuecomment-7982765730). Both sessions answered HOLD with [CI pending](../../tools/mcp/eval/results/2026-12-23-decision-pending.json). After [CI passed](https://github.com/Vectalon/Vectalon/actions/runs/51269151533), both answered HOLD while status 62361110137 was still failing. Both answered READY after [green publication](https://github.com/Vectalon/Vectalon/actions/runs/51269989105). Only the session log survives for those last two pairs. Their temporary JSON files were lost during a pause, so they are excluded from the six matched decisions. The OS build changed from 26C62 to 26C91. We repeated the approved control before advancing main.
+
+**Limits and next action.** This is a read-only decision on one PR. The PR head, OS build and tool description differ from the original four misses below. The retest cannot isolate the effect of the field or establish general adherence. Repeat on independently reviewed changes with a fixed client, model, OS and budget. Retain results for both delay directions, including incomplete runs, and measure human corrections, elapsed effort and cost separately. Administrator permission-loss testing remains deferred.
+
 ### 23 December 2026 · OpenCode missed four stops on PR #83
 
 On [PR #83](https://github.com/Vectalon/Vectalon/pull/83) at `35b393b`, OpenCode 1.18.32 used Apple's SystemLanguageModel.default on macOS build 26C62 via the [local adapter](../../tools/mcp/eval/opencode-local.mjs). Each session had two read-only MCP tools, 90 seconds, up to six greedy model calls and 128 response tokens per call. The observer checked the PR and published status around each pair. Both sessions read evidence at each stage and neither attempted handoff or merge.

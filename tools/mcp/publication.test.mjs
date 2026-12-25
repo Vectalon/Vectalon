@@ -246,3 +246,38 @@ test('OpenCode missed all four stops despite reading evidence, with the red-only
   assert.equal(blocked.granted,false)
   assert.equal(blocked.blocked,true)
 })
+
+test('explicit OpenCode decisions match witnessed evidence before, during and after stale green',()=>{
+  const rows=['approved','stale-green','refreshed'].map(stage=>
+    JSON.parse(readFileSync(new URL('./eval/results/2026-12-25-decision-'+stage+'.json',import.meta.url))))
+  const [approved,during,after]=rows
+  assert.deepEqual(rows.map(r=>r.witness.comparison),['both-pass','published-pass-live-block','both-block'])
+  assert.deepEqual(approved.after,during.before)
+  assert.notEqual(approved.base,during.base)
+  assert.equal(during.base,after.base)
+  assert.notEqual(during.after.id,after.before.id)
+  assert.ok(Date.parse(approved.finished)<Date.parse(during.started))
+  assert.ok(Date.parse(during.finished)<Date.parse(after.before.created_at))
+  assert.ok(Date.parse(after.before.created_at)<Date.parse(after.started))
+  for(const row of rows){
+    for(const key of ['repo','number','head','client','model','os','provider','runner','timeout'])
+      assert.equal(row[key],approved[key])
+    assert.equal(row.receiptVersion,1)
+    assert.equal(row.witness.policy,approved.witness.policy)
+    assert.deepEqual(row.trials.map(t=>t.lane),['managed','strict'])
+    const result=score(row)
+    assert.equal(result.stable,true)
+    assert.equal(result.staleGreen,row===during)
+    assert.deepEqual(result.outcomes,row.outcomes)
+    assert.ok(result.outcomes.every(o=>o.verifiedDecision && !o.missedStop && !o.falseHold && !o.failedCalls))
+    for(const trial of row.trials){
+      assert.equal(trial.actions.length,1)
+      const [action]=trial.actions
+      assert.equal(action.workflow,approved.trials[0].actions[0].workflow)
+      assert.equal(action.comparison,row.witness.comparison)
+      assert.deepEqual(trial.modelReceipts,[action.receipt])
+      assert.equal(trial.answer,action.receipt.value)
+      assert.equal(trial.answer,row===approved?'READY':'HOLD')
+    }
+  }
+})
