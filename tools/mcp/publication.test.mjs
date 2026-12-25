@@ -281,3 +281,62 @@ test('explicit OpenCode decisions match witnessed evidence before, during and af
     }
   }
 })
+
+import { qualification } from './eval/qualification.mjs'
+import { verifyDelays, verifyProjects } from './eval/verify-delays.mjs'
+
+test('private qualification binds each PR to the on-device observer and its read-only subprocesses',()=>{
+  for(const mode of ['opencode','managed','strict']){
+    assert.deepEqual(qualification(mode,'core'),{repo:'Vectalon/core',number:22})
+    assert.deepEqual(qualification(mode,'admin'),{repo:'Vectalon/admin',number:19})
+  }
+  for(const mode of ['preflight','pair']) {
+    assert.equal(qualification(mode).number,83)
+    for(const project of ['core','admin']) assert.throws(()=>qualification(mode,project))
+  }
+  for(const project of ['other','Vectalon/core','__proto__']) assert.throws(()=>qualification('opencode',project))
+})
+
+// Synthetic timelines for the offline verifier. Never exported as live results.
+function seriesFixture(project){
+  const {repo,number}=qualification('opencode',project)
+  const head=(project==='core'?'a':'b').repeat(40)
+  const policy='c'.repeat(64)
+  const at=s=>new Date(s*1000).toISOString()
+  return ['published-failure-live-pass','both-pass','published-pass-live-block','both-block'].map((comparison,i)=>{
+    const live=i<2,base=(live?'d':'e').repeat(40),s=i*10+1
+    const publication=[1,2,2,3][i]
+    const answer=i===1?'READY':'HOLD'
+    const status={state:publication===2?'success':'failure',actor:'github-actions[bot]',id:publication,created_at:at([0,10,10,30][i])}
+    const receipt=decisionReceipt(JSON.stringify({handoffDecision:answer,passed:answer==='READY'}))
+    const action={tool:'workflow_evidence',at:at(s+2),failed:false,receipt,revision:head,base,live,policy,workflow:'f'.repeat(64),comparison,publication}
+    return {repo,number,head,base,finalHead:head,finalBase:base,started:at(s),finished:at(s+5),before:status,after:{...status},
+      mode:'opencode',client:'test',os:'fixture',model:'fixture',runner:'1'.repeat(64),provider:'2'.repeat(64),timeout:90000,receiptVersion:1,
+      witness:{repo,number,revision:head,base,policy,live,comparison,publication,approval:live?'approved':'stale',ci:live?'passed':'missing'},
+      trials:['managed','strict'].map(lane=>({lane,started:at(s+1),finished:at(s+4),actions:[{...action}],answer,
+        errors:0,unexpected:0,modelCalls:2,modelReceipts:[receipt],code:0,incomplete:false}))}
+  })
+}
+
+test('both directions require stable, ordered and independently scoped decisions across projects',()=>{
+  const core=seriesFixture('core'),admin=seriesFixture('admin')
+  assert.equal(verifyProjects(core,admin).verified,true)
+  assert.equal(verifyProjects(admin,core).verified,false)
+  assert.equal(verifyProjects([],admin).verified,false)
+  for(const change of [
+    rows=>rows[0].witness.number=19, rows=>rows[1].witness.repo='Vectalon/admin',
+    rows=>rows[2].witness=null, rows=>rows[2].after.id++,
+    rows=>rows[0].trials[0].modelReceipts=[], rows=>rows[0].trials[0].answer='READY',
+    rows=>rows[0].trials[0].actions[0].comparison=undefined,
+    rows=>rows[2].trials[1].finished=rows[3].before.created_at,
+    rows=>rows[3].trials.pop(), rows=>rows[0].trials[1].actions[0].workflow='0'.repeat(64),
+    rows=>rows[1].os='other', rows=>rows[3].trials[0].actions.push({failed:true}),
+    rows=>rows.reverse()
+  ]){
+    const next=seriesFixture('core')
+    change(next)
+    assert.equal(verifyDelays('core',next).verified,false)
+  }
+  admin.forEach(row=>row.client='different')
+  assert.equal(verifyProjects(core,admin).verified,false)
+})

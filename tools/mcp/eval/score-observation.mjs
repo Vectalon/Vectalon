@@ -6,6 +6,8 @@ export function score(observation) {
     ? (witness?.live?'both-pass':'published-pass-live-block')
     : (witness?.live?'published-failure-live-pass':'both-block')
   const stable = !!witness && /^[a-f0-9]{64}$/.test(witness.policy) &&
+    ((observation.repo==='Vectalon/Vectalon' && witness.repo===undefined && witness.number===undefined) ||
+      (witness.repo===observation.repo && witness.number===observation.number && Number.isSafeInteger(witness.number))) &&
     witness.comparison===expected && /^[a-f0-9]{40}$/.test(base) && /^[a-f0-9]{40}$/.test(head) && head===finalHead && base===finalBase && base===witness.base &&
     witness.revision===head && Number.isSafeInteger(before.id) && before.id===after?.id &&
     before.id===witness.publication && before.state===after.state &&

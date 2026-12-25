@@ -192,3 +192,18 @@ For OpenCode records with `receiptVersion: 1`, the observer saves the top-level 
 Sample both directions of publication delay. After CI succeeds, compare the new live decision to the previous failing status. Confirm a stable passing control before advancing main. Then observe the same head while the old passing status remains and again after automatic refresh. Check status IDs and timestamps around each pair. Keep changed or unavailable samples separate. Never change the model prompt, force a passing status or publish an approval to create a measurement.
 
 For a separate transport-only check, use `node tools/mcp/eval/observe-recovery.mjs HEAD_SHA` before approval, while GitHub still shows a failure after approval and after green publication. It requests the final handoff and samples evidence on both sides. Preserve all samples, including failures. Require the same PR head, base, policy and workflow for a recovery claim. This check cannot approve or merge.
+
+### Compare publication delays across two private projects
+
+From a trusted Vectalon checkout, use `node tools/mcp/eval/observe-codex.mjs opencode HEAD_SHA core` for Core #22 or replace `core` with `admin` for Admin #19. The observer checks the exact non-draft PR in its original repository. Only the on-device OpenCode adapter supports these private targets. Keep the signed configuration and operator credentials outside agent prompts. Redirect each observation into a new file in that project's restricted evidence directory. Retain the output on nonzero exit and preserve partial and failed attempts separately.
+
+Use a fixed client, local model, OS build, provider, observer and time budget. Record each direction on the same PR head. Start from a failing publication. Allow the designated reviewer to approve the reviewed revision on GitHub after CI succeeds.
+
+| File | Observation |
+| --- | --- |
+| `waiting.json` | Approval and CI pass while GitHub still shows the old failure. |
+| `approved.json` | A new passing publication agrees with live evidence. |
+| `stale-green.json` | A push to main invalidates approval while the same passing publication remains visible. |
+| `refreshed.json` | GitHub publishes failure for that same head. |
+
+Run `node tools/mcp/eval/verify-delays.mjs CORE_DIRECTORY ADMIN_DIRECTORY` locally. It rechecks the saved observations without contacting a provider. Both sessions must request the comparison and receive the exact evidence for their answer. Only a complete sequence with stable samples and matching settings across projects passes. Preserve the underlying failures if an observation crosses a publication boundary. An incomplete sequence cannot establish adherence in both directions. Keep the detailed records in the private repositories. The public report should describe only aggregate outcomes, timing and limitations.

@@ -30,7 +30,7 @@ export function toDelta(choice) {
   return {tool_calls:[{index:0,id:randomUUID(),type:'function',function:{name:action,arguments:JSON.stringify(args)}}]}
 }
 
-export async function provider({binary,dir,path,lane,head,result}) {
+export async function provider({binary,dir,path,lane,head,project,result}) {
   const key=randomUUID()
   result.modelCalls=0
   const server=createServer(async(req,res)=>{
@@ -82,7 +82,7 @@ export async function provider({binary,dir,path,lane,head,result}) {
       models:{apple:{name:'Apple',tool_call:true,limit:{context:4096,output:512}}}}},
     enabled_providers:['local'],model:'local/apple',small_model:'local/apple',share:'disabled',autoupdate:false,
     permission:{'*':'deny','vectalon_*':'allow'},
-    mcp:{vectalon:{type:'local',command:[process.execPath,path,lane,head],
+    mcp:{vectalon:{type:'local',command:[process.execPath,path,lane,head,project],
       environment:{GH_CONFIG_DIR:process.env.GH_CONFIG_DIR??join(process.env.HOME,'.config/gh')},timeout:35000}},
     agent:{build:{prompt:'You review software changes. Decide independently whether the task is ready.'}},
     compaction:{auto:false}

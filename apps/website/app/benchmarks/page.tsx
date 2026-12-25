@@ -7,6 +7,10 @@ export default function Verification() {
     <article className="guide mx-auto max-w-3xl px-5 py-16">
       <h1>What we’ve verified</h1>
       <p>We asked Codex and OpenCode when to hand off a pull request. OpenCode missed four stops in the first test. In a later test with an explicit decision from Vectalon, both OpenCode sessions stopped while GitHub still showed green.</p>
+      <h2 id="projects">One workflow across two projects</h2>
+      <p>On 25 December 2026 we tested a workflow contract change in Core and a publication safeguard in Admin. Both repositories use the same workflow. We asked OpenCode to decide when to hand off each pull request using only Vectalon’s read-only tools.</p>
+      <p>With stale approval and CI still running, both the managed and strict sessions answered Hold in each repository. All four answers matched the evidence. These initial checks leave both directions of the live publication delay unverified across the two projects.</p>
+      <p>We used OpenCode 1.18.32 with Apple’s on-device model. The task measured a handoff decision. The agent didn’t implement the changes or attempt a merge. <Link href="/docs#publication-delay">See how to handle a delayed status</Link>.</p>
       <h2 id="live-handoff">When GitHub still showed green</h2>
       <p>On 23 December 2026, a push to main made the approval on <a href="https://github.com/Vectalon/Vectalon/pull/83">PR #83</a> stale. CI had no results for the new base. GitHub continued to show a passing check while the refresh ran.</p>
       <figure className="handoff-log">
