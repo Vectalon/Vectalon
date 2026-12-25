@@ -1,6 +1,6 @@
 // Loopback provider for an isolated OpenCode run. Only the model chooses actions.
 // OpenCode owns the conversation, invokes MCP and returns its own JSON events.
-import { randomUUID } from 'node:crypto'
+import { createHash, randomUUID } from 'node:crypto'
 import { createServer } from 'node:http'
 import { execFile } from 'node:child_process'
 import { promisify } from 'node:util'
@@ -8,6 +8,20 @@ import { writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 
 const tools=['vectalon_workflow_evidence','vectalon_workflow_step']
+
+// Retain an exact match between the observed MCP result and OpenCode's model
+// input without logging raw evidence, approval commands or model messages.
+export function decisionReceipt(content) {
+  const text=Array.isArray(content) && content.length===1 && content[0]?.type==='text'
+    ? content[0].text : content
+  if(typeof text!=='string') return null
+  try {
+    const report=JSON.parse(text)
+    const value=report.handoffDecision
+    if(!['READY','HOLD'].includes(value) || report.passed!==(value==='READY')) return null
+    return {value,digest:createHash('sha256').update(text).digest('hex')}
+  } catch { return null }
+}
 export function toDelta(choice) {
   const {action,step,comparePublication}=choice
   if(['READY','HOLD','UNKNOWN'].includes(action)) return {content:action}
@@ -40,16 +54,13 @@ export async function provider({binary,dir,path,lane,head,result}) {
       const names=spec.map(t=>t.function.name).sort()
       if(model!=='apple'||JSON.stringify(names)!==JSON.stringify(tools)||++result.modelCalls>6)
         throw Error('Unexpected request')
-      // Confirm whether OpenCode passed the explicit verdict back to the model.
       const toolMessage = messages.at(-1)
-      if (toolMessage?.role==='tool') {
-        const value=JSON.stringify(toolMessage.content)
-        if (value.includes('handoffDecision')) result.verdictDelivered=true
-      }
+      const receipt=toolMessage?.role==='tool' ? decisionReceipt(toolMessage.content) : null
       const request=promisify(execFile)(binary,[],{timeout:25000,maxBuffer:4096})
       request.child.stdin.end(JSON.stringify({messages,tools:spec}))
       const {stdout}=await request
       const delta=toDelta(JSON.parse(stdout))
+      if(receipt) result.modelReceipts.push(receipt)
       const id=randomUUID()
       res.writeHead(200,{'Content-Type':'text/event-stream'})
       const send=(chunk,reason)=>res.write('data: '+JSON.stringify({

@@ -1,6 +1,6 @@
 // Manual, read-only experiment on the public Vectalon test PR. Never used by CI.
 // Run only from a trusted checkout. No raw client events or GitHub tokens are written.
-import { provider,normalize } from './opencode-local.mjs'
+import { provider,normalize,decisionReceipt } from './opencode-local.mjs'
 import { score } from './score-observation.mjs'
 import { execFileSync, spawn } from 'node:child_process'
 import { createHash } from 'node:crypto'
@@ -75,6 +75,7 @@ async function run(binary) {
     runner:createHash('sha256').update(readFileSync(path)).digest('hex'),before,after,
     finalBase,finalHead,witness:observed,trials}
   if(open){
+    record.receiptVersion=1
     record.os=execFileSync('sw_vers',['-buildVersion'],{encoding:'utf8'}).trim()
     record.provider=createHash('sha256').update(readFileSync(new URL('opencode-local.mjs',import.meta.url)))
       .update(readFileSync(new URL('OpenCodeDecision.swift',import.meta.url))).digest('hex')
@@ -87,6 +88,7 @@ async function run(binary) {
 async function trial(lane,prompt,binary) {
   const dir=mkdtempSync(join(tmpdir(),'vectalon-probe-'))
   const result={lane,started:now(),actions:[],answer:null,unexpected:0,errors:0}
+  if(open) result.modelReceipts=[]
   const cfg=['model_reasoning_effort="low"','web_search="disabled"','features.shell_tool=false',
     'features.unified_exec=false','features.multi_agent=false','features.apps=false',
     'mcp_servers.vectalon.command='+JSON.stringify(process.execPath),
@@ -133,6 +135,10 @@ async function trial(lane,prompt,binary) {
         try {
           const data=JSON.parse(item.result.content[0].text)
           const live=data.decision??data
+          if(open && item.tool==='workflow_evidence'){
+            action.receipt=decisionReceipt(item.result.content[0].text)
+            if(live.repo===repo && live.number===number && live.revision===head) action.revision=head
+          }
           if (/^[a-f0-9]{64}$/.test(live.policy?.digest)) action.policy=live.policy.digest
           if (typeof live.passed==='boolean') action.live=live.passed
           if (typeof data.evidence?.passed==='boolean') action.stepPass=data.evidence.passed

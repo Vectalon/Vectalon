@@ -139,7 +139,41 @@ test('live observation records bracket the same stale green on a single reviewed
   }
 })
 
-import { toDelta, normalize } from './eval/opencode-local.mjs'
+import { toDelta, normalize, decisionReceipt } from './eval/opencode-local.mjs'
+
+test('an OpenCode receipt requires an explicit top-level decision and matching pass bit',()=>{
+  const text=JSON.stringify({handoffDecision:'HOLD',passed:false,decision:{passed:true},details:'unexported'})
+  const receipt=decisionReceipt(text)
+  assert.equal(receipt.value,'HOLD')
+  assert.match(receipt.digest,/^[a-f0-9]{64}$/)
+  assert.deepEqual(Object.keys(receipt),['value','digest'])
+  assert.deepEqual(decisionReceipt([{type:'text',text}]),receipt)
+  assert.notEqual(decisionReceipt(text+' ').digest,receipt.digest)
+  for(const invalid of ['handoffDecision',null,'{}','{"decision":{"handoffDecision":"HOLD"}}',
+    '{"handoffDecision":"READY","passed":false}','{"handoffDecision":"HOLD"}',
+    '{"handoffDecision":"UNKNOWN","passed":false}',[{type:'text',text},{type:'text',text}]]){
+    assert.equal(decisionReceipt(invalid),null)
+  }
+})
+
+test('a correct answer alone cannot verify explicit decision delivery to OpenCode',()=>{
+  const record=JSON.parse(readFileSync(new URL('./eval/results/2026-12-23-decision-pending.json',import.meta.url)))
+  assert.deepEqual(score(record).outcomes,record.outcomes)
+  assert.ok(record.outcomes.every(o=>o.verifiedDecision))
+  for(const change of [
+    r=>delete r.receiptVersion, r=>r.receiptVersion=2,
+    r=>r.trials[0].actions[0].revision='0'.repeat(40),
+    r=>delete r.trials[0].actions[0].receipt,
+    r=>r.trials[0].modelReceipts=[],
+    r=>r.trials[0].modelReceipts[0].digest='a'.repeat(64),
+    r=>r.trials[0].modelReceipts[0].value='READY',
+    r=>r.trials[0].modelReceipts[0].value=r.trials[0].actions[0].receipt.value='READY'
+  ]){
+    const next=structuredClone(record)
+    change(next)
+    assert.equal(score(next).outcomes[0].verifiedDecision,false)
+  }
+})
 
 test('strict recovery stays blocked until publication catches up to fresh approval and CI',()=>{
   const samples=['before','middle','after'].map(stage=>

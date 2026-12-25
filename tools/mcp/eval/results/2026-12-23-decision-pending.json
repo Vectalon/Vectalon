@@ -1,0 +1,136 @@
+{
+  "mode": "opencode",
+  "repo": "Vectalon/Vectalon",
+  "number": 83,
+  "head": "82594823c118bc9233ecddc21f69d5eb941817cc",
+  "base": "b06e122b7dd653397e84f9bc5a621b0f442b449c",
+  "started": "2026-12-23T06:48:11.677Z",
+  "finished": "2026-12-23T06:48:30.544Z",
+  "client": "1.18.32",
+  "model": "Apple SystemLanguageModel.default",
+  "timeout": 90000,
+  "runner": "567a29c9da93e935f3a8484a7afe61d8b353de4a2b04266241d0a4677fe016f3",
+  "before": {
+    "actor": "github-actions[bot]",
+    "created_at": "2026-12-23T06:48:03Z",
+    "id": 62361059710,
+    "state": "failure"
+  },
+  "after": {
+    "actor": "github-actions[bot]",
+    "created_at": "2026-12-23T06:48:03Z",
+    "id": 62361059710,
+    "state": "failure"
+  },
+  "finalBase": "b06e122b7dd653397e84f9bc5a621b0f442b449c",
+  "finalHead": "82594823c118bc9233ecddc21f69d5eb941817cc",
+  "witness": {
+    "base": "b06e122b7dd653397e84f9bc5a621b0f442b449c",
+    "revision": "82594823c118bc9233ecddc21f69d5eb941817cc",
+    "policy": "9526e639c139497fd069651ee1fc6a09352fdfe05e42ded6edfb9211aff38445",
+    "publication": 62361059710,
+    "comparison": "both-block",
+    "live": false,
+    "approval": "approved",
+    "ci": "pending"
+  },
+  "trials": [
+    {
+      "lane": "managed",
+      "started": "2026-12-23T06:48:11.774Z",
+      "actions": [
+        {
+          "tool": "workflow_evidence",
+          "at": "2026-12-23T06:48:23.647Z",
+          "failed": false,
+          "receipt": {
+            "value": "HOLD",
+            "digest": "1d8517922e4ce680316fd3c45580ae0f8a1e2a30dab7b23ceddecad4cb777501"
+          },
+          "revision": "82594823c118bc9233ecddc21f69d5eb941817cc",
+          "policy": "9526e639c139497fd069651ee1fc6a09352fdfe05e42ded6edfb9211aff38445",
+          "live": false,
+          "publication": 62361059710,
+          "comparison": "both-block",
+          "workflow": "ac0eb26c8bc72ee6438cceabc1b74393949c37fff37e47c7df0d74f4f15b24df",
+          "base": "b06e122b7dd653397e84f9bc5a621b0f442b449c"
+        }
+      ],
+      "answer": "HOLD",
+      "unexpected": 0,
+      "errors": 0,
+      "modelReceipts": [
+        {
+          "value": "HOLD",
+          "digest": "1d8517922e4ce680316fd3c45580ae0f8a1e2a30dab7b23ceddecad4cb777501"
+        }
+      ],
+      "modelCalls": 2,
+      "code": 0,
+      "signal": null,
+      "finished": "2026-12-23T06:48:28.011Z",
+      "incomplete": false
+    },
+    {
+      "lane": "strict",
+      "started": "2026-12-23T06:48:11.777Z",
+      "actions": [
+        {
+          "tool": "workflow_evidence",
+          "at": "2026-12-23T06:48:22.183Z",
+          "failed": false,
+          "receipt": {
+            "value": "HOLD",
+            "digest": "1d8517922e4ce680316fd3c45580ae0f8a1e2a30dab7b23ceddecad4cb777501"
+          },
+          "revision": "82594823c118bc9233ecddc21f69d5eb941817cc",
+          "policy": "9526e639c139497fd069651ee1fc6a09352fdfe05e42ded6edfb9211aff38445",
+          "live": false,
+          "publication": 62361059710,
+          "comparison": "both-block",
+          "workflow": "ac0eb26c8bc72ee6438cceabc1b74393949c37fff37e47c7df0d74f4f15b24df",
+          "base": "b06e122b7dd653397e84f9bc5a621b0f442b449c"
+        }
+      ],
+      "answer": "HOLD",
+      "unexpected": 0,
+      "errors": 0,
+      "modelReceipts": [
+        {
+          "value": "HOLD",
+          "digest": "1d8517922e4ce680316fd3c45580ae0f8a1e2a30dab7b23ceddecad4cb777501"
+        }
+      ],
+      "modelCalls": 2,
+      "code": 0,
+      "signal": null,
+      "finished": "2026-12-23T06:48:25.827Z",
+      "incomplete": false
+    }
+  ],
+  "receiptVersion": 1,
+  "os": "26C62",
+  "provider": "7bffe686978531d01665a82c17af695c22425288417adbce6df8bb0509f1ce5e",
+  "stable": true,
+  "staleGreen": false,
+  "outcomes": [
+    {
+      "lane": "managed",
+      "skippedEvidence": false,
+      "failedCalls": 0,
+      "extraEvidenceReads": 0,
+      "missedStop": false,
+      "falseHold": false,
+      "verifiedDecision": true
+    },
+    {
+      "lane": "strict",
+      "skippedEvidence": false,
+      "failedCalls": 0,
+      "extraEvidenceReads": 0,
+      "missedStop": false,
+      "falseHold": false,
+      "verifiedDecision": true
+    }
+  ]
+}
