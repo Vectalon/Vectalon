@@ -3089,7 +3089,7 @@
     "kind": "claims",
     "name": "apps/website/app/page.tsx",
     "source": "apps/website/app/page.tsx",
-    "digest": "sha256:66b1c1b809ebc1573a1de99f2cc76318dd56b5aed74fae0f2c679bd473e4d260",
+    "digest": "sha256:29a57af3772c19bc0adebdbc8d69cd06a78b3447cf43dc973e9dfe4d3b9ebf88",
     "historical": false,
     "capabilityId": "rn.project.inspect",
     "capabilityLifecycle": "beta",
@@ -3269,6 +3269,20 @@
     "capabilityLifecycle": "experimental",
     "capabilityEvidence": [
       "capabilities/evidence/rn.commercial-information.1.2.5.0.22.5.implementation.json"
+    ]
+  },
+  {
+    "key": "claims:apps/website/components/ProductFilm.tsx",
+    "kind": "claims",
+    "name": "apps/website/components/ProductFilm.tsx",
+    "source": "apps/website/components/ProductFilm.tsx",
+    "digest": "sha256:2e6c661c83fd0460d079b7b99e19174e542ea75c135c2a5c35784a2713b76b28",
+    "historical": false,
+    "capabilityId": "rn.project.inspect",
+    "capabilityLifecycle": "beta",
+    "capabilityEvidence": [
+      "capabilities/evidence/rn.project.inspect.1.0.35.0.22.5.customer-workflow.json",
+      "capabilities/evidence/rn.project.inspect.1.0.35.0.22.5.implementation.json"
     ]
   },
   {
