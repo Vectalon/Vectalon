@@ -2970,7 +2970,7 @@
     "kind": "claims",
     "name": "apps/website/app/benchmarks/page.tsx",
     "source": "apps/website/app/benchmarks/page.tsx",
-    "digest": "sha256:39356d44e49c653012ef96b6d5c4acb4c32b02b4393cbda83f398721f18f16e4",
+    "digest": "sha256:ea93f4c96a80d62cbfff836a6a211512d3424774619430c907174cb56e13540d",
     "historical": false,
     "capabilityId": "rn.evaluation",
     "capabilityLifecycle": "experimental",
@@ -3164,6 +3164,19 @@
     ]
   },
   {
+    "key": "claims:apps/website/components/CodingResults.tsx",
+    "kind": "claims",
+    "name": "apps/website/components/CodingResults.tsx",
+    "source": "apps/website/components/CodingResults.tsx",
+    "digest": "sha256:c664dc3eb7ef1afe56caed947643196a248b995768acf5e29d827dac0eb07202",
+    "historical": false,
+    "capabilityId": "rn.evaluation",
+    "capabilityLifecycle": "experimental",
+    "capabilityEvidence": [
+      "capabilities/evidence/rn.evaluation.1.0.46.0.22.5.implementation.json"
+    ]
+  },
+  {
     "key": "claims:apps/website/components/DemoPlayer.tsx",
     "kind": "claims",
     "name": "apps/website/components/DemoPlayer.tsx",
@@ -3181,7 +3194,7 @@
     "kind": "claims",
     "name": "apps/website/components/EvidenceLog.tsx",
     "source": "apps/website/components/EvidenceLog.tsx",
-    "digest": "sha256:e6ab9c4553cd2cba2ed2cce056cec1bd46a508b6d35d88c849c55ce7ae39be15",
+    "digest": "sha256:69e413b04bb037a90da1a17643eadc52b0a7a49045981c7fadc761fbc98e29d4",
     "historical": false,
     "capabilityId": "rn.evaluation",
     "capabilityLifecycle": "experimental",

@@ -43,7 +43,7 @@ export function EvidenceLog(){
   const source=repo+'/blob/main/tools/mcp/eval/results/'+filename
   return <section className="logbook" id="logs" aria-labelledby="log-title">
     <h1 id="log-title">Inspect the handoff logs</h1>
-    <p>Compare the agent’s answer with the tool it actually called. These are recorded tests from 25–26 December 2026. Each timestamp is in UTC.</p>
+    <p>Compare the agent’s answer with the tool it actually called. These are recorded tests from 25–26 December 2026. Each timestamp is in UTC. <a href="#coding">See the coding tasks ↓</a></p>
     <div className="log-sheet">
       <div className="log-toolbar">
         <label>Recording
@@ -87,7 +87,7 @@ export function EvidenceLog(){
     </div>
     <p className="log-notes">“Matched” requires one expected call and the matching answer. A denied handoff can pass this test. Logs omit prompts, credentials and raw payloads. <a href={repo+'/blob/main/tools/mcp/eval/enforcement.mjs'}>Read the observer</a> or <a href={repo+'/actions/runs/51744646865'}>check the refresh run</a>.</p>
     <nav className="quicklinks" aria-label="Evidence sections">
-      <a href="#enforcement">Access tests</a><a href="#discovery">Missed reads</a><a href="#selected-job">Simulated CI</a><a href="#projects">Two projects</a>
+      <a href="#coding">Coding tasks</a><a href="#enforcement">Access tests</a><a href="#discovery">Missed reads</a><a href="#selected-job">Simulated CI</a><a href="#projects">Two projects</a>
     </nav>
   </section>
 }

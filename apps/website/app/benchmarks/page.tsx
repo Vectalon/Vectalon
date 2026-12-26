@@ -1,3 +1,4 @@
+import { CodingResults } from "../../components/CodingResults"
 import { EvidenceLog } from "../../components/EvidenceLog"
 import Link from 'next/link'
 
@@ -7,6 +8,7 @@ export default function Verification() {
   return (
     <>
     <EvidenceLog />
+    <CodingResults />
     <article className="guide mx-auto max-w-3xl px-5 py-16">
       <h2>What we’ve verified</h2>
       <p>Can a coding agent skip the approval gate by asking for the last step directly? We tried that on a live pull request with three clients. We also tested what happens when GitHub is <a href="#projects">slow to update</a> and kept the <a href="#opencode-original">four earlier missed stops</a> in the record.</p>

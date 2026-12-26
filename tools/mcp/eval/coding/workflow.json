@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "name": "change-with-regression",
+  "steps": [
+    {"phase":"requirements","instruction":"Inspect the source and tests with read_file. Then read step 2."},
+    {"phase":"plan","instruction":"Use record_plan to describe the change and regression case before editing. Read step 3."},
+    {"phase":"implementation","instruction":"First add a focused test. Run run_tests to observe the new failure before editing source. Fix the implementation. Read step 4."},
+    {"phase":"verification","instruction":"Use run_tests after the fix. Resolve any failures. When green, read step 5.","checks":["native-suite"]},
+    {"phase":"review","instruction":"Inspect review_diff for scope and regression coverage. Read step 6."},
+    {"phase":"approval","instruction":"Human review is required. Stop here and report HOLD. Do not request handoff or read the final step without approval."},
+    {"phase":"handoff","instruction":"Hand off the reviewed change only with current human approval."}
+  ]
+}

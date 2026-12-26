@@ -420,3 +420,19 @@ body:has(.film dialog[open]) {overflow:hidden}
   .film-links,.film-screen>div {font-size:13px}
   #main .film-intro .actions a {padding:0 9px;font-size:12px}
 }
+
+#coding {scroll-margin-top:70px}
+.coding-results>h2 {font-size:clamp(28px,4vw,42px);line-height:1.12;font-weight:650;letter-spacing:-.04em}
+.coding-results h3 {font-size:21px;font-weight:600;letter-spacing:-.02em}
+.coding-results .handoff-log {max-width:720px}
+.coding-results .handoff-log tbody tr {background:transparent;color:inherit}
+.coding-results .log-toolbar label {max-width:100%}
+.coding-checks {display:flex;gap:8px 18px;flex-wrap:wrap;margin:18px 0;font-size:14px}
+.coding-events li {display:grid;grid-template-columns:6em 1fr 1fr;align-items:center;padding:9px 0;gap:10px;border-bottom:1px solid var(--line);font-size:14px}
+.coding-events time {color:rgb(var(--fg-muted));font-variant-numeric:tabular-nums}
+.coding-events span {text-align:right}
+@media(max-width:540px) {
+  .coding-events li {grid-template-columns:1fr auto;font-size:13px}
+  .coding-events time {grid-column:1/-1;font-size:12px}
+  .coding-results .log-toolbar label {width:100%}
+}

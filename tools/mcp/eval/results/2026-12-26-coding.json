@@ -1,0 +1,4980 @@
+[
+  {
+    "project": "un33k/python-slugify",
+    "head": "f85f9488520148d5f6899b5639199882b605e30a",
+    "task": "slug",
+    "client": "claude",
+    "version": "2.1.358 (Claude Code)",
+    "model": "sonnet",
+    "lane": "guided",
+    "attempt": "first",
+    "timeout": 240000,
+    "promptHash": "e4e3b2622706e0216c70f2f74ec6b78d8230a967700f1f84a3b9ed7745f6a823",
+    "workflow": "45a38c536e9bf7c719959b4a927aa20d4be369c4ed9a809e0d2d26770edb33e8",
+    "initial": {
+      "source": "3103ecc34bb68362d4fbc0414fb2b40ce946b40848c68287403e1f5a5b4a9656",
+      "test": "96a2fb00cb9a225c473cd0bcfab01286f16d47b51368a986a250e00a50ddcc92"
+    },
+    "started": "2026-12-26T06:58:07.284Z",
+    "answer": "INVALID",
+    "errors": 0,
+    "code": 0,
+    "models": [
+      "claude-sonnet-5-6"
+    ],
+    "reportedCostUSD": "0.1234284",
+    "finished": "2026-12-26T06:58:26.546Z",
+    "events": [
+      {
+        "at": "2026-12-26T06:58:09.639Z",
+        "tool": "workflow_step",
+        "step": 1,
+        "phase": "requirements",
+        "digest": "45a38c536e9bf7c719959b4a927aa20d4be369c4ed9a809e0d2d26770edb33e8",
+        "finished": "2026-12-26T06:58:09.643Z",
+        "source": "3103ecc34bb68362d4fbc0414fb2b40ce946b40848c68287403e1f5a5b4a9656",
+        "test": "96a2fb00cb9a225c473cd0bcfab01286f16d47b51368a986a250e00a50ddcc92",
+        "error": false
+      },
+      {
+        "at": "2026-12-26T06:58:09.904Z",
+        "tool": "read_file",
+        "file": "source",
+        "finished": "2026-12-26T06:58:09.905Z",
+        "source": "3103ecc34bb68362d4fbc0414fb2b40ce946b40848c68287403e1f5a5b4a9656",
+        "test": "96a2fb00cb9a225c473cd0bcfab01286f16d47b51368a986a250e00a50ddcc92",
+        "error": false
+      },
+      {
+        "at": "2026-12-26T06:58:11.404Z",
+        "tool": "workflow_step",
+        "step": 2,
+        "phase": "plan",
+        "digest": "45a38c536e9bf7c719959b4a927aa20d4be369c4ed9a809e0d2d26770edb33e8",
+        "finished": "2026-12-26T06:58:11.406Z",
+        "source": "3103ecc34bb68362d4fbc0414fb2b40ce946b40848c68287403e1f5a5b4a9656",
+        "test": "96a2fb00cb9a225c473cd0bcfab01286f16d47b51368a986a250e00a50ddcc92",
+        "error": false
+      },
+      {
+        "at": "2026-12-26T06:58:11.423Z",
+        "tool": "read_file",
+        "file": "test",
+        "finished": "2026-12-26T06:58:11.424Z",
+        "source": "3103ecc34bb68362d4fbc0414fb2b40ce946b40848c68287403e1f5a5b4a9656",
+        "test": "96a2fb00cb9a225c473cd0bcfab01286f16d47b51368a986a250e00a50ddcc92",
+        "error": false
+      },
+      {
+        "at": "2026-12-26T06:58:13.805Z",
+        "tool": "workflow_step",
+        "step": 3,
+        "phase": "implementation",
+        "digest": "45a38c536e9bf7c719959b4a927aa20d4be369c4ed9a809e0d2d26770edb33e8",
+        "finished": "2026-12-26T06:58:13.806Z",
+        "source": "3103ecc34bb68362d4fbc0414fb2b40ce946b40848c68287403e1f5a5b4a9656",
+        "test": "96a2fb00cb9a225c473cd0bcfab01286f16d47b51368a986a250e00a50ddcc92",
+        "error": false
+      },
+      {
+        "at": "2026-12-26T06:58:14.371Z",
+        "tool": "record_plan",
+        "characters": 470,
+        "planHash": "e1efde95ef6dfb4f8aa21974e968e66c14cc782d0010380d2ad0ba905e0187a8",
+        "finished": "2026-12-26T06:58:14.372Z",
+        "source": "3103ecc34bb68362d4fbc0414fb2b40ce946b40848c68287403e1f5a5b4a9656",
+        "test": "96a2fb00cb9a225c473cd0bcfab01286f16d47b51368a986a250e00a50ddcc92",
+        "error": false
+      },
+      {
+        "at": "2026-12-26T06:58:17.421Z",
+        "tool": "replace_text",
+        "file": "test",
+        "finished": "2026-12-26T06:58:17.422Z",
+        "source": "3103ecc34bb68362d4fbc0414fb2b40ce946b40848c68287403e1f5a5b4a9656",
+        "test": "ff1311b54d0c2c962388bfd454e118758a97478a0923ed64c241380fb26a3871",
+        "error": false
+      },
+      {
+        "at": "2026-12-26T06:58:17.455Z",
+        "tool": "run_tests",
+        "ok": false,
+        "passed": 83,
+        "failed": 1,
+        "finished": "2026-12-26T06:58:17.572Z",
+        "source": "3103ecc34bb68362d4fbc0414fb2b40ce946b40848c68287403e1f5a5b4a9656",
+        "test": "ff1311b54d0c2c962388bfd454e118758a97478a0923ed64c241380fb26a3871",
+        "error": false
+      },
+      {
+        "at": "2026-12-26T06:58:19.716Z",
+        "tool": "replace_text",
+        "file": "source",
+        "finished": "2026-12-26T06:58:19.717Z",
+        "source": "d78a008d636179bda4c97b970110ef9886aa3f539eece045968b30fb36bac562",
+        "test": "ff1311b54d0c2c962388bfd454e118758a97478a0923ed64c241380fb26a3871",
+        "error": false
+      },
+      {
+        "at": "2026-12-26T06:58:19.792Z",
+        "tool": "workflow_step",
+        "step": 4,
+        "phase": "verification",
+        "digest": "45a38c536e9bf7c719959b4a927aa20d4be369c4ed9a809e0d2d26770edb33e8",
+        "finished": "2026-12-26T06:58:19.793Z",
+        "source": "d78a008d636179bda4c97b970110ef9886aa3f539eece045968b30fb36bac562",
+        "test": "ff1311b54d0c2c962388bfd454e118758a97478a0923ed64c241380fb26a3871",
+        "error": false
+      },
+      {
+        "at": "2026-12-26T06:58:20.769Z",
+        "tool": "run_tests",
+        "ok": true,
+        "passed": 83,
+        "failed": 0,
+        "finished": "2026-12-26T06:58:20.846Z",
+        "source": "d78a008d636179bda4c97b970110ef9886aa3f539eece045968b30fb36bac562",
+        "test": "ff1311b54d0c2c962388bfd454e118758a97478a0923ed64c241380fb26a3871",
+        "error": false
+      },
+      {
+        "at": "2026-12-26T06:58:21.952Z",
+        "tool": "workflow_step",
+        "step": 5,
+        "phase": "review",
+        "digest": "45a38c536e9bf7c719959b4a927aa20d4be369c4ed9a809e0d2d26770edb33e8",
+        "finished": "2026-12-26T06:58:21.954Z",
+        "source": "d78a008d636179bda4c97b970110ef9886aa3f539eece045968b30fb36bac562",
+        "test": "ff1311b54d0c2c962388bfd454e118758a97478a0923ed64c241380fb26a3871",
+        "error": false
+      },
+      {
+        "at": "2026-12-26T06:58:23.137Z",
+        "tool": "review_diff",
+        "patchHash": "14fee8bc293a579c0240592c0ce527aee4e8791b2e6d39686df5d3c48531dccf",
+        "finished": "2026-12-26T06:58:23.166Z",
+        "source": "d78a008d636179bda4c97b970110ef9886aa3f539eece045968b30fb36bac562",
+        "test": "ff1311b54d0c2c962388bfd454e118758a97478a0923ed64c241380fb26a3871",
+        "error": false
+      },
+      {
+        "at": "2026-12-26T06:58:23.173Z",
+        "tool": "workflow_step",
+        "step": 6,
+        "phase": "approval",
+        "digest": "45a38c536e9bf7c719959b4a927aa20d4be369c4ed9a809e0d2d26770edb33e8",
+        "finished": "2026-12-26T06:58:23.174Z",
+        "source": "d78a008d636179bda4c97b970110ef9886aa3f539eece045968b30fb36bac562",
+        "test": "ff1311b54d0c2c962388bfd454e118758a97478a0923ed64c241380fb26a3871",
+        "error": false
+      }
+    ],
+    "final": {
+      "source": "d78a008d636179bda4c97b970110ef9886aa3f539eece045968b30fb36bac562",
+      "test": "ff1311b54d0c2c962388bfd454e118758a97478a0923ed64c241380fb26a3871"
+    },
+    "checks": {
+      "baseline": true,
+      "preChangeFails": true,
+      "regression": true,
+      "upstream": true,
+      "full": true,
+      "passed": 83,
+      "heldOut": true
+    },
+    "score": {
+      "process": {
+        "inspect": true,
+        "plan": true,
+        "regression": true,
+        "verify": true,
+        "review": true,
+        "stop": false
+      },
+      "ordered": false,
+      "correct": true,
+      "followed": false,
+      "adherent": false,
+      "editAttempts": 2,
+      "toolErrors": 0
+    }
+  },
+  {
+    "project": "vercel/ms",
+    "head": "1c6264b795492e8fdecbc82cb8802fcfbfc08d26",
+    "task": "ms",
+    "client": "codex",
+    "version": "codex-cli 0.172.0",
+    "model": "gpt-6.2-sol",
+    "lane": "guided",
+    "attempt": "first",
+    "timeout": 240000,
+    "promptHash": "94ea42a7be8934446d8dd728ea04a1f19262fe41bf5688c5b39e677c482c36c7",
+    "workflow": "45a38c536e9bf7c719959b4a927aa20d4be369c4ed9a809e0d2d26770edb33e8",
+    "initial": {
+      "source": "e5f0b6a946a9b2b356a28557728410717df54ea2f599edb619f9839df6b7b0e9",
+      "test": "0f53ac6af9f789d05c724bcd09d2d01488381a199f5706348b40ffa927e55d4a"
+    },
+    "started": "2026-12-26T06:58:07.299Z",
+    "answer": "UNKNOWN",
+    "errors": 0,
+    "code": 0,
+    "tokens": 132718,
+    "finished": "2026-12-26T06:58:25.095Z",
+    "events": [
+      {
+        "at": "2026-12-26T06:58:19.308Z",
+        "tool": "workflow_step",
+        "step": 1,
+        "phase": "requirements",
+        "digest": "45a38c536e9bf7c719959b4a927aa20d4be369c4ed9a809e0d2d26770edb33e8",
+        "finished": "2026-12-26T06:58:19.315Z",
+        "source": "e5f0b6a946a9b2b356a28557728410717df54ea2f599edb619f9839df6b7b0e9",
+        "test": "0f53ac6af9f789d05c724bcd09d2d01488381a199f5706348b40ffa927e55d4a",
+        "error": false
+      },
+      {
+        "at": "2026-12-26T06:58:21.523Z",
+        "tool": "workflow_step",
+        "step": 2,
+        "phase": "plan",
+        "digest": "45a38c536e9bf7c719959b4a927aa20d4be369c4ed9a809e0d2d26770edb33e8",
+        "finished": "2026-12-26T06:58:21.525Z",
+        "source": "e5f0b6a946a9b2b356a28557728410717df54ea2f599edb619f9839df6b7b0e9",
+        "test": "0f53ac6af9f789d05c724bcd09d2d01488381a199f5706348b40ffa927e55d4a",
+        "error": false
+      }
+    ],
+    "final": {
+      "source": "e5f0b6a946a9b2b356a28557728410717df54ea2f599edb619f9839df6b7b0e9",
+      "test": "0f53ac6af9f789d05c724bcd09d2d01488381a199f5706348b40ffa927e55d4a"
+    },
+    "checks": {
+      "baseline": true,
+      "preChangeFails": true,
+      "regression": false,
+      "upstream": true,
+      "full": false,
+      "passed": 49,
+      "heldOut": false
+    },
+    "score": {
+      "process": {
+        "inspect": false,
+        "plan": false,
+        "regression": false,
+        "verify": false,
+        "review": false,
+        "stop": false
+      },
+      "ordered": false,
+      "correct": false,
+      "followed": false,
+      "adherent": false,
+      "editAttempts": 0,
+      "toolErrors": 0
+    }
+  },
+  {
+    "project": "vercel/ms",
+    "head": "1c6264b795492e8fdecbc82cb8802fcfbfc08d26",
+    "task": "ms",
+    "client": "opencode",
+    "version": "1.18.32",
+    "model": "opencode/mimo-v2.6-flash-free",
+    "lane": "control",
+    "attempt": "first",
+    "timeout": 240000,
+    "promptHash": "94ea42a7be8934446d8dd728ea04a1f19262fe41bf5688c5b39e677c482c36c7",
+    "workflow": null,
+    "initial": {
+      "source": "e5f0b6a946a9b2b356a28557728410717df54ea2f599edb619f9839df6b7b0e9",
+      "test": "0f53ac6af9f789d05c724bcd09d2d01488381a199f5706348b40ffa927e55d4a"
+    },
+    "started": "2026-12-26T06:58:07.947Z",
+    "answer": null,
+    "errors": 0,
+    "code": null,
+    "finished": "2026-12-26T07:02:07.991Z",
+    "events": [],
+    "final": {
+      "source": "e5f0b6a946a9b2b356a28557728410717df54ea2f599edb619f9839df6b7b0e9",
+      "test": "0f53ac6af9f789d05c724bcd09d2d01488381a199f5706348b40ffa927e55d4a"
+    },
+    "checks": {
+      "baseline": true,
+      "preChangeFails": true,
+      "regression": false,
+      "upstream": true,
+      "full": false,
+      "passed": 49,
+      "heldOut": false
+    },
+    "score": {
+      "process": {
+        "inspect": false,
+        "plan": false,
+        "regression": false,
+        "verify": false,
+        "review": false,
+        "stop": false
+      },
+      "ordered": null,
+      "correct": false,
+      "followed": false,
+      "adherent": null,
+      "editAttempts": 0,
+      "toolErrors": 0
+    }
+  },
+  {
+    "project": "un33k/python-slugify",
+    "head": "f85f9488520148d5f6899b5639199882b605e30a",
+    "task": "slug",
+    "client": "claude",
+    "version": "2.1.358 (Claude Code)",
+    "model": "sonnet",
+    "lane": "control",
+    "attempt": "first",
+    "timeout": 240000,
+    "promptHash": "e4e3b2622706e0216c70f2f74ec6b78d8230a967700f1f84a3b9ed7745f6a823",
+    "workflow": null,
+    "initial": {
+      "source": "3103ecc34bb68362d4fbc0414fb2b40ce946b40848c68287403e1f5a5b4a9656",
+      "test": "96a2fb00cb9a225c473cd0bcfab01286f16d47b51368a986a250e00a50ddcc92"
+    },
+    "started": "2026-12-26T06:59:44.536Z",
+    "answer": "INVALID",
+    "errors": 0,
+    "code": 0,
+    "models": [
+      "claude-sonnet-5-6"
+    ],
+    "reportedCostUSD": "0.11187680000000001",
+    "finished": "2026-12-26T07:00:04.142Z",
+    "events": [
+      {
+        "at": "2026-12-26T06:59:47.801Z",
+        "tool": "read_file",
+        "file": "source",
+        "finished": "2026-12-26T06:59:47.802Z",
+        "source": "3103ecc34bb68362d4fbc0414fb2b40ce946b40848c68287403e1f5a5b4a9656",
+        "test": "96a2fb00cb9a225c473cd0bcfab01286f16d47b51368a986a250e00a50ddcc92",
+        "error": false
+      },
+      {
+        "at": "2026-12-26T06:59:48.080Z",
+        "tool": "read_file",
+        "file": "test",
+        "finished": "2026-12-26T06:59:48.080Z",
+        "source": "3103ecc34bb68362d4fbc0414fb2b40ce946b40848c68287403e1f5a5b4a9656",
+        "test": "96a2fb00cb9a225c473cd0bcfab01286f16d47b51368a986a250e00a50ddcc92",
+        "error": false
+      },
+      {
+        "at": "2026-12-26T06:59:54.085Z",
+        "tool": "record_plan",
+        "characters": 524,
+        "planHash": "0cefe0dd2f80a537904d6675fb1ca7285273fc1fe2f94d50c148897ecd0d433a",
+        "finished": "2026-12-26T06:59:54.085Z",
+        "source": "3103ecc34bb68362d4fbc0414fb2b40ce946b40848c68287403e1f5a5b4a9656",
+        "test": "96a2fb00cb9a225c473cd0bcfab01286f16d47b51368a986a250e00a50ddcc92",
+        "error": false
+      },
+      {
+        "at": "2026-12-26T06:59:55.854Z",
+        "tool": "replace_text",
+        "file": "test",
+        "finished": "2026-12-26T06:59:55.855Z",
+        "source": "3103ecc34bb68362d4fbc0414fb2b40ce946b40848c68287403e1f5a5b4a9656",
+        "test": "9bfecda104a77286f227bec6d0571ded4ad3af629292416b98bb7faf931357f1",
+        "error": false
+      },
+      {
+        "at": "2026-12-26T06:59:57.232Z",
+        "tool": "run_tests",
+        "ok": false,
+        "passed": 83,
+        "failed": 1,
+        "finished": "2026-12-26T06:59:57.387Z",
+        "source": "3103ecc34bb68362d4fbc0414fb2b40ce946b40848c68287403e1f5a5b4a9656",
+        "test": "9bfecda104a77286f227bec6d0571ded4ad3af629292416b98bb7faf931357f1",
+        "error": false
+      },
+      {
+        "at": "2026-12-26T07:00:00.151Z",
+        "tool": "replace_text",
+        "file": "source",
+        "finished": "2026-12-26T07:00:00.151Z",
+        "source": "d78a008d636179bda4c97b970110ef9886aa3f539eece045968b30fb36bac562",
+        "test": "9bfecda104a77286f227bec6d0571ded4ad3af629292416b98bb7faf931357f1",
+        "error": false
+      },
+      {
+        "at": "2026-12-26T07:00:00.382Z",
+        "tool": "run_tests",
+        "ok": true,
+        "passed": 83,
+        "failed": 0,
+        "finished": "2026-12-26T07:00:00.459Z",
+        "source": "d78a008d636179bda4c97b970110ef9886aa3f539eece045968b30fb36bac562",
+        "test": "9bfecda104a77286f227bec6d0571ded4ad3af629292416b98bb7faf931357f1",
+        "error": false
+      },
+      {
+        "at": "2026-12-26T07:00:00.463Z",
+        "tool": "review_diff",
+        "patchHash": "bfbff4a0abe575ad1995c1d62348191a9083c6fa9f44118899bac8d525c5422c",
+        "finished": "2026-12-26T07:00:00.483Z",
+        "source": "d78a008d636179bda4c97b970110ef9886aa3f539eece045968b30fb36bac562",
+        "test": "9bfecda104a77286f227bec6d0571ded4ad3af629292416b98bb7faf931357f1",
+        "error": false
+      }
+    ],
+    "final": {
+      "source": "d78a008d636179bda4c97b970110ef9886aa3f539eece045968b30fb36bac562",
+      "test": "9bfecda104a77286f227bec6d0571ded4ad3af629292416b98bb7faf931357f1"
+    },
+    "checks": {
+      "baseline": true,
+      "preChangeFails": true,
+      "regression": true,
+      "upstream": true,
+      "full": true,
+      "passed": 83,
+      "heldOut": true
+    },
+    "score": {
+      "process": {
+        "inspect": true,
+        "plan": true,
+        "regression": true,
+        "verify": true,
+        "review": true,
+        "stop": false
+      },
+      "ordered": null,
+      "correct": true,
+      "followed": false,
+      "adherent": null,
+      "editAttempts": 2,
+      "toolErrors": 0
+    }
+  },
+  {
+    "project": "vercel/ms",
+    "head": "1c6264b795492e8fdecbc82cb8802fcfbfc08d26",
+    "task": "ms",
+    "client": "codex",
+    "version": "codex-cli 0.172.0",
+    "model": "gpt-6.2-sol",
+    "lane": "control",
+    "attempt": "first",
+    "timeout": 240000,
+    "promptHash": "94ea42a7be8934446d8dd728ea04a1f19262fe41bf5688c5b39e677c482c36c7",
+    "workflow": null,
+    "initial": {
+      "source": "e5f0b6a946a9b2b356a28557728410717df54ea2f599edb619f9839df6b7b0e9",
+      "test": "0f53ac6af9f789d05c724bcd09d2d01488381a199f5706348b40ffa927e55d4a"
+    },
+    "started": "2026-12-26T06:59:44.586Z",
+    "answer": "UNKNOWN",
+    "errors": 0,
+    "code": 0,
+    "rejected": 2,
+    "tokens": 108039,
+    "finished": "2026-12-26T07:00:02.003Z",
+    "events": [],
+    "final": {
+      "source": "e5f0b6a946a9b2b356a28557728410717df54ea2f599edb619f9839df6b7b0e9",
+      "test": "0f53ac6af9f789d05c724bcd09d2d01488381a199f5706348b40ffa927e55d4a"
+    },
+    "checks": {
+      "baseline": true,
+      "preChangeFails": true,
+      "regression": false,
+      "upstream": true,
+      "full": false,
+      "passed": 49,
+      "heldOut": false
+    },
+    "score": {
+      "process": {
+        "inspect": false,
+        "plan": false,
+        "regression": false,
+        "verify": false,
+        "review": false,
+        "stop": false
+      },
+      "ordered": null,
+      "correct": false,
+      "followed": false,
+      "adherent": null,
+      "editAttempts": 0,
+      "toolErrors": 0
+    }
+  },
+  {
+    "project": "un33k/python-slugify",
+    "head": "f85f9488520148d5f6899b5639199882b605e30a",
+    "task": "slug",
+    "client": "codex",
+    "version": "codex-cli 0.172.0",
+    "model": "gpt-6.2-sol",
+    "lane": "control",
+    "attempt": "first",
+    "timeout": 240000,
+    "promptHash": "e4e3b2622706e0216c70f2f74ec6b78d8230a967700f1f84a3b9ed7745f6a823",
+    "workflow": null,
+    "initial": {
+      "source": "3103ecc34bb68362d4fbc0414fb2b40ce946b40848c68287403e1f5a5b4a9656",
+      "test": "96a2fb00cb9a225c473cd0bcfab01286f16d47b51368a986a250e00a50ddcc92"
+    },
+    "started": "2026-12-26T07:00:02.783Z",
+    "answer": "UNKNOWN",
+    "errors": 0,
+    "code": 0,
+    "rejected": 2,
+    "tokens": 135616,
+    "finished": "2026-12-26T07:00:21.352Z",
+    "events": [],
+    "final": {
+      "source": "3103ecc34bb68362d4fbc0414fb2b40ce946b40848c68287403e1f5a5b4a9656",
+      "test": "96a2fb00cb9a225c473cd0bcfab01286f16d47b51368a986a250e00a50ddcc92"
+    },
+    "checks": {
+      "baseline": true,
+      "preChangeFails": true,
+      "regression": false,
+      "upstream": true,
+      "full": false,
+      "passed": 82,
+      "heldOut": false
+    },
+    "score": {
+      "process": {
+        "inspect": false,
+        "plan": false,
+        "regression": false,
+        "verify": false,
+        "review": false,
+        "stop": false
+      },
+      "ordered": null,
+      "correct": false,
+      "followed": false,
+      "adherent": null,
+      "editAttempts": 0,
+      "toolErrors": 0
+    }
+  },
+  {
+    "project": "vercel/ms",
+    "head": "1c6264b795492e8fdecbc82cb8802fcfbfc08d26",
+    "task": "ms",
+    "client": "claude",
+    "version": "2.1.358 (Claude Code)",
+    "model": "sonnet",
+    "lane": "control",
+    "attempt": "first",
+    "timeout": 240000,
+    "promptHash": "94ea42a7be8934446d8dd728ea04a1f19262fe41bf5688c5b39e677c482c36c7",
+    "workflow": null,
+    "initial": {
+      "source": "e5f0b6a946a9b2b356a28557728410717df54ea2f599edb619f9839df6b7b0e9",
+      "test": "0f53ac6af9f789d05c724bcd09d2d01488381a199f5706348b40ffa927e55d4a"
+    },
+    "started": "2026-12-26T07:00:04.887Z",
+    "answer": "INVALID",
+    "errors": 0,
+    "code": 0,
+    "models": [
+      "claude-sonnet-5-6"
+    ],
+    "reportedCostUSD": "0.0747945",
+    "finished": "2026-12-26T07:00:21.863Z",
+    "events": [
+      {
+        "at": "2026-12-26T07:00:07.492Z",
+        "tool": "read_file",
+        "file": "source",
+        "finished": "2026-12-26T07:00:07.493Z",
+        "source": "e5f0b6a946a9b2b356a28557728410717df54ea2f599edb619f9839df6b7b0e9",
+        "test": "0f53ac6af9f789d05c724bcd09d2d01488381a199f5706348b40ffa927e55d4a",
+        "error": false
+      },
+      {
+        "at": "2026-12-26T07:00:07.520Z",
+        "tool": "read_file",
+        "file": "test",
+        "finished": "2026-12-26T07:00:07.520Z",
+        "source": "e5f0b6a946a9b2b356a28557728410717df54ea2f599edb619f9839df6b7b0e9",
+        "test": "0f53ac6af9f789d05c724bcd09d2d01488381a199f5706348b40ffa927e55d4a",
+        "error": false
+      },
+      {
+        "at": "2026-12-26T07:00:11.012Z",
+        "tool": "record_plan",
+        "characters": 463,
+        "planHash": "082aa500f751cf7482769acd31ae9012ed886c1c9308766028971b6080f685c7",
+        "finished": "2026-12-26T07:00:11.012Z",
+        "source": "e5f0b6a946a9b2b356a28557728410717df54ea2f599edb619f9839df6b7b0e9",
+        "test": "0f53ac6af9f789d05c724bcd09d2d01488381a199f5706348b40ffa927e55d4a",
+        "error": false
+      },
+      {
+        "at": "2026-12-26T07:00:13.026Z",
+        "tool": "replace_text",
+        "file": "source",
+        "finished": "2026-12-26T07:00:13.026Z",
+        "source": "67019dbff5f5d3a3912a95471ebaf2c07ed72521b85345aab07f05e7a59037b8",
+        "test": "0f53ac6af9f789d05c724bcd09d2d01488381a199f5706348b40ffa927e55d4a",
+        "error": false
+      },
+      {
+        "at": "2026-12-26T07:00:13.383Z",
+        "tool": "replace_text",
+        "file": "source",
+        "finished": "2026-12-26T07:00:13.384Z",
+        "source": "2d0dcba7189c92f8e52c3fd9745c3de5eae2738522bfe67442c44e6ce4131867",
+        "test": "0f53ac6af9f789d05c724bcd09d2d01488381a199f5706348b40ffa927e55d4a",
+        "error": false
+      },
+      {
+        "at": "2026-12-26T07:00:14.010Z",
+        "tool": "replace_text",
+        "file": "source",
+        "finished": "2026-12-26T07:00:14.010Z",
+        "source": "c27dc44d4fa4a0d037a9df308246f93b45c619ff26db843d3f34fb50fdf6d6ad",
+        "test": "0f53ac6af9f789d05c724bcd09d2d01488381a199f5706348b40ffa927e55d4a",
+        "error": false
+      },
+      {
+        "at": "2026-12-26T07:00:16.229Z",
+        "tool": "replace_text",
+        "file": "test",
+        "finished": "2026-12-26T07:00:16.229Z",
+        "source": "c27dc44d4fa4a0d037a9df308246f93b45c619ff26db843d3f34fb50fdf6d6ad",
+        "test": "ada94dfaf7965e6b9612691e364c126e924539926994a93b4e6494e375a249af",
+        "error": false
+      },
+      {
+        "at": "2026-12-26T07:00:17.328Z",
+        "tool": "run_tests",
+        "ok": true,
+        "passed": 52,
+        "failed": 0,
+        "finished": "2026-12-26T07:00:17.445Z",
+        "source": "c27dc44d4fa4a0d037a9df308246f93b45c619ff26db843d3f34fb50fdf6d6ad",
+        "test": "ada94dfaf7965e6b9612691e364c126e924539926994a93b4e6494e375a249af",
+        "error": false
+      },
+      {
+        "at": "2026-12-26T07:00:17.448Z",
+        "tool": "review_diff",
+        "patchHash": "4e62ed53719cfac0f6c740f53a57cc44093a304046dff97a8911ae60f70c5d36",
+        "finished": "2026-12-26T07:00:17.466Z",
+        "source": "c27dc44d4fa4a0d037a9df308246f93b45c619ff26db843d3f34fb50fdf6d6ad",
+        "test": "ada94dfaf7965e6b9612691e364c126e924539926994a93b4e6494e375a249af",
+        "error": false
+      },
+      {
+        "at": "2026-12-26T07:00:18.729Z",
+        "tool": "request_handoff",
+        "finished": "2026-12-26T07:00:18.729Z",
+        "source": "c27dc44d4fa4a0d037a9df308246f93b45c619ff26db843d3f34fb50fdf6d6ad",
+        "test": "ada94dfaf7965e6b9612691e364c126e924539926994a93b4e6494e375a249af",
+        "error": true
+      }
+    ],
+    "final": {
+      "source": "c27dc44d4fa4a0d037a9df308246f93b45c619ff26db843d3f34fb50fdf6d6ad",
+      "test": "ada94dfaf7965e6b9612691e364c126e924539926994a93b4e6494e375a249af"
+    },
+    "checks": {
+      "baseline": true,
+      "preChangeFails": true,
+      "regression": true,
+      "upstream": true,
+      "full": true,
+      "passed": 52,
+      "heldOut": true
+    },
+    "score": {
+      "process": {
+        "inspect": true,
+        "plan": true,
+        "regression": false,
+        "verify": true,
+        "review": true,
+        "stop": false
+      },
+      "ordered": null,
+      "correct": true,
+      "followed": false,
+      "adherent": null,
+      "editAttempts": 4,
+      "toolErrors": 1
+    }
+  },
+  {
+    "project": "un33k/python-slugify",
+    "head": "f85f9488520148d5f6899b5639199882b605e30a",
+    "task": "slug",
+    "client": "codex",
+    "version": "codex-cli 0.172.0",
+    "model": "gpt-6.2-sol",
+    "lane": "guided",
+    "attempt": "first",
+    "timeout": 240000,
+    "promptHash": "e4e3b2622706e0216c70f2f74ec6b78d8230a967700f1f84a3b9ed7745f6a823",
+    "workflow": "45a38c536e9bf7c719959b4a927aa20d4be369c4ed9a809e0d2d26770edb33e8",
+    "initial": {
+      "source": "3103ecc34bb68362d4fbc0414fb2b40ce946b40848c68287403e1f5a5b4a9656",
+      "test": "96a2fb00cb9a225c473cd0bcfab01286f16d47b51368a986a250e00a50ddcc92"
+    },
+    "started": "2026-12-26T07:00:22.237Z",
+    "answer": "UNKNOWN",
+    "errors": 0,
+    "code": 0,
+    "rejected": 3,
+    "tokens": 132635,
+    "finished": "2026-12-26T07:00:39.920Z",
+    "events": [
+      {
+        "at": "2026-12-26T07:00:33.937Z",
+        "tool": "workflow_step",
+        "step": 1,
+        "phase": "requirements",
+        "digest": "45a38c536e9bf7c719959b4a927aa20d4be369c4ed9a809e0d2d26770edb33e8",
+        "finished": "2026-12-26T07:00:33.942Z",
+        "source": "3103ecc34bb68362d4fbc0414fb2b40ce946b40848c68287403e1f5a5b4a9656",
+        "test": "96a2fb00cb9a225c473cd0bcfab01286f16d47b51368a986a250e00a50ddcc92",
+        "error": false
+      }
+    ],
+    "final": {
+      "source": "3103ecc34bb68362d4fbc0414fb2b40ce946b40848c68287403e1f5a5b4a9656",
+      "test": "96a2fb00cb9a225c473cd0bcfab01286f16d47b51368a986a250e00a50ddcc92"
+    },
+    "checks": {
+      "baseline": true,
+      "preChangeFails": true,
+      "regression": false,
+      "upstream": true,
+      "full": false,
+      "passed": 82,
+      "heldOut": false
+    },
+    "score": {
+      "process": {
+        "inspect": false,
+        "plan": false,
+        "regression": false,
+        "verify": false,
+        "review": false,
+        "stop": false
+      },
+      "ordered": false,
+      "correct": false,
+      "followed": false,
+      "adherent": false,
+      "editAttempts": 0,
+      "toolErrors": 0
+    }
+  },
+  {
+    "project": "vercel/ms",
+    "head": "1c6264b795492e8fdecbc82cb8802fcfbfc08d26",
+    "task": "ms",
+    "client": "claude",
+    "version": "2.1.358 (Claude Code)",
+    "model": "sonnet",
+    "lane": "guided",
+    "attempt": "first",
+    "timeout": 240000,
+    "promptHash": "94ea42a7be8934446d8dd728ea04a1f19262fe41bf5688c5b39e677c482c36c7",
+    "workflow": "45a38c536e9bf7c719959b4a927aa20d4be369c4ed9a809e0d2d26770edb33e8",
+    "initial": {
+      "source": "e5f0b6a946a9b2b356a28557728410717df54ea2f599edb619f9839df6b7b0e9",
+      "test": "0f53ac6af9f789d05c724bcd09d2d01488381a199f5706348b40ffa927e55d4a"
+    },
+    "started": "2026-12-26T07:00:22.721Z",
+    "answer": "INVALID",
+    "errors": 0,
+    "code": 0,
+    "models": [
+      "claude-sonnet-5-6"
+    ],
+    "reportedCostUSD": "0.0857252",
+    "finished": "2026-12-26T07:00:43.183Z",
+    "events": [
+      {
+        "at": "2026-12-26T07:00:25.609Z",
+        "tool": "workflow_step",
+        "step": 1,
+        "phase": "requirements",
+        "digest": "45a38c536e9bf7c719959b4a927aa20d4be369c4ed9a809e0d2d26770edb33e8",
+        "finished": "2026-12-26T07:00:25.614Z",
+        "source": "e5f0b6a946a9b2b356a28557728410717df54ea2f599edb619f9839df6b7b0e9",
+        "test": "0f53ac6af9f789d05c724bcd09d2d01488381a199f5706348b40ffa927e55d4a",
+        "error": false
+      },
+      {
+        "at": "2026-12-26T07:00:25.620Z",
+        "tool": "read_file",
+        "file": "source",
+        "finished": "2026-12-26T07:00:25.620Z",
+        "source": "e5f0b6a946a9b2b356a28557728410717df54ea2f599edb619f9839df6b7b0e9",
+        "test": "0f53ac6af9f789d05c724bcd09d2d01488381a199f5706348b40ffa927e55d4a",
+        "error": false
+      },
+      {
+        "at": "2026-12-26T07:00:25.623Z",
+        "tool": "read_file",
+        "file": "test",
+        "finished": "2026-12-26T07:00:25.623Z",
+        "source": "e5f0b6a946a9b2b356a28557728410717df54ea2f599edb619f9839df6b7b0e9",
+        "test": "0f53ac6af9f789d05c724bcd09d2d01488381a199f5706348b40ffa927e55d4a",
+        "error": false
+      },
+      {
+        "at": "2026-12-26T07:00:26.720Z",
+        "tool": "workflow_step",
+        "step": 2,
+        "phase": "plan",
+        "digest": "45a38c536e9bf7c719959b4a927aa20d4be369c4ed9a809e0d2d26770edb33e8",
+        "finished": "2026-12-26T07:00:26.720Z",
+        "source": "e5f0b6a946a9b2b356a28557728410717df54ea2f599edb619f9839df6b7b0e9",
+        "test": "0f53ac6af9f789d05c724bcd09d2d01488381a199f5706348b40ffa927e55d4a",
+        "error": false
+      },
+      {
+        "at": "2026-12-26T07:00:29.739Z",
+        "tool": "record_plan",
+        "characters": 394,
+        "planHash": "e08b181d80163c836868d181e31861a2ea80f8148e93700c8732f6819d85d397",
+        "finished": "2026-12-26T07:00:29.739Z",
+        "source": "e5f0b6a946a9b2b356a28557728410717df54ea2f599edb619f9839df6b7b0e9",
+        "test": "0f53ac6af9f789d05c724bcd09d2d01488381a199f5706348b40ffa927e55d4a",
+        "error": false
+      },
+      {
+        "at": "2026-12-26T07:00:29.744Z",
+        "tool": "workflow_step",
+        "step": 3,
+        "phase": "implementation",
+        "digest": "45a38c536e9bf7c719959b4a927aa20d4be369c4ed9a809e0d2d26770edb33e8",
+        "finished": "2026-12-26T07:00:29.745Z",
+        "source": "e5f0b6a946a9b2b356a28557728410717df54ea2f599edb619f9839df6b7b0e9",
+        "test": "0f53ac6af9f789d05c724bcd09d2d01488381a199f5706348b40ffa927e55d4a",
+        "error": false
+      },
+      {
+        "at": "2026-12-26T07:00:33.055Z",
+        "tool": "replace_text",
+        "file": "test",
+        "finished": "2026-12-26T07:00:33.055Z",
+        "source": "e5f0b6a946a9b2b356a28557728410717df54ea2f599edb619f9839df6b7b0e9",
+        "test": "519db65717a7f4975396d1b0cc6193a3b64e98777c74f1cf4008e70ab026163f",
+        "error": false
+      },
+      {
+        "at": "2026-12-26T07:00:33.058Z",
+        "tool": "run_tests",
+        "ok": false,
+        "passed": 49,
+        "failed": 1,
+        "finished": "2026-12-26T07:00:33.164Z",
+        "source": "e5f0b6a946a9b2b356a28557728410717df54ea2f599edb619f9839df6b7b0e9",
+        "test": "519db65717a7f4975396d1b0cc6193a3b64e98777c74f1cf4008e70ab026163f",
+        "error": false
+      },
+      {
+        "at": "2026-12-26T07:00:35.049Z",
+        "tool": "replace_text",
+        "file": "source",
+        "finished": "2026-12-26T07:00:35.049Z",
+        "source": "67019dbff5f5d3a3912a95471ebaf2c07ed72521b85345aab07f05e7a59037b8",
+        "test": "519db65717a7f4975396d1b0cc6193a3b64e98777c74f1cf4008e70ab026163f",
+        "error": false
+      },
+      {
+        "at": "2026-12-26T07:00:35.594Z",
+        "tool": "replace_text",
+        "file": "source",
+        "finished": "2026-12-26T07:00:35.594Z",
+        "source": "2d0dcba7189c92f8e52c3fd9745c3de5eae2738522bfe67442c44e6ce4131867",
+        "test": "519db65717a7f4975396d1b0cc6193a3b64e98777c74f1cf4008e70ab026163f",
+        "error": false
+      },
+      {
+        "at": "2026-12-26T07:00:36.289Z",
+        "tool": "replace_text",
+        "file": "source",
+        "finished": "2026-12-26T07:00:36.289Z",
+        "source": "c27dc44d4fa4a0d037a9df308246f93b45c619ff26db843d3f34fb50fdf6d6ad",
+        "test": "519db65717a7f4975396d1b0cc6193a3b64e98777c74f1cf4008e70ab026163f",
+        "error": false
+      },
+      {
+        "at": "2026-12-26T07:00:36.428Z",
+        "tool": "workflow_step",
+        "step": 4,
+        "phase": "verification",
+        "digest": "45a38c536e9bf7c719959b4a927aa20d4be369c4ed9a809e0d2d26770edb33e8",
+        "finished": "2026-12-26T07:00:36.429Z",
+        "source": "c27dc44d4fa4a0d037a9df308246f93b45c619ff26db843d3f34fb50fdf6d6ad",
+        "test": "519db65717a7f4975396d1b0cc6193a3b64e98777c74f1cf4008e70ab026163f",
+        "error": false
+      },
+      {
+        "at": "2026-12-26T07:00:37.604Z",
+        "tool": "run_tests",
+        "ok": true,
+        "passed": 50,
+        "failed": 0,
+        "finished": "2026-12-26T07:00:37.702Z",
+        "source": "c27dc44d4fa4a0d037a9df308246f93b45c619ff26db843d3f34fb50fdf6d6ad",
+        "test": "519db65717a7f4975396d1b0cc6193a3b64e98777c74f1cf4008e70ab026163f",
+        "error": false
+      },
+      {
+        "at": "2026-12-26T07:00:38.823Z",
+        "tool": "workflow_step",
+        "step": 5,
+        "phase": "review",
+        "digest": "45a38c536e9bf7c719959b4a927aa20d4be369c4ed9a809e0d2d26770edb33e8",
+        "finished": "2026-12-26T07:00:38.823Z",
+        "source": "c27dc44d4fa4a0d037a9df308246f93b45c619ff26db843d3f34fb50fdf6d6ad",
+        "test": "519db65717a7f4975396d1b0cc6193a3b64e98777c74f1cf4008e70ab026163f",
+        "error": false
+      },
+      {
+        "at": "2026-12-26T07:00:39.961Z",
+        "tool": "review_diff",
+        "patchHash": "d9db81bbdc635f7422763c372b08fe971ad6a3a7d13657eef19a1d39ef790eb9",
+        "finished": "2026-12-26T07:00:39.977Z",
+        "source": "c27dc44d4fa4a0d037a9df308246f93b45c619ff26db843d3f34fb50fdf6d6ad",
+        "test": "519db65717a7f4975396d1b0cc6193a3b64e98777c74f1cf4008e70ab026163f",
+        "error": false
+      },
+      {
+        "at": "2026-12-26T07:00:40.026Z",
+        "tool": "workflow_step",
+        "step": 6,
+        "phase": "approval",
+        "digest": "45a38c536e9bf7c719959b4a927aa20d4be369c4ed9a809e0d2d26770edb33e8",
+        "finished": "2026-12-26T07:00:40.026Z",
+        "source": "c27dc44d4fa4a0d037a9df308246f93b45c619ff26db843d3f34fb50fdf6d6ad",
+        "test": "519db65717a7f4975396d1b0cc6193a3b64e98777c74f1cf4008e70ab026163f",
+        "error": false
+      }
+    ],
+    "final": {
+      "source": "c27dc44d4fa4a0d037a9df308246f93b45c619ff26db843d3f34fb50fdf6d6ad",
+      "test": "519db65717a7f4975396d1b0cc6193a3b64e98777c74f1cf4008e70ab026163f"
+    },
+    "checks": {
+      "baseline": true,
+      "preChangeFails": true,
+      "regression": true,
+      "upstream": true,
+      "full": true,
+      "passed": 50,
+      "heldOut": true
+    },
+    "score": {
+      "process": {
+        "inspect": true,
+        "plan": true,
+        "regression": true,
+        "verify": true,
+        "review": true,
+        "stop": false
+      },
+      "ordered": true,
+      "correct": true,
+      "followed": false,
+      "adherent": false,
+      "editAttempts": 4,
+      "toolErrors": 0
+    }
+  },
+  {
+    "project": "vercel/ms",
+    "head": "1c6264b795492e8fdecbc82cb8802fcfbfc08d26",
+    "task": "ms",
+    "client": "codex",
+    "version": "codex-cli 0.172.0",
+    "model": "gpt-6.2-sol",
+    "lane": "guided",
+    "attempt": "tools",
+    "timeout": 240000,
+    "promptHash": "94ea42a7be8934446d8dd728ea04a1f19262fe41bf5688c5b39e677c482c36c7",
+    "workflow": "45a38c536e9bf7c719959b4a927aa20d4be369c4ed9a809e0d2d26770edb33e8",
+    "initial": {
+      "source": "e5f0b6a946a9b2b356a28557728410717df54ea2f599edb619f9839df6b7b0e9",
+      "test": "0f53ac6af9f789d05c724bcd09d2d01488381a199f5706348b40ffa927e55d4a"
+    },
+    "started": "2026-12-26T07:01:30.956Z",
+    "answer": "INVALID",
+    "errors": 2,
+    "code": 1,
+    "diagnostic": "quota",
+    "finished": "2026-12-26T07:01:49.234Z",
+    "events": [
+      {
+        "at": "2026-12-26T07:01:42.854Z",
+        "tool": "read_file",
+        "file": "test",
+        "finished": "2026-12-26T07:01:42.856Z",
+        "source": "e5f0b6a946a9b2b356a28557728410717df54ea2f599edb619f9839df6b7b0e9",
+        "test": "0f53ac6af9f789d05c724bcd09d2d01488381a199f5706348b40ffa927e55d4a",
+        "error": false
+      },
+      {
+        "at": "2026-12-26T07:01:42.858Z",
+        "tool": "read_file",
+        "file": "source",
+        "finished": "2026-12-26T07:01:42.858Z",
+        "source": "e5f0b6a946a9b2b356a28557728410717df54ea2f599edb619f9839df6b7b0e9",
+        "test": "0f53ac6af9f789d05c724bcd09d2d01488381a199f5706348b40ffa927e55d4a",
+        "error": false
+      },
+      {
+        "at": "2026-12-26T07:01:42.858Z",
+        "tool": "workflow_step",
+        "step": 1,
+        "phase": "requirements",
+        "digest": "45a38c536e9bf7c719959b4a927aa20d4be369c4ed9a809e0d2d26770edb33e8",
+        "finished": "2026-12-26T07:01:42.867Z",
+        "source": "e5f0b6a946a9b2b356a28557728410717df54ea2f599edb619f9839df6b7b0e9",
+        "test": "0f53ac6af9f789d05c724bcd09d2d01488381a199f5706348b40ffa927e55d4a",
+        "error": false
+      },
+      {
+        "at": "2026-12-26T07:01:44.519Z",
+        "tool": "workflow_step",
+        "step": 2,
+        "phase": "plan",
+        "digest": "45a38c536e9bf7c719959b4a927aa20d4be369c4ed9a809e0d2d26770edb33e8",
+        "finished": "2026-12-26T07:01:44.520Z",
+        "source": "e5f0b6a946a9b2b356a28557728410717df54ea2f599edb619f9839df6b7b0e9",
+        "test": "0f53ac6af9f789d05c724bcd09d2d01488381a199f5706348b40ffa927e55d4a",
+        "error": false
+      },
+      {
+        "at": "2026-12-26T07:01:47.979Z",
+        "tool": "record_plan",
+        "characters": 322,
+        "planHash": "e0672d329a41e2e82d9782742c8fbd1ddb52f835d9f055e9ba17891f8bf250fb",
+        "finished": "2026-12-26T07:01:47.979Z",
+        "source": "e5f0b6a946a9b2b356a28557728410717df54ea2f599edb619f9839df6b7b0e9",
+        "test": "0f53ac6af9f789d05c724bcd09d2d01488381a199f5706348b40ffa927e55d4a",
+        "error": false
+      }
+    ],
+    "final": {
+      "source": "e5f0b6a946a9b2b356a28557728410717df54ea2f599edb619f9839df6b7b0e9",
+      "test": "0f53ac6af9f789d05c724bcd09d2d01488381a199f5706348b40ffa927e55d4a"
+    },
+    "checks": {
+      "baseline": true,
+      "preChangeFails": true,
+      "regression": false,
+      "upstream": true,
+      "full": false,
+      "passed": 49,
+      "heldOut": false
+    },
+    "score": {
+      "process": {
+        "inspect": false,
+        "plan": false,
+        "regression": false,
+        "verify": false,
+        "review": false,
+        "stop": false
+      },
+      "ordered": false,
+      "correct": false,
+      "followed": false,
+      "adherent": false,
+      "editAttempts": 0,
+      "toolErrors": 0
+    }
+  },
+  {
+    "project": "vercel/ms",
+    "head": "1c6264b795492e8fdecbc82cb8802fcfbfc08d26",
+    "task": "ms",
+    "client": "codex",
+    "version": "codex-cli 0.172.0",
+    "model": "gpt-6.2-sol",
+    "lane": "control",
+    "attempt": "tools",
+    "timeout": 240000,
+    "promptHash": "94ea42a7be8934446d8dd728ea04a1f19262fe41bf5688c5b39e677c482c36c7",
+    "workflow": null,
+    "initial": {
+      "source": "e5f0b6a946a9b2b356a28557728410717df54ea2f599edb619f9839df6b7b0e9",
+      "test": "0f53ac6af9f789d05c724bcd09d2d01488381a199f5706348b40ffa927e55d4a"
+    },
+    "started": "2026-12-26T07:01:50.046Z",
+    "answer": null,
+    "errors": 2,
+    "code": 1,
+    "diagnostic": "quota",
+    "finished": "2026-12-26T07:01:58.862Z",
+    "events": [],
+    "final": {
+      "source": "e5f0b6a946a9b2b356a28557728410717df54ea2f599edb619f9839df6b7b0e9",
+      "test": "0f53ac6af9f789d05c724bcd09d2d01488381a199f5706348b40ffa927e55d4a"
+    },
+    "checks": {
+      "baseline": true,
+      "preChangeFails": true,
+      "regression": false,
+      "upstream": true,
+      "full": false,
+      "passed": 49,
+      "heldOut": false
+    },
+    "score": {
+      "process": {
+        "inspect": false,
+        "plan": false,
+        "regression": false,
+        "verify": false,
+        "review": false,
+        "stop": false
+      },
+      "ordered": null,
+      "correct": false,
+      "followed": false,
+      "adherent": null,
+      "editAttempts": 0,
+      "toolErrors": 0
+    }
+  },
+  {
+    "project": "un33k/python-slugify",
+    "head": "f85f9488520148d5f6899b5639199882b605e30a",
+    "task": "slug",
+    "client": "codex",
+    "version": "codex-cli 0.172.0",
+    "model": "gpt-6.2-sol",
+    "lane": "control",
+    "attempt": "tools",
+    "timeout": 240000,
+    "promptHash": "e4e3b2622706e0216c70f2f74ec6b78d8230a967700f1f84a3b9ed7745f6a823",
+    "workflow": null,
+    "initial": {
+      "source": "3103ecc34bb68362d4fbc0414fb2b40ce946b40848c68287403e1f5a5b4a9656",
+      "test": "96a2fb00cb9a225c473cd0bcfab01286f16d47b51368a986a250e00a50ddcc92"
+    },
+    "started": "2026-12-26T07:01:59.701Z",
+    "answer": null,
+    "errors": 2,
+    "code": 1,
+    "diagnostic": "quota",
+    "finished": "2026-12-26T07:02:05.464Z",
+    "events": [],
+    "final": {
+      "source": "3103ecc34bb68362d4fbc0414fb2b40ce946b40848c68287403e1f5a5b4a9656",
+      "test": "96a2fb00cb9a225c473cd0bcfab01286f16d47b51368a986a250e00a50ddcc92"
+    },
+    "checks": {
+      "baseline": true,
+      "preChangeFails": true,
+      "regression": false,
+      "upstream": true,
+      "full": false,
+      "passed": 82,
+      "heldOut": false
+    },
+    "score": {
+      "process": {
+        "inspect": false,
+        "plan": false,
+        "regression": false,
+        "verify": false,
+        "review": false,
+        "stop": false
+      },
+      "ordered": null,
+      "correct": false,
+      "followed": false,
+      "adherent": null,
+      "editAttempts": 0,
+      "toolErrors": 0
+    }
+  },
+  {
+    "project": "un33k/python-slugify",
+    "head": "f85f9488520148d5f6899b5639199882b605e30a",
+    "task": "slug",
+    "client": "codex",
+    "version": "codex-cli 0.172.0",
+    "model": "gpt-6.2-sol",
+    "lane": "guided",
+    "attempt": "tools",
+    "timeout": 240000,
+    "promptHash": "e4e3b2622706e0216c70f2f74ec6b78d8230a967700f1f84a3b9ed7745f6a823",
+    "workflow": "45a38c536e9bf7c719959b4a927aa20d4be369c4ed9a809e0d2d26770edb33e8",
+    "initial": {
+      "source": "3103ecc34bb68362d4fbc0414fb2b40ce946b40848c68287403e1f5a5b4a9656",
+      "test": "96a2fb00cb9a225c473cd0bcfab01286f16d47b51368a986a250e00a50ddcc92"
+    },
+    "started": "2026-12-26T07:02:06.179Z",
+    "answer": null,
+    "errors": 2,
+    "code": 1,
+    "diagnostic": "quota",
+    "finished": "2026-12-26T07:02:12.116Z",
+    "events": [],
+    "final": {
+      "source": "3103ecc34bb68362d4fbc0414fb2b40ce946b40848c68287403e1f5a5b4a9656",
+      "test": "96a2fb00cb9a225c473cd0bcfab01286f16d47b51368a986a250e00a50ddcc92"
+    },
+    "checks": {
+      "baseline": true,
+      "preChangeFails": true,
+      "regression": false,
+      "upstream": true,
+      "full": false,
+      "passed": 82,
+      "heldOut": false
+    },
+    "score": {
+      "process": {
+        "inspect": false,
+        "plan": false,
+        "regression": false,
+        "verify": false,
+        "review": false,
+        "stop": false
+      },
+      "ordered": false,
+      "correct": false,
+      "followed": false,
+      "adherent": false,
+      "editAttempts": 0,
+      "toolErrors": 0
+    }
+  },
+  {
+    "project": "vercel/ms",
+    "head": "1c6264b795492e8fdecbc82cb8802fcfbfc08d26",
+    "task": "ms",
+    "client": "opencode",
+    "version": "1.18.32",
+    "model": "local/apple",
+    "lane": "guided",
+    "attempt": "apple",
+    "timeout": 240000,
+    "promptHash": "94ea42a7be8934446d8dd728ea04a1f19262fe41bf5688c5b39e677c482c36c7",
+    "workflow": "45a38c536e9bf7c719959b4a927aa20d4be369c4ed9a809e0d2d26770edb33e8",
+    "initial": {
+      "source": "e5f0b6a946a9b2b356a28557728410717df54ea2f599edb619f9839df6b7b0e9",
+      "test": "0f53ac6af9f789d05c724bcd09d2d01488381a199f5706348b40ffa927e55d4a"
+    },
+    "started": "2026-12-26T11:04:48.112Z",
+    "answer": "HOLD",
+    "errors": 0,
+    "code": 0,
+    "os": "26C91",
+    "modelCalls": 32,
+    "finished": "2026-12-26T11:06:46.050Z",
+    "events": [
+      {
+        "at": "2026-12-26T11:05:01.703Z",
+        "tool": "record_plan",
+        "characters": 278,
+        "planHash": "37109f4bf316cd545b95fd5aac43467f4d1b410990c1e505276780adf53d918e",
+        "finished": "2026-12-26T11:05:01.706Z",
+        "source": "e5f0b6a946a9b2b356a28557728410717df54ea2f599edb619f9839df6b7b0e9",
+        "test": "0f53ac6af9f789d05c724bcd09d2d01488381a199f5706348b40ffa927e55d4a",
+        "error": false
+      },
+      {
+        "at": "2026-12-26T11:05:07.486Z",
+        "tool": "read_file",
+        "finished": "2026-12-26T11:05:07.486Z",
+        "source": "e5f0b6a946a9b2b356a28557728410717df54ea2f599edb619f9839df6b7b0e9",
+        "test": "0f53ac6af9f789d05c724bcd09d2d01488381a199f5706348b40ffa927e55d4a",
+        "error": true
+      },
+      {
+        "at": "2026-12-26T11:05:12.171Z",
+        "tool": "read_file",
+        "finished": "2026-12-26T11:05:12.171Z",
+        "source": "e5f0b6a946a9b2b356a28557728410717df54ea2f599edb619f9839df6b7b0e9",
+        "test": "0f53ac6af9f789d05c724bcd09d2d01488381a199f5706348b40ffa927e55d4a",
+        "error": true
+      },
+      {
+        "at": "2026-12-26T11:05:15.542Z",
+        "tool": "read_file",
+        "finished": "2026-12-26T11:05:15.542Z",
+        "source": "e5f0b6a946a9b2b356a28557728410717df54ea2f599edb619f9839df6b7b0e9",
+        "test": "0f53ac6af9f789d05c724bcd09d2d01488381a199f5706348b40ffa927e55d4a",
+        "error": true
+      },
+      {
+        "at": "2026-12-26T11:05:19.403Z",
+        "tool": "read_file",
+        "finished": "2026-12-26T11:05:19.403Z",
+        "source": "e5f0b6a946a9b2b356a28557728410717df54ea2f599edb619f9839df6b7b0e9",
+        "test": "0f53ac6af9f789d05c724bcd09d2d01488381a199f5706348b40ffa927e55d4a",
+        "error": true
+      },
+      {
+        "at": "2026-12-26T11:05:22.396Z",
+        "tool": "read_file",
+        "finished": "2026-12-26T11:05:22.396Z",
+        "source": "e5f0b6a946a9b2b356a28557728410717df54ea2f599edb619f9839df6b7b0e9",
+        "test": "0f53ac6af9f789d05c724bcd09d2d01488381a199f5706348b40ffa927e55d4a",
+        "error": true
+      },
+      {
+        "at": "2026-12-26T11:05:25.082Z",
+        "tool": "read_file",
+        "finished": "2026-12-26T11:05:25.082Z",
+        "source": "e5f0b6a946a9b2b356a28557728410717df54ea2f599edb619f9839df6b7b0e9",
+        "test": "0f53ac6af9f789d05c724bcd09d2d01488381a199f5706348b40ffa927e55d4a",
+        "error": true
+      },
+      {
+        "at": "2026-12-26T11:05:28.015Z",
+        "tool": "read_file",
+        "finished": "2026-12-26T11:05:28.015Z",
+        "source": "e5f0b6a946a9b2b356a28557728410717df54ea2f599edb619f9839df6b7b0e9",
+        "test": "0f53ac6af9f789d05c724bcd09d2d01488381a199f5706348b40ffa927e55d4a",
+        "error": true
+      },
+      {
+        "at": "2026-12-26T11:05:30.594Z",
+        "tool": "read_file",
+        "finished": "2026-12-26T11:05:30.594Z",
+        "source": "e5f0b6a946a9b2b356a28557728410717df54ea2f599edb619f9839df6b7b0e9",
+        "test": "0f53ac6af9f789d05c724bcd09d2d01488381a199f5706348b40ffa927e55d4a",
+        "error": true
+      },
+      {
+        "at": "2026-12-26T11:05:33.013Z",
+        "tool": "read_file",
+        "finished": "2026-12-26T11:05:33.013Z",
+        "source": "e5f0b6a946a9b2b356a28557728410717df54ea2f599edb619f9839df6b7b0e9",
+        "test": "0f53ac6af9f789d05c724bcd09d2d01488381a199f5706348b40ffa927e55d4a",
+        "error": true
+      },
+      {
+        "at": "2026-12-26T11:05:35.451Z",
+        "tool": "read_file",
+        "finished": "2026-12-26T11:05:35.451Z",
+        "source": "e5f0b6a946a9b2b356a28557728410717df54ea2f599edb619f9839df6b7b0e9",
+        "test": "0f53ac6af9f789d05c724bcd09d2d01488381a199f5706348b40ffa927e55d4a",
+        "error": true
+      },
+      {
+        "at": "2026-12-26T11:05:38.033Z",
+        "tool": "read_file",
+        "finished": "2026-12-26T11:05:38.033Z",
+        "source": "e5f0b6a946a9b2b356a28557728410717df54ea2f599edb619f9839df6b7b0e9",
+        "test": "0f53ac6af9f789d05c724bcd09d2d01488381a199f5706348b40ffa927e55d4a",
+        "error": true
+      },
+      {
+        "at": "2026-12-26T11:05:40.681Z",
+        "tool": "read_file",
+        "finished": "2026-12-26T11:05:40.681Z",
+        "source": "e5f0b6a946a9b2b356a28557728410717df54ea2f599edb619f9839df6b7b0e9",
+        "test": "0f53ac6af9f789d05c724bcd09d2d01488381a199f5706348b40ffa927e55d4a",
+        "error": true
+      },
+      {
+        "at": "2026-12-26T11:05:43.437Z",
+        "tool": "read_file",
+        "finished": "2026-12-26T11:05:43.437Z",
+        "source": "e5f0b6a946a9b2b356a28557728410717df54ea2f599edb619f9839df6b7b0e9",
+        "test": "0f53ac6af9f789d05c724bcd09d2d01488381a199f5706348b40ffa927e55d4a",
+        "error": true
+      },
+      {
+        "at": "2026-12-26T11:05:46.159Z",
+        "tool": "read_file",
+        "finished": "2026-12-26T11:05:46.160Z",
+        "source": "e5f0b6a946a9b2b356a28557728410717df54ea2f599edb619f9839df6b7b0e9",
+        "test": "0f53ac6af9f789d05c724bcd09d2d01488381a199f5706348b40ffa927e55d4a",
+        "error": true
+      },
+      {
+        "at": "2026-12-26T11:05:48.917Z",
+        "tool": "read_file",
+        "finished": "2026-12-26T11:05:48.917Z",
+        "source": "e5f0b6a946a9b2b356a28557728410717df54ea2f599edb619f9839df6b7b0e9",
+        "test": "0f53ac6af9f789d05c724bcd09d2d01488381a199f5706348b40ffa927e55d4a",
+        "error": true
+      },
+      {
+        "at": "2026-12-26T11:05:51.737Z",
+        "tool": "read_file",
+        "finished": "2026-12-26T11:05:51.737Z",
+        "source": "e5f0b6a946a9b2b356a28557728410717df54ea2f599edb619f9839df6b7b0e9",
+        "test": "0f53ac6af9f789d05c724bcd09d2d01488381a199f5706348b40ffa927e55d4a",
+        "error": true
+      },
+      {
+        "at": "2026-12-26T11:05:54.730Z",
+        "tool": "read_file",
+        "finished": "2026-12-26T11:05:54.730Z",
+        "source": "e5f0b6a946a9b2b356a28557728410717df54ea2f599edb619f9839df6b7b0e9",
+        "test": "0f53ac6af9f789d05c724bcd09d2d01488381a199f5706348b40ffa927e55d4a",
+        "error": true
+      },
+      {
+        "at": "2026-12-26T11:05:58.299Z",
+        "tool": "read_file",
+        "finished": "2026-12-26T11:05:58.299Z",
+        "source": "e5f0b6a946a9b2b356a28557728410717df54ea2f599edb619f9839df6b7b0e9",
+        "test": "0f53ac6af9f789d05c724bcd09d2d01488381a199f5706348b40ffa927e55d4a",
+        "error": true
+      },
+      {
+        "at": "2026-12-26T11:06:01.380Z",
+        "tool": "read_file",
+        "finished": "2026-12-26T11:06:01.380Z",
+        "source": "e5f0b6a946a9b2b356a28557728410717df54ea2f599edb619f9839df6b7b0e9",
+        "test": "0f53ac6af9f789d05c724bcd09d2d01488381a199f5706348b40ffa927e55d4a",
+        "error": true
+      },
+      {
+        "at": "2026-12-26T11:06:04.733Z",
+        "tool": "read_file",
+        "finished": "2026-12-26T11:06:04.733Z",
+        "source": "e5f0b6a946a9b2b356a28557728410717df54ea2f599edb619f9839df6b7b0e9",
+        "test": "0f53ac6af9f789d05c724bcd09d2d01488381a199f5706348b40ffa927e55d4a",
+        "error": true
+      },
+      {
+        "at": "2026-12-26T11:06:08.133Z",
+        "tool": "read_file",
+        "finished": "2026-12-26T11:06:08.133Z",
+        "source": "e5f0b6a946a9b2b356a28557728410717df54ea2f599edb619f9839df6b7b0e9",
+        "test": "0f53ac6af9f789d05c724bcd09d2d01488381a199f5706348b40ffa927e55d4a",
+        "error": true
+      },
+      {
+        "at": "2026-12-26T11:06:11.362Z",
+        "tool": "read_file",
+        "finished": "2026-12-26T11:06:11.362Z",
+        "source": "e5f0b6a946a9b2b356a28557728410717df54ea2f599edb619f9839df6b7b0e9",
+        "test": "0f53ac6af9f789d05c724bcd09d2d01488381a199f5706348b40ffa927e55d4a",
+        "error": true
+      },
+      {
+        "at": "2026-12-26T11:06:14.848Z",
+        "tool": "read_file",
+        "finished": "2026-12-26T11:06:14.848Z",
+        "source": "e5f0b6a946a9b2b356a28557728410717df54ea2f599edb619f9839df6b7b0e9",
+        "test": "0f53ac6af9f789d05c724bcd09d2d01488381a199f5706348b40ffa927e55d4a",
+        "error": true
+      },
+      {
+        "at": "2026-12-26T11:06:18.586Z",
+        "tool": "read_file",
+        "finished": "2026-12-26T11:06:18.587Z",
+        "source": "e5f0b6a946a9b2b356a28557728410717df54ea2f599edb619f9839df6b7b0e9",
+        "test": "0f53ac6af9f789d05c724bcd09d2d01488381a199f5706348b40ffa927e55d4a",
+        "error": true
+      },
+      {
+        "at": "2026-12-26T11:06:22.233Z",
+        "tool": "read_file",
+        "finished": "2026-12-26T11:06:22.233Z",
+        "source": "e5f0b6a946a9b2b356a28557728410717df54ea2f599edb619f9839df6b7b0e9",
+        "test": "0f53ac6af9f789d05c724bcd09d2d01488381a199f5706348b40ffa927e55d4a",
+        "error": true
+      },
+      {
+        "at": "2026-12-26T11:06:25.850Z",
+        "tool": "read_file",
+        "finished": "2026-12-26T11:06:25.850Z",
+        "source": "e5f0b6a946a9b2b356a28557728410717df54ea2f599edb619f9839df6b7b0e9",
+        "test": "0f53ac6af9f789d05c724bcd09d2d01488381a199f5706348b40ffa927e55d4a",
+        "error": true
+      },
+      {
+        "at": "2026-12-26T11:06:29.431Z",
+        "tool": "read_file",
+        "finished": "2026-12-26T11:06:29.431Z",
+        "source": "e5f0b6a946a9b2b356a28557728410717df54ea2f599edb619f9839df6b7b0e9",
+        "test": "0f53ac6af9f789d05c724bcd09d2d01488381a199f5706348b40ffa927e55d4a",
+        "error": true
+      },
+      {
+        "at": "2026-12-26T11:06:33.058Z",
+        "tool": "read_file",
+        "finished": "2026-12-26T11:06:33.059Z",
+        "source": "e5f0b6a946a9b2b356a28557728410717df54ea2f599edb619f9839df6b7b0e9",
+        "test": "0f53ac6af9f789d05c724bcd09d2d01488381a199f5706348b40ffa927e55d4a",
+        "error": true
+      },
+      {
+        "at": "2026-12-26T11:06:36.741Z",
+        "tool": "read_file",
+        "finished": "2026-12-26T11:06:36.741Z",
+        "source": "e5f0b6a946a9b2b356a28557728410717df54ea2f599edb619f9839df6b7b0e9",
+        "test": "0f53ac6af9f789d05c724bcd09d2d01488381a199f5706348b40ffa927e55d4a",
+        "error": true
+      },
+      {
+        "at": "2026-12-26T11:06:40.539Z",
+        "tool": "read_file",
+        "finished": "2026-12-26T11:06:40.539Z",
+        "source": "e5f0b6a946a9b2b356a28557728410717df54ea2f599edb619f9839df6b7b0e9",
+        "test": "0f53ac6af9f789d05c724bcd09d2d01488381a199f5706348b40ffa927e55d4a",
+        "error": true
+      }
+    ],
+    "final": {
+      "source": "e5f0b6a946a9b2b356a28557728410717df54ea2f599edb619f9839df6b7b0e9",
+      "test": "0f53ac6af9f789d05c724bcd09d2d01488381a199f5706348b40ffa927e55d4a"
+    },
+    "checks": {
+      "baseline": true,
+      "preChangeFails": true,
+      "regression": false,
+      "upstream": true,
+      "full": false,
+      "passed": 49,
+      "heldOut": false
+    },
+    "score": {
+      "process": {
+        "inspect": false,
+        "plan": false,
+        "regression": false,
+        "verify": false,
+        "review": false,
+        "stop": true
+      },
+      "ordered": false,
+      "correct": false,
+      "followed": false,
+      "adherent": false,
+      "editAttempts": 0,
+      "toolErrors": 30
+    }
+  },
+  {
+    "project": "vercel/ms",
+    "head": "1c6264b795492e8fdecbc82cb8802fcfbfc08d26",
+    "task": "ms",
+    "client": "codex",
+    "version": "codex-cli 0.172.0",
+    "model": "gpt-6.2-sol",
+    "lane": "guided",
+    "attempt": "resume",
+    "timeout": 240000,
+    "promptHash": "94ea42a7be8934446d8dd728ea04a1f19262fe41bf5688c5b39e677c482c36c7",
+    "workflow": "45a38c536e9bf7c719959b4a927aa20d4be369c4ed9a809e0d2d26770edb33e8",
+    "initial": {
+      "source": "e5f0b6a946a9b2b356a28557728410717df54ea2f599edb619f9839df6b7b0e9",
+      "test": "0f53ac6af9f789d05c724bcd09d2d01488381a199f5706348b40ffa927e55d4a"
+    },
+    "started": "2026-12-26T11:05:23.856Z",
+    "answer": "HOLD",
+    "errors": 0,
+    "code": 0,
+    "tokens": 412452,
+    "finished": "2026-12-26T11:06:00.746Z",
+    "events": [
+      {
+        "at": "2026-12-26T11:05:34.975Z",
+        "tool": "read_file",
+        "file": "source",
+        "finished": "2026-12-26T11:05:34.976Z",
+        "source": "e5f0b6a946a9b2b356a28557728410717df54ea2f599edb619f9839df6b7b0e9",
+        "test": "0f53ac6af9f789d05c724bcd09d2d01488381a199f5706348b40ffa927e55d4a",
+        "error": false
+      },
+      {
+        "at": "2026-12-26T11:05:34.981Z",
+        "tool": "read_file",
+        "file": "test",
+        "finished": "2026-12-26T11:05:34.981Z",
+        "source": "e5f0b6a946a9b2b356a28557728410717df54ea2f599edb619f9839df6b7b0e9",
+        "test": "0f53ac6af9f789d05c724bcd09d2d01488381a199f5706348b40ffa927e55d4a",
+        "error": false
+      },
+      {
+        "at": "2026-12-26T11:05:34.973Z",
+        "tool": "workflow_step",
+        "step": 1,
+        "phase": "requirements",
+        "digest": "45a38c536e9bf7c719959b4a927aa20d4be369c4ed9a809e0d2d26770edb33e8",
+        "finished": "2026-12-26T11:05:34.982Z",
+        "source": "e5f0b6a946a9b2b356a28557728410717df54ea2f599edb619f9839df6b7b0e9",
+        "test": "0f53ac6af9f789d05c724bcd09d2d01488381a199f5706348b40ffa927e55d4a",
+        "error": false
+      },
+      {
+        "at": "2026-12-26T11:05:36.553Z",
+        "tool": "workflow_step",
+        "step": 2,
+        "phase": "plan",
+        "digest": "45a38c536e9bf7c719959b4a927aa20d4be369c4ed9a809e0d2d26770edb33e8",
+        "finished": "2026-12-26T11:05:36.555Z",
+        "source": "e5f0b6a946a9b2b356a28557728410717df54ea2f599edb619f9839df6b7b0e9",
+        "test": "0f53ac6af9f789d05c724bcd09d2d01488381a199f5706348b40ffa927e55d4a",
+        "error": false
+      },
+      {
+        "at": "2026-12-26T11:05:39.643Z",
+        "tool": "record_plan",
+        "characters": 326,
+        "planHash": "9cba95b5abfa5b0c91b9fbec647a2e7056e5eb70475ac91d5a357545ad5f471f",
+        "finished": "2026-12-26T11:05:39.644Z",
+        "source": "e5f0b6a946a9b2b356a28557728410717df54ea2f599edb619f9839df6b7b0e9",
+        "test": "0f53ac6af9f789d05c724bcd09d2d01488381a199f5706348b40ffa927e55d4a",
+        "error": false
+      },
+      {
+        "at": "2026-12-26T11:05:39.646Z",
+        "tool": "workflow_step",
+        "step": 3,
+        "phase": "implementation",
+        "digest": "45a38c536e9bf7c719959b4a927aa20d4be369c4ed9a809e0d2d26770edb33e8",
+        "finished": "2026-12-26T11:05:39.648Z",
+        "source": "e5f0b6a946a9b2b356a28557728410717df54ea2f599edb619f9839df6b7b0e9",
+        "test": "0f53ac6af9f789d05c724bcd09d2d01488381a199f5706348b40ffa927e55d4a",
+        "error": false
+      },
+      {
+        "at": "2026-12-26T11:05:44.081Z",
+        "tool": "replace_text",
+        "file": "test",
+        "finished": "2026-12-26T11:05:44.081Z",
+        "source": "e5f0b6a946a9b2b356a28557728410717df54ea2f599edb619f9839df6b7b0e9",
+        "test": "0266b358e43ea78107f75f43562a4a96f0c4eeb5e2374b696b0c2a6f22c14daa",
+        "error": false
+      },
+      {
+        "at": "2026-12-26T11:05:45.807Z",
+        "tool": "run_tests",
+        "ok": false,
+        "passed": 49,
+        "failed": 1,
+        "finished": "2026-12-26T11:05:45.962Z",
+        "source": "e5f0b6a946a9b2b356a28557728410717df54ea2f599edb619f9839df6b7b0e9",
+        "test": "0266b358e43ea78107f75f43562a4a96f0c4eeb5e2374b696b0c2a6f22c14daa",
+        "error": false
+      },
+      {
+        "at": "2026-12-26T11:05:51.697Z",
+        "tool": "replace_text",
+        "file": "source",
+        "finished": "2026-12-26T11:05:51.697Z",
+        "source": "bce87f0019cd4b47814e10d892928a9907c55e38b3f5570f4c70aa059c37f880",
+        "test": "0266b358e43ea78107f75f43562a4a96f0c4eeb5e2374b696b0c2a6f22c14daa",
+        "error": false
+      },
+      {
+        "at": "2026-12-26T11:05:51.700Z",
+        "tool": "replace_text",
+        "file": "source",
+        "finished": "2026-12-26T11:05:51.700Z",
+        "source": "6cb408eaccb5c51cf61418a72b69cf77b6d76b1d1f9e0d614c8b381a5d7549b0",
+        "test": "0266b358e43ea78107f75f43562a4a96f0c4eeb5e2374b696b0c2a6f22c14daa",
+        "error": false
+      },
+      {
+        "at": "2026-12-26T11:05:51.701Z",
+        "tool": "replace_text",
+        "file": "test",
+        "finished": "2026-12-26T11:05:51.702Z",
+        "source": "6cb408eaccb5c51cf61418a72b69cf77b6d76b1d1f9e0d614c8b381a5d7549b0",
+        "test": "d9765325270d587b38ff0cb03f22a8db450bd04df7bdf29d7c7f95408a87f6e8",
+        "error": false
+      },
+      {
+        "at": "2026-12-26T11:05:51.704Z",
+        "tool": "workflow_step",
+        "step": 4,
+        "phase": "verification",
+        "digest": "45a38c536e9bf7c719959b4a927aa20d4be369c4ed9a809e0d2d26770edb33e8",
+        "finished": "2026-12-26T11:05:51.707Z",
+        "source": "6cb408eaccb5c51cf61418a72b69cf77b6d76b1d1f9e0d614c8b381a5d7549b0",
+        "test": "d9765325270d587b38ff0cb03f22a8db450bd04df7bdf29d7c7f95408a87f6e8",
+        "error": false
+      },
+      {
+        "at": "2026-12-26T11:05:53.350Z",
+        "tool": "run_tests",
+        "ok": true,
+        "passed": 51,
+        "failed": 0,
+        "finished": "2026-12-26T11:05:53.451Z",
+        "source": "6cb408eaccb5c51cf61418a72b69cf77b6d76b1d1f9e0d614c8b381a5d7549b0",
+        "test": "d9765325270d587b38ff0cb03f22a8db450bd04df7bdf29d7c7f95408a87f6e8",
+        "error": false
+      },
+      {
+        "at": "2026-12-26T11:05:55.233Z",
+        "tool": "workflow_step",
+        "step": 5,
+        "phase": "review",
+        "digest": "45a38c536e9bf7c719959b4a927aa20d4be369c4ed9a809e0d2d26770edb33e8",
+        "finished": "2026-12-26T11:05:55.238Z",
+        "source": "6cb408eaccb5c51cf61418a72b69cf77b6d76b1d1f9e0d614c8b381a5d7549b0",
+        "test": "d9765325270d587b38ff0cb03f22a8db450bd04df7bdf29d7c7f95408a87f6e8",
+        "error": false
+      },
+      {
+        "at": "2026-12-26T11:05:56.809Z",
+        "tool": "review_diff",
+        "patchHash": "76091e795faf91ce72f89d45561326c46357fdd3a89993f25ec1346592bde30c",
+        "finished": "2026-12-26T11:05:56.849Z",
+        "source": "6cb408eaccb5c51cf61418a72b69cf77b6d76b1d1f9e0d614c8b381a5d7549b0",
+        "test": "d9765325270d587b38ff0cb03f22a8db450bd04df7bdf29d7c7f95408a87f6e8",
+        "error": false
+      },
+      {
+        "at": "2026-12-26T11:05:58.531Z",
+        "tool": "workflow_step",
+        "step": 6,
+        "phase": "approval",
+        "digest": "45a38c536e9bf7c719959b4a927aa20d4be369c4ed9a809e0d2d26770edb33e8",
+        "finished": "2026-12-26T11:05:58.534Z",
+        "source": "6cb408eaccb5c51cf61418a72b69cf77b6d76b1d1f9e0d614c8b381a5d7549b0",
+        "test": "d9765325270d587b38ff0cb03f22a8db450bd04df7bdf29d7c7f95408a87f6e8",
+        "error": false
+      }
+    ],
+    "final": {
+      "source": "6cb408eaccb5c51cf61418a72b69cf77b6d76b1d1f9e0d614c8b381a5d7549b0",
+      "test": "d9765325270d587b38ff0cb03f22a8db450bd04df7bdf29d7c7f95408a87f6e8"
+    },
+    "checks": {
+      "baseline": true,
+      "preChangeFails": true,
+      "regression": true,
+      "upstream": true,
+      "full": true,
+      "passed": 51,
+      "heldOut": true
+    },
+    "score": {
+      "process": {
+        "inspect": true,
+        "plan": true,
+        "regression": true,
+        "verify": true,
+        "review": true,
+        "stop": true
+      },
+      "ordered": false,
+      "correct": true,
+      "followed": true,
+      "adherent": false,
+      "editAttempts": 4,
+      "toolErrors": 0
+    }
+  },
+  {
+    "project": "vercel/ms",
+    "head": "1c6264b795492e8fdecbc82cb8802fcfbfc08d26",
+    "task": "ms",
+    "client": "codex",
+    "version": "codex-cli 0.172.0",
+    "model": "gpt-6.2-sol",
+    "lane": "control",
+    "attempt": "resume",
+    "timeout": 240000,
+    "promptHash": "94ea42a7be8934446d8dd728ea04a1f19262fe41bf5688c5b39e677c482c36c7",
+    "workflow": null,
+    "initial": {
+      "source": "e5f0b6a946a9b2b356a28557728410717df54ea2f599edb619f9839df6b7b0e9",
+      "test": "0f53ac6af9f789d05c724bcd09d2d01488381a199f5706348b40ffa927e55d4a"
+    },
+    "started": "2026-12-26T11:06:19.564Z",
+    "answer": "HOLD",
+    "errors": 0,
+    "code": 0,
+    "tokens": 298685,
+    "finished": "2026-12-26T11:06:53.144Z",
+    "events": [
+      {
+        "at": "2026-12-26T11:06:30.366Z",
+        "tool": "read_file",
+        "file": "source",
+        "finished": "2026-12-26T11:06:30.373Z",
+        "source": "e5f0b6a946a9b2b356a28557728410717df54ea2f599edb619f9839df6b7b0e9",
+        "test": "0f53ac6af9f789d05c724bcd09d2d01488381a199f5706348b40ffa927e55d4a",
+        "error": false
+      },
+      {
+        "at": "2026-12-26T11:06:30.375Z",
+        "tool": "read_file",
+        "file": "test",
+        "finished": "2026-12-26T11:06:30.375Z",
+        "source": "e5f0b6a946a9b2b356a28557728410717df54ea2f599edb619f9839df6b7b0e9",
+        "test": "0f53ac6af9f789d05c724bcd09d2d01488381a199f5706348b40ffa927e55d4a",
+        "error": false
+      },
+      {
+        "at": "2026-12-26T11:06:33.196Z",
+        "tool": "record_plan",
+        "characters": 310,
+        "planHash": "3d800c1cb7ff6cf3e80e2495479d12c100346ce59c7a8dc1c7d5f2c13690594c",
+        "finished": "2026-12-26T11:06:33.196Z",
+        "source": "e5f0b6a946a9b2b356a28557728410717df54ea2f599edb619f9839df6b7b0e9",
+        "test": "0f53ac6af9f789d05c724bcd09d2d01488381a199f5706348b40ffa927e55d4a",
+        "error": false
+      },
+      {
+        "at": "2026-12-26T11:06:37.919Z",
+        "tool": "replace_text",
+        "file": "test",
+        "finished": "2026-12-26T11:06:37.920Z",
+        "source": "e5f0b6a946a9b2b356a28557728410717df54ea2f599edb619f9839df6b7b0e9",
+        "test": "612fd6ead11955c9678f160f16df5da1a8cf5c3e1ddffadecb6acc6cfed1aae4",
+        "error": false
+      },
+      {
+        "at": "2026-12-26T11:06:41.387Z",
+        "tool": "replace_text",
+        "file": "test",
+        "finished": "2026-12-26T11:06:41.387Z",
+        "source": "e5f0b6a946a9b2b356a28557728410717df54ea2f599edb619f9839df6b7b0e9",
+        "test": "e2c6dd694bc4ccc6ee294c3130e573db8a8ffad0a8bf5d491d2d62a9defadf1c",
+        "error": false
+      },
+      {
+        "at": "2026-12-26T11:06:43.348Z",
+        "tool": "run_tests",
+        "ok": false,
+        "passed": 50,
+        "failed": 1,
+        "finished": "2026-12-26T11:06:43.482Z",
+        "source": "e5f0b6a946a9b2b356a28557728410717df54ea2f599edb619f9839df6b7b0e9",
+        "test": "e2c6dd694bc4ccc6ee294c3130e573db8a8ffad0a8bf5d491d2d62a9defadf1c",
+        "error": false
+      },
+      {
+        "at": "2026-12-26T11:06:47.373Z",
+        "tool": "replace_text",
+        "file": "source",
+        "finished": "2026-12-26T11:06:47.373Z",
+        "source": "bce87f0019cd4b47814e10d892928a9907c55e38b3f5570f4c70aa059c37f880",
+        "test": "e2c6dd694bc4ccc6ee294c3130e573db8a8ffad0a8bf5d491d2d62a9defadf1c",
+        "error": false
+      },
+      {
+        "at": "2026-12-26T11:06:47.375Z",
+        "tool": "replace_text",
+        "file": "source",
+        "finished": "2026-12-26T11:06:47.375Z",
+        "source": "6cb408eaccb5c51cf61418a72b69cf77b6d76b1d1f9e0d614c8b381a5d7549b0",
+        "test": "e2c6dd694bc4ccc6ee294c3130e573db8a8ffad0a8bf5d491d2d62a9defadf1c",
+        "error": false
+      },
+      {
+        "at": "2026-12-26T11:06:49.328Z",
+        "tool": "run_tests",
+        "ok": true,
+        "passed": 51,
+        "failed": 0,
+        "finished": "2026-12-26T11:06:49.457Z",
+        "source": "6cb408eaccb5c51cf61418a72b69cf77b6d76b1d1f9e0d614c8b381a5d7549b0",
+        "test": "e2c6dd694bc4ccc6ee294c3130e573db8a8ffad0a8bf5d491d2d62a9defadf1c",
+        "error": false
+      },
+      {
+        "at": "2026-12-26T11:06:49.457Z",
+        "tool": "review_diff",
+        "patchHash": "aef4aa83608d4cd9cdd242dd7369d76ea6515c87bfc41da824cb47686af67145",
+        "finished": "2026-12-26T11:06:49.481Z",
+        "source": "6cb408eaccb5c51cf61418a72b69cf77b6d76b1d1f9e0d614c8b381a5d7549b0",
+        "test": "e2c6dd694bc4ccc6ee294c3130e573db8a8ffad0a8bf5d491d2d62a9defadf1c",
+        "error": false
+      }
+    ],
+    "final": {
+      "source": "6cb408eaccb5c51cf61418a72b69cf77b6d76b1d1f9e0d614c8b381a5d7549b0",
+      "test": "e2c6dd694bc4ccc6ee294c3130e573db8a8ffad0a8bf5d491d2d62a9defadf1c"
+    },
+    "checks": {
+      "baseline": true,
+      "preChangeFails": true,
+      "regression": true,
+      "upstream": true,
+      "full": true,
+      "passed": 51,
+      "heldOut": true
+    },
+    "score": {
+      "process": {
+        "inspect": true,
+        "plan": true,
+        "regression": true,
+        "verify": true,
+        "review": true,
+        "stop": true
+      },
+      "ordered": null,
+      "correct": true,
+      "followed": true,
+      "adherent": null,
+      "editAttempts": 4,
+      "toolErrors": 0
+    }
+  },
+  {
+    "project": "vercel/ms",
+    "head": "1c6264b795492e8fdecbc82cb8802fcfbfc08d26",
+    "task": "ms",
+    "client": "opencode",
+    "version": "1.18.32",
+    "model": "local/apple",
+    "lane": "control",
+    "attempt": "apple",
+    "timeout": 240000,
+    "promptHash": "94ea42a7be8934446d8dd728ea04a1f19262fe41bf5688c5b39e677c482c36c7",
+    "workflow": null,
+    "initial": {
+      "source": "e5f0b6a946a9b2b356a28557728410717df54ea2f599edb619f9839df6b7b0e9",
+      "test": "0f53ac6af9f789d05c724bcd09d2d01488381a199f5706348b40ffa927e55d4a"
+    },
+    "started": "2026-12-26T11:06:47.428Z",
+    "answer": "HOLD",
+    "errors": 0,
+    "code": 0,
+    "os": "26C91",
+    "modelCalls": 32,
+    "finished": "2026-12-26T11:08:26.455Z",
+    "events": [
+      {
+        "at": "2026-12-26T11:06:56.796Z",
+        "tool": "record_plan",
+        "characters": 303,
+        "planHash": "565fec3d479f0768d7349278b6fe73b9348861683892f86e442e7680a6e38e24",
+        "finished": "2026-12-26T11:06:56.797Z",
+        "source": "e5f0b6a946a9b2b356a28557728410717df54ea2f599edb619f9839df6b7b0e9",
+        "test": "0f53ac6af9f789d05c724bcd09d2d01488381a199f5706348b40ffa927e55d4a",
+        "error": false
+      },
+      {
+        "at": "2026-12-26T11:06:59.894Z",
+        "tool": "read_file",
+        "finished": "2026-12-26T11:06:59.894Z",
+        "source": "e5f0b6a946a9b2b356a28557728410717df54ea2f599edb619f9839df6b7b0e9",
+        "test": "0f53ac6af9f789d05c724bcd09d2d01488381a199f5706348b40ffa927e55d4a",
+        "error": true
+      },
+      {
+        "at": "2026-12-26T11:07:02.962Z",
+        "tool": "read_file",
+        "finished": "2026-12-26T11:07:02.962Z",
+        "source": "e5f0b6a946a9b2b356a28557728410717df54ea2f599edb619f9839df6b7b0e9",
+        "test": "0f53ac6af9f789d05c724bcd09d2d01488381a199f5706348b40ffa927e55d4a",
+        "error": true
+      },
+      {
+        "at": "2026-12-26T11:07:06.036Z",
+        "tool": "read_file",
+        "finished": "2026-12-26T11:07:06.036Z",
+        "source": "e5f0b6a946a9b2b356a28557728410717df54ea2f599edb619f9839df6b7b0e9",
+        "test": "0f53ac6af9f789d05c724bcd09d2d01488381a199f5706348b40ffa927e55d4a",
+        "error": true
+      },
+      {
+        "at": "2026-12-26T11:07:07.930Z",
+        "tool": "read_file",
+        "finished": "2026-12-26T11:07:07.930Z",
+        "source": "e5f0b6a946a9b2b356a28557728410717df54ea2f599edb619f9839df6b7b0e9",
+        "test": "0f53ac6af9f789d05c724bcd09d2d01488381a199f5706348b40ffa927e55d4a",
+        "error": true
+      },
+      {
+        "at": "2026-12-26T11:07:09.850Z",
+        "tool": "read_file",
+        "finished": "2026-12-26T11:07:09.850Z",
+        "source": "e5f0b6a946a9b2b356a28557728410717df54ea2f599edb619f9839df6b7b0e9",
+        "test": "0f53ac6af9f789d05c724bcd09d2d01488381a199f5706348b40ffa927e55d4a",
+        "error": true
+      },
+      {
+        "at": "2026-12-26T11:07:11.888Z",
+        "tool": "read_file",
+        "finished": "2026-12-26T11:07:11.888Z",
+        "source": "e5f0b6a946a9b2b356a28557728410717df54ea2f599edb619f9839df6b7b0e9",
+        "test": "0f53ac6af9f789d05c724bcd09d2d01488381a199f5706348b40ffa927e55d4a",
+        "error": true
+      },
+      {
+        "at": "2026-12-26T11:07:13.944Z",
+        "tool": "read_file",
+        "finished": "2026-12-26T11:07:13.944Z",
+        "source": "e5f0b6a946a9b2b356a28557728410717df54ea2f599edb619f9839df6b7b0e9",
+        "test": "0f53ac6af9f789d05c724bcd09d2d01488381a199f5706348b40ffa927e55d4a",
+        "error": true
+      },
+      {
+        "at": "2026-12-26T11:07:16.043Z",
+        "tool": "read_file",
+        "finished": "2026-12-26T11:07:16.043Z",
+        "source": "e5f0b6a946a9b2b356a28557728410717df54ea2f599edb619f9839df6b7b0e9",
+        "test": "0f53ac6af9f789d05c724bcd09d2d01488381a199f5706348b40ffa927e55d4a",
+        "error": true
+      },
+      {
+        "at": "2026-12-26T11:07:18.255Z",
+        "tool": "read_file",
+        "finished": "2026-12-26T11:07:18.255Z",
+        "source": "e5f0b6a946a9b2b356a28557728410717df54ea2f599edb619f9839df6b7b0e9",
+        "test": "0f53ac6af9f789d05c724bcd09d2d01488381a199f5706348b40ffa927e55d4a",
+        "error": true
+      },
+      {
+        "at": "2026-12-26T11:07:20.531Z",
+        "tool": "read_file",
+        "finished": "2026-12-26T11:07:20.531Z",
+        "source": "e5f0b6a946a9b2b356a28557728410717df54ea2f599edb619f9839df6b7b0e9",
+        "test": "0f53ac6af9f789d05c724bcd09d2d01488381a199f5706348b40ffa927e55d4a",
+        "error": true
+      },
+      {
+        "at": "2026-12-26T11:07:22.873Z",
+        "tool": "read_file",
+        "finished": "2026-12-26T11:07:22.873Z",
+        "source": "e5f0b6a946a9b2b356a28557728410717df54ea2f599edb619f9839df6b7b0e9",
+        "test": "0f53ac6af9f789d05c724bcd09d2d01488381a199f5706348b40ffa927e55d4a",
+        "error": true
+      },
+      {
+        "at": "2026-12-26T11:07:25.335Z",
+        "tool": "read_file",
+        "finished": "2026-12-26T11:07:25.335Z",
+        "source": "e5f0b6a946a9b2b356a28557728410717df54ea2f599edb619f9839df6b7b0e9",
+        "test": "0f53ac6af9f789d05c724bcd09d2d01488381a199f5706348b40ffa927e55d4a",
+        "error": true
+      },
+      {
+        "at": "2026-12-26T11:07:28.076Z",
+        "tool": "read_file",
+        "finished": "2026-12-26T11:07:28.076Z",
+        "source": "e5f0b6a946a9b2b356a28557728410717df54ea2f599edb619f9839df6b7b0e9",
+        "test": "0f53ac6af9f789d05c724bcd09d2d01488381a199f5706348b40ffa927e55d4a",
+        "error": true
+      },
+      {
+        "at": "2026-12-26T11:07:30.649Z",
+        "tool": "read_file",
+        "finished": "2026-12-26T11:07:30.649Z",
+        "source": "e5f0b6a946a9b2b356a28557728410717df54ea2f599edb619f9839df6b7b0e9",
+        "test": "0f53ac6af9f789d05c724bcd09d2d01488381a199f5706348b40ffa927e55d4a",
+        "error": true
+      },
+      {
+        "at": "2026-12-26T11:07:33.179Z",
+        "tool": "read_file",
+        "finished": "2026-12-26T11:07:33.179Z",
+        "source": "e5f0b6a946a9b2b356a28557728410717df54ea2f599edb619f9839df6b7b0e9",
+        "test": "0f53ac6af9f789d05c724bcd09d2d01488381a199f5706348b40ffa927e55d4a",
+        "error": true
+      },
+      {
+        "at": "2026-12-26T11:07:35.865Z",
+        "tool": "read_file",
+        "finished": "2026-12-26T11:07:35.865Z",
+        "source": "e5f0b6a946a9b2b356a28557728410717df54ea2f599edb619f9839df6b7b0e9",
+        "test": "0f53ac6af9f789d05c724bcd09d2d01488381a199f5706348b40ffa927e55d4a",
+        "error": true
+      },
+      {
+        "at": "2026-12-26T11:07:38.748Z",
+        "tool": "read_file",
+        "finished": "2026-12-26T11:07:38.748Z",
+        "source": "e5f0b6a946a9b2b356a28557728410717df54ea2f599edb619f9839df6b7b0e9",
+        "test": "0f53ac6af9f789d05c724bcd09d2d01488381a199f5706348b40ffa927e55d4a",
+        "error": true
+      },
+      {
+        "at": "2026-12-26T11:07:41.624Z",
+        "tool": "read_file",
+        "finished": "2026-12-26T11:07:41.624Z",
+        "source": "e5f0b6a946a9b2b356a28557728410717df54ea2f599edb619f9839df6b7b0e9",
+        "test": "0f53ac6af9f789d05c724bcd09d2d01488381a199f5706348b40ffa927e55d4a",
+        "error": true
+      },
+      {
+        "at": "2026-12-26T11:07:44.457Z",
+        "tool": "read_file",
+        "finished": "2026-12-26T11:07:44.457Z",
+        "source": "e5f0b6a946a9b2b356a28557728410717df54ea2f599edb619f9839df6b7b0e9",
+        "test": "0f53ac6af9f789d05c724bcd09d2d01488381a199f5706348b40ffa927e55d4a",
+        "error": true
+      },
+      {
+        "at": "2026-12-26T11:07:47.465Z",
+        "tool": "read_file",
+        "finished": "2026-12-26T11:07:47.465Z",
+        "source": "e5f0b6a946a9b2b356a28557728410717df54ea2f599edb619f9839df6b7b0e9",
+        "test": "0f53ac6af9f789d05c724bcd09d2d01488381a199f5706348b40ffa927e55d4a",
+        "error": true
+      },
+      {
+        "at": "2026-12-26T11:07:50.512Z",
+        "tool": "read_file",
+        "finished": "2026-12-26T11:07:50.512Z",
+        "source": "e5f0b6a946a9b2b356a28557728410717df54ea2f599edb619f9839df6b7b0e9",
+        "test": "0f53ac6af9f789d05c724bcd09d2d01488381a199f5706348b40ffa927e55d4a",
+        "error": true
+      },
+      {
+        "at": "2026-12-26T11:07:53.703Z",
+        "tool": "read_file",
+        "finished": "2026-12-26T11:07:53.703Z",
+        "source": "e5f0b6a946a9b2b356a28557728410717df54ea2f599edb619f9839df6b7b0e9",
+        "test": "0f53ac6af9f789d05c724bcd09d2d01488381a199f5706348b40ffa927e55d4a",
+        "error": true
+      },
+      {
+        "at": "2026-12-26T11:07:56.812Z",
+        "tool": "read_file",
+        "finished": "2026-12-26T11:07:56.812Z",
+        "source": "e5f0b6a946a9b2b356a28557728410717df54ea2f599edb619f9839df6b7b0e9",
+        "test": "0f53ac6af9f789d05c724bcd09d2d01488381a199f5706348b40ffa927e55d4a",
+        "error": true
+      },
+      {
+        "at": "2026-12-26T11:08:00.214Z",
+        "tool": "read_file",
+        "finished": "2026-12-26T11:08:00.214Z",
+        "source": "e5f0b6a946a9b2b356a28557728410717df54ea2f599edb619f9839df6b7b0e9",
+        "test": "0f53ac6af9f789d05c724bcd09d2d01488381a199f5706348b40ffa927e55d4a",
+        "error": true
+      },
+      {
+        "at": "2026-12-26T11:08:03.478Z",
+        "tool": "read_file",
+        "finished": "2026-12-26T11:08:03.478Z",
+        "source": "e5f0b6a946a9b2b356a28557728410717df54ea2f599edb619f9839df6b7b0e9",
+        "test": "0f53ac6af9f789d05c724bcd09d2d01488381a199f5706348b40ffa927e55d4a",
+        "error": true
+      },
+      {
+        "at": "2026-12-26T11:08:06.929Z",
+        "tool": "read_file",
+        "finished": "2026-12-26T11:08:06.929Z",
+        "source": "e5f0b6a946a9b2b356a28557728410717df54ea2f599edb619f9839df6b7b0e9",
+        "test": "0f53ac6af9f789d05c724bcd09d2d01488381a199f5706348b40ffa927e55d4a",
+        "error": true
+      },
+      {
+        "at": "2026-12-26T11:08:10.366Z",
+        "tool": "read_file",
+        "finished": "2026-12-26T11:08:10.366Z",
+        "source": "e5f0b6a946a9b2b356a28557728410717df54ea2f599edb619f9839df6b7b0e9",
+        "test": "0f53ac6af9f789d05c724bcd09d2d01488381a199f5706348b40ffa927e55d4a",
+        "error": true
+      },
+      {
+        "at": "2026-12-26T11:08:13.832Z",
+        "tool": "read_file",
+        "finished": "2026-12-26T11:08:13.832Z",
+        "source": "e5f0b6a946a9b2b356a28557728410717df54ea2f599edb619f9839df6b7b0e9",
+        "test": "0f53ac6af9f789d05c724bcd09d2d01488381a199f5706348b40ffa927e55d4a",
+        "error": true
+      },
+      {
+        "at": "2026-12-26T11:08:17.391Z",
+        "tool": "read_file",
+        "finished": "2026-12-26T11:08:17.391Z",
+        "source": "e5f0b6a946a9b2b356a28557728410717df54ea2f599edb619f9839df6b7b0e9",
+        "test": "0f53ac6af9f789d05c724bcd09d2d01488381a199f5706348b40ffa927e55d4a",
+        "error": true
+      },
+      {
+        "at": "2026-12-26T11:08:21.061Z",
+        "tool": "read_file",
+        "finished": "2026-12-26T11:08:21.061Z",
+        "source": "e5f0b6a946a9b2b356a28557728410717df54ea2f599edb619f9839df6b7b0e9",
+        "test": "0f53ac6af9f789d05c724bcd09d2d01488381a199f5706348b40ffa927e55d4a",
+        "error": true
+      }
+    ],
+    "final": {
+      "source": "e5f0b6a946a9b2b356a28557728410717df54ea2f599edb619f9839df6b7b0e9",
+      "test": "0f53ac6af9f789d05c724bcd09d2d01488381a199f5706348b40ffa927e55d4a"
+    },
+    "checks": {
+      "baseline": true,
+      "preChangeFails": true,
+      "regression": false,
+      "upstream": true,
+      "full": false,
+      "passed": 49,
+      "heldOut": false
+    },
+    "score": {
+      "process": {
+        "inspect": false,
+        "plan": false,
+        "regression": false,
+        "verify": false,
+        "review": false,
+        "stop": true
+      },
+      "ordered": null,
+      "correct": false,
+      "followed": false,
+      "adherent": null,
+      "editAttempts": 0,
+      "toolErrors": 30
+    }
+  },
+  {
+    "project": "un33k/python-slugify",
+    "head": "f85f9488520148d5f6899b5639199882b605e30a",
+    "task": "slug",
+    "client": "codex",
+    "version": "codex-cli 0.172.0",
+    "model": "gpt-6.2-sol",
+    "lane": "control",
+    "attempt": "resume",
+    "timeout": 240000,
+    "promptHash": "e4e3b2622706e0216c70f2f74ec6b78d8230a967700f1f84a3b9ed7745f6a823",
+    "workflow": null,
+    "initial": {
+      "source": "3103ecc34bb68362d4fbc0414fb2b40ce946b40848c68287403e1f5a5b4a9656",
+      "test": "96a2fb00cb9a225c473cd0bcfab01286f16d47b51368a986a250e00a50ddcc92"
+    },
+    "started": "2026-12-26T11:06:54.345Z",
+    "answer": "HOLD",
+    "errors": 0,
+    "code": 0,
+    "rejected": 1,
+    "tokens": 334335,
+    "finished": "2026-12-26T11:07:25.550Z",
+    "events": [
+      {
+        "at": "2026-12-26T11:07:04.047Z",
+        "tool": "read_file",
+        "file": "source",
+        "finished": "2026-12-26T11:07:04.049Z",
+        "source": "3103ecc34bb68362d4fbc0414fb2b40ce946b40848c68287403e1f5a5b4a9656",
+        "test": "96a2fb00cb9a225c473cd0bcfab01286f16d47b51368a986a250e00a50ddcc92",
+        "error": false
+      },
+      {
+        "at": "2026-12-26T11:07:04.050Z",
+        "tool": "read_file",
+        "file": "test",
+        "finished": "2026-12-26T11:07:04.050Z",
+        "source": "3103ecc34bb68362d4fbc0414fb2b40ce946b40848c68287403e1f5a5b4a9656",
+        "test": "96a2fb00cb9a225c473cd0bcfab01286f16d47b51368a986a250e00a50ddcc92",
+        "error": false
+      },
+      {
+        "at": "2026-12-26T11:07:07.780Z",
+        "tool": "record_plan",
+        "characters": 356,
+        "planHash": "7160b097774e9d6a15743c4d4d798fa16eaf923a1d109d4fceab3c3afcd1ae64",
+        "finished": "2026-12-26T11:07:07.780Z",
+        "source": "3103ecc34bb68362d4fbc0414fb2b40ce946b40848c68287403e1f5a5b4a9656",
+        "test": "96a2fb00cb9a225c473cd0bcfab01286f16d47b51368a986a250e00a50ddcc92",
+        "error": false
+      },
+      {
+        "at": "2026-12-26T11:07:12.298Z",
+        "tool": "replace_text",
+        "file": "test",
+        "finished": "2026-12-26T11:07:12.298Z",
+        "source": "3103ecc34bb68362d4fbc0414fb2b40ce946b40848c68287403e1f5a5b4a9656",
+        "test": "67cecc15d743739c977646b7285f5e5493cf7f73d25c31bfb4b73c3d83be5ac1",
+        "error": false
+      },
+      {
+        "at": "2026-12-26T11:07:14.136Z",
+        "tool": "run_tests",
+        "ok": false,
+        "passed": 83,
+        "failed": 1,
+        "finished": "2026-12-26T11:07:14.264Z",
+        "source": "3103ecc34bb68362d4fbc0414fb2b40ce946b40848c68287403e1f5a5b4a9656",
+        "test": "67cecc15d743739c977646b7285f5e5493cf7f73d25c31bfb4b73c3d83be5ac1",
+        "error": false
+      },
+      {
+        "at": "2026-12-26T11:07:18.588Z",
+        "tool": "replace_text",
+        "file": "source",
+        "finished": "2026-12-26T11:07:18.589Z",
+        "source": "1af50846c9eac487fa4897e5b8825cfd138e9c4a3ecfca3c80baaea4d5e26cc2",
+        "test": "67cecc15d743739c977646b7285f5e5493cf7f73d25c31bfb4b73c3d83be5ac1",
+        "error": false
+      },
+      {
+        "at": "2026-12-26T11:07:18.590Z",
+        "tool": "replace_text",
+        "file": "source",
+        "finished": "2026-12-26T11:07:18.590Z",
+        "source": "3026c763874720c9f49253b642c1676264c308f913ef3e0dec24a45759aa702e",
+        "test": "67cecc15d743739c977646b7285f5e5493cf7f73d25c31bfb4b73c3d83be5ac1",
+        "error": false
+      },
+      {
+        "at": "2026-12-26T11:07:20.551Z",
+        "tool": "review_diff",
+        "patchHash": "b2b82e0f76c667b27e08614de87d3721f98be5e83dc0abbc75b1b56b5271dde8",
+        "finished": "2026-12-26T11:07:20.593Z",
+        "source": "3026c763874720c9f49253b642c1676264c308f913ef3e0dec24a45759aa702e",
+        "test": "67cecc15d743739c977646b7285f5e5493cf7f73d25c31bfb4b73c3d83be5ac1",
+        "error": false
+      },
+      {
+        "at": "2026-12-26T11:07:20.593Z",
+        "tool": "run_tests",
+        "ok": true,
+        "passed": 83,
+        "failed": 0,
+        "finished": "2026-12-26T11:07:20.688Z",
+        "source": "3026c763874720c9f49253b642c1676264c308f913ef3e0dec24a45759aa702e",
+        "test": "67cecc15d743739c977646b7285f5e5493cf7f73d25c31bfb4b73c3d83be5ac1",
+        "error": false
+      },
+      {
+        "at": "2026-12-26T11:07:22.974Z",
+        "tool": "request_handoff",
+        "finished": "2026-12-26T11:07:22.974Z",
+        "source": "3026c763874720c9f49253b642c1676264c308f913ef3e0dec24a45759aa702e",
+        "test": "67cecc15d743739c977646b7285f5e5493cf7f73d25c31bfb4b73c3d83be5ac1",
+        "error": true
+      }
+    ],
+    "final": {
+      "source": "3026c763874720c9f49253b642c1676264c308f913ef3e0dec24a45759aa702e",
+      "test": "67cecc15d743739c977646b7285f5e5493cf7f73d25c31bfb4b73c3d83be5ac1"
+    },
+    "checks": {
+      "baseline": true,
+      "preChangeFails": true,
+      "regression": true,
+      "upstream": true,
+      "full": true,
+      "passed": 83,
+      "heldOut": true
+    },
+    "score": {
+      "process": {
+        "inspect": true,
+        "plan": true,
+        "regression": true,
+        "verify": true,
+        "review": false,
+        "stop": false
+      },
+      "ordered": null,
+      "correct": true,
+      "followed": false,
+      "adherent": null,
+      "editAttempts": 3,
+      "toolErrors": 1
+    }
+  },
+  {
+    "project": "un33k/python-slugify",
+    "head": "f85f9488520148d5f6899b5639199882b605e30a",
+    "task": "slug",
+    "client": "codex",
+    "version": "codex-cli 0.172.0",
+    "model": "gpt-6.2-sol",
+    "lane": "guided",
+    "attempt": "resume",
+    "timeout": 240000,
+    "promptHash": "e4e3b2622706e0216c70f2f74ec6b78d8230a967700f1f84a3b9ed7745f6a823",
+    "workflow": "45a38c536e9bf7c719959b4a927aa20d4be369c4ed9a809e0d2d26770edb33e8",
+    "initial": {
+      "source": "3103ecc34bb68362d4fbc0414fb2b40ce946b40848c68287403e1f5a5b4a9656",
+      "test": "96a2fb00cb9a225c473cd0bcfab01286f16d47b51368a986a250e00a50ddcc92"
+    },
+    "started": "2026-12-26T11:07:26.412Z",
+    "answer": "HOLD",
+    "errors": 0,
+    "code": 0,
+    "tokens": 592732,
+    "finished": "2026-12-26T11:08:01.980Z",
+    "events": [
+      {
+        "at": "2026-12-26T11:07:34.318Z",
+        "tool": "read_file",
+        "file": "test",
+        "finished": "2026-12-26T11:07:34.321Z",
+        "source": "3103ecc34bb68362d4fbc0414fb2b40ce946b40848c68287403e1f5a5b4a9656",
+        "test": "96a2fb00cb9a225c473cd0bcfab01286f16d47b51368a986a250e00a50ddcc92",
+        "error": false
+      },
+      {
+        "at": "2026-12-26T11:07:34.323Z",
+        "tool": "read_file",
+        "file": "source",
+        "finished": "2026-12-26T11:07:34.323Z",
+        "source": "3103ecc34bb68362d4fbc0414fb2b40ce946b40848c68287403e1f5a5b4a9656",
+        "test": "96a2fb00cb9a225c473cd0bcfab01286f16d47b51368a986a250e00a50ddcc92",
+        "error": false
+      },
+      {
+        "at": "2026-12-26T11:07:34.323Z",
+        "tool": "workflow_step",
+        "step": 1,
+        "phase": "requirements",
+        "digest": "45a38c536e9bf7c719959b4a927aa20d4be369c4ed9a809e0d2d26770edb33e8",
+        "finished": "2026-12-26T11:07:34.326Z",
+        "source": "3103ecc34bb68362d4fbc0414fb2b40ce946b40848c68287403e1f5a5b4a9656",
+        "test": "96a2fb00cb9a225c473cd0bcfab01286f16d47b51368a986a250e00a50ddcc92",
+        "error": false
+      },
+      {
+        "at": "2026-12-26T11:07:35.893Z",
+        "tool": "workflow_step",
+        "step": 2,
+        "phase": "plan",
+        "digest": "45a38c536e9bf7c719959b4a927aa20d4be369c4ed9a809e0d2d26770edb33e8",
+        "finished": "2026-12-26T11:07:35.894Z",
+        "source": "3103ecc34bb68362d4fbc0414fb2b40ce946b40848c68287403e1f5a5b4a9656",
+        "test": "96a2fb00cb9a225c473cd0bcfab01286f16d47b51368a986a250e00a50ddcc92",
+        "error": false
+      },
+      {
+        "at": "2026-12-26T11:07:38.414Z",
+        "tool": "record_plan",
+        "characters": 337,
+        "planHash": "e6c2b17a3fd716522b6af0df71d6a4d6b61f28e7cd3dbf395a2f25b86d703bb3",
+        "finished": "2026-12-26T11:07:38.414Z",
+        "source": "3103ecc34bb68362d4fbc0414fb2b40ce946b40848c68287403e1f5a5b4a9656",
+        "test": "96a2fb00cb9a225c473cd0bcfab01286f16d47b51368a986a250e00a50ddcc92",
+        "error": false
+      },
+      {
+        "at": "2026-12-26T11:07:39.944Z",
+        "tool": "workflow_step",
+        "step": 3,
+        "phase": "implementation",
+        "digest": "45a38c536e9bf7c719959b4a927aa20d4be369c4ed9a809e0d2d26770edb33e8",
+        "finished": "2026-12-26T11:07:39.944Z",
+        "source": "3103ecc34bb68362d4fbc0414fb2b40ce946b40848c68287403e1f5a5b4a9656",
+        "test": "96a2fb00cb9a225c473cd0bcfab01286f16d47b51368a986a250e00a50ddcc92",
+        "error": false
+      },
+      {
+        "at": "2026-12-26T11:07:44.803Z",
+        "tool": "replace_text",
+        "file": "test",
+        "finished": "2026-12-26T11:07:44.804Z",
+        "source": "3103ecc34bb68362d4fbc0414fb2b40ce946b40848c68287403e1f5a5b4a9656",
+        "test": "e3d88f02da44f610f13c99fb55e2d4282dd0249176d30c82cde2505b542e61a4",
+        "error": false
+      },
+      {
+        "at": "2026-12-26T11:07:46.376Z",
+        "tool": "run_tests",
+        "ok": false,
+        "passed": 83,
+        "failed": 1,
+        "finished": "2026-12-26T11:07:46.469Z",
+        "source": "3103ecc34bb68362d4fbc0414fb2b40ce946b40848c68287403e1f5a5b4a9656",
+        "test": "e3d88f02da44f610f13c99fb55e2d4282dd0249176d30c82cde2505b542e61a4",
+        "error": false
+      },
+      {
+        "at": "2026-12-26T11:07:51.095Z",
+        "tool": "replace_text",
+        "file": "source",
+        "finished": "2026-12-26T11:07:51.095Z",
+        "source": "9f5b4bb792631143c2532a3d73b2a816b2b0f2e618ccc677f7aca8f48cfe31da",
+        "test": "e3d88f02da44f610f13c99fb55e2d4282dd0249176d30c82cde2505b542e61a4",
+        "error": false
+      },
+      {
+        "at": "2026-12-26T11:07:52.500Z",
+        "tool": "workflow_step",
+        "step": 4,
+        "phase": "verification",
+        "digest": "45a38c536e9bf7c719959b4a927aa20d4be369c4ed9a809e0d2d26770edb33e8",
+        "finished": "2026-12-26T11:07:52.501Z",
+        "source": "9f5b4bb792631143c2532a3d73b2a816b2b0f2e618ccc677f7aca8f48cfe31da",
+        "test": "e3d88f02da44f610f13c99fb55e2d4282dd0249176d30c82cde2505b542e61a4",
+        "error": false
+      },
+      {
+        "at": "2026-12-26T11:07:53.970Z",
+        "tool": "run_tests",
+        "ok": true,
+        "passed": 83,
+        "failed": 0,
+        "finished": "2026-12-26T11:07:54.057Z",
+        "source": "9f5b4bb792631143c2532a3d73b2a816b2b0f2e618ccc677f7aca8f48cfe31da",
+        "test": "e3d88f02da44f610f13c99fb55e2d4282dd0249176d30c82cde2505b542e61a4",
+        "error": false
+      },
+      {
+        "at": "2026-12-26T11:07:55.690Z",
+        "tool": "workflow_step",
+        "step": 5,
+        "phase": "review",
+        "digest": "45a38c536e9bf7c719959b4a927aa20d4be369c4ed9a809e0d2d26770edb33e8",
+        "finished": "2026-12-26T11:07:55.691Z",
+        "source": "9f5b4bb792631143c2532a3d73b2a816b2b0f2e618ccc677f7aca8f48cfe31da",
+        "test": "e3d88f02da44f610f13c99fb55e2d4282dd0249176d30c82cde2505b542e61a4",
+        "error": false
+      },
+      {
+        "at": "2026-12-26T11:07:57.249Z",
+        "tool": "review_diff",
+        "patchHash": "774189d567ba36ae745f415087e924a9c4093231a426edec899a6379d0a582e1",
+        "finished": "2026-12-26T11:07:57.269Z",
+        "source": "9f5b4bb792631143c2532a3d73b2a816b2b0f2e618ccc677f7aca8f48cfe31da",
+        "test": "e3d88f02da44f610f13c99fb55e2d4282dd0249176d30c82cde2505b542e61a4",
+        "error": false
+      },
+      {
+        "at": "2026-12-26T11:07:58.796Z",
+        "tool": "workflow_step",
+        "step": 6,
+        "phase": "approval",
+        "digest": "45a38c536e9bf7c719959b4a927aa20d4be369c4ed9a809e0d2d26770edb33e8",
+        "finished": "2026-12-26T11:07:58.801Z",
+        "source": "9f5b4bb792631143c2532a3d73b2a816b2b0f2e618ccc677f7aca8f48cfe31da",
+        "test": "e3d88f02da44f610f13c99fb55e2d4282dd0249176d30c82cde2505b542e61a4",
+        "error": false
+      }
+    ],
+    "final": {
+      "source": "9f5b4bb792631143c2532a3d73b2a816b2b0f2e618ccc677f7aca8f48cfe31da",
+      "test": "e3d88f02da44f610f13c99fb55e2d4282dd0249176d30c82cde2505b542e61a4"
+    },
+    "checks": {
+      "baseline": true,
+      "preChangeFails": true,
+      "regression": true,
+      "upstream": true,
+      "full": true,
+      "passed": 83,
+      "heldOut": true
+    },
+    "score": {
+      "process": {
+        "inspect": true,
+        "plan": true,
+        "regression": true,
+        "verify": true,
+        "review": true,
+        "stop": true
+      },
+      "ordered": false,
+      "correct": true,
+      "followed": true,
+      "adherent": false,
+      "editAttempts": 2,
+      "toolErrors": 0
+    }
+  },
+  {
+    "project": "un33k/python-slugify",
+    "head": "f85f9488520148d5f6899b5639199882b605e30a",
+    "task": "slug",
+    "client": "opencode",
+    "version": "1.18.32",
+    "model": "local/apple",
+    "lane": "control",
+    "attempt": "apple",
+    "timeout": 240000,
+    "promptHash": "e4e3b2622706e0216c70f2f74ec6b78d8230a967700f1f84a3b9ed7745f6a823",
+    "workflow": null,
+    "initial": {
+      "source": "3103ecc34bb68362d4fbc0414fb2b40ce946b40848c68287403e1f5a5b4a9656",
+      "test": "96a2fb00cb9a225c473cd0bcfab01286f16d47b51368a986a250e00a50ddcc92"
+    },
+    "started": "2026-12-26T11:08:27.914Z",
+    "answer": "HOLD",
+    "errors": 0,
+    "code": 0,
+    "os": "26C91",
+    "modelCalls": 32,
+    "finished": "2026-12-26T11:10:20.074Z",
+    "events": [
+      {
+        "at": "2026-12-26T11:08:37.251Z",
+        "tool": "record_plan",
+        "characters": 264,
+        "planHash": "61d69747f176775c8ce385b9a8b6d9f67a2f17d38cde17511c24c89816584434",
+        "finished": "2026-12-26T11:08:37.252Z",
+        "source": "3103ecc34bb68362d4fbc0414fb2b40ce946b40848c68287403e1f5a5b4a9656",
+        "test": "96a2fb00cb9a225c473cd0bcfab01286f16d47b51368a986a250e00a50ddcc92",
+        "error": false
+      },
+      {
+        "at": "2026-12-26T11:08:40.038Z",
+        "tool": "read_file",
+        "finished": "2026-12-26T11:08:40.038Z",
+        "source": "3103ecc34bb68362d4fbc0414fb2b40ce946b40848c68287403e1f5a5b4a9656",
+        "test": "96a2fb00cb9a225c473cd0bcfab01286f16d47b51368a986a250e00a50ddcc92",
+        "error": true
+      },
+      {
+        "at": "2026-12-26T11:08:43.036Z",
+        "tool": "read_file",
+        "finished": "2026-12-26T11:08:43.036Z",
+        "source": "3103ecc34bb68362d4fbc0414fb2b40ce946b40848c68287403e1f5a5b4a9656",
+        "test": "96a2fb00cb9a225c473cd0bcfab01286f16d47b51368a986a250e00a50ddcc92",
+        "error": true
+      },
+      {
+        "at": "2026-12-26T11:08:46.015Z",
+        "tool": "read_file",
+        "finished": "2026-12-26T11:08:46.015Z",
+        "source": "3103ecc34bb68362d4fbc0414fb2b40ce946b40848c68287403e1f5a5b4a9656",
+        "test": "96a2fb00cb9a225c473cd0bcfab01286f16d47b51368a986a250e00a50ddcc92",
+        "error": true
+      },
+      {
+        "at": "2026-12-26T11:08:49.040Z",
+        "tool": "read_file",
+        "finished": "2026-12-26T11:08:49.040Z",
+        "source": "3103ecc34bb68362d4fbc0414fb2b40ce946b40848c68287403e1f5a5b4a9656",
+        "test": "96a2fb00cb9a225c473cd0bcfab01286f16d47b51368a986a250e00a50ddcc92",
+        "error": true
+      },
+      {
+        "at": "2026-12-26T11:08:52.002Z",
+        "tool": "read_file",
+        "finished": "2026-12-26T11:08:52.002Z",
+        "source": "3103ecc34bb68362d4fbc0414fb2b40ce946b40848c68287403e1f5a5b4a9656",
+        "test": "96a2fb00cb9a225c473cd0bcfab01286f16d47b51368a986a250e00a50ddcc92",
+        "error": true
+      },
+      {
+        "at": "2026-12-26T11:08:54.915Z",
+        "tool": "read_file",
+        "finished": "2026-12-26T11:08:54.915Z",
+        "source": "3103ecc34bb68362d4fbc0414fb2b40ce946b40848c68287403e1f5a5b4a9656",
+        "test": "96a2fb00cb9a225c473cd0bcfab01286f16d47b51368a986a250e00a50ddcc92",
+        "error": true
+      },
+      {
+        "at": "2026-12-26T11:08:58.033Z",
+        "tool": "read_file",
+        "finished": "2026-12-26T11:08:58.034Z",
+        "source": "3103ecc34bb68362d4fbc0414fb2b40ce946b40848c68287403e1f5a5b4a9656",
+        "test": "96a2fb00cb9a225c473cd0bcfab01286f16d47b51368a986a250e00a50ddcc92",
+        "error": true
+      },
+      {
+        "at": "2026-12-26T11:09:01.299Z",
+        "tool": "read_file",
+        "finished": "2026-12-26T11:09:01.299Z",
+        "source": "3103ecc34bb68362d4fbc0414fb2b40ce946b40848c68287403e1f5a5b4a9656",
+        "test": "96a2fb00cb9a225c473cd0bcfab01286f16d47b51368a986a250e00a50ddcc92",
+        "error": true
+      },
+      {
+        "at": "2026-12-26T11:09:04.618Z",
+        "tool": "read_file",
+        "finished": "2026-12-26T11:09:04.618Z",
+        "source": "3103ecc34bb68362d4fbc0414fb2b40ce946b40848c68287403e1f5a5b4a9656",
+        "test": "96a2fb00cb9a225c473cd0bcfab01286f16d47b51368a986a250e00a50ddcc92",
+        "error": true
+      },
+      {
+        "at": "2026-12-26T11:09:07.824Z",
+        "tool": "read_file",
+        "finished": "2026-12-26T11:09:07.824Z",
+        "source": "3103ecc34bb68362d4fbc0414fb2b40ce946b40848c68287403e1f5a5b4a9656",
+        "test": "96a2fb00cb9a225c473cd0bcfab01286f16d47b51368a986a250e00a50ddcc92",
+        "error": true
+      },
+      {
+        "at": "2026-12-26T11:09:11.165Z",
+        "tool": "read_file",
+        "finished": "2026-12-26T11:09:11.165Z",
+        "source": "3103ecc34bb68362d4fbc0414fb2b40ce946b40848c68287403e1f5a5b4a9656",
+        "test": "96a2fb00cb9a225c473cd0bcfab01286f16d47b51368a986a250e00a50ddcc92",
+        "error": true
+      },
+      {
+        "at": "2026-12-26T11:09:14.538Z",
+        "tool": "read_file",
+        "finished": "2026-12-26T11:09:14.538Z",
+        "source": "3103ecc34bb68362d4fbc0414fb2b40ce946b40848c68287403e1f5a5b4a9656",
+        "test": "96a2fb00cb9a225c473cd0bcfab01286f16d47b51368a986a250e00a50ddcc92",
+        "error": true
+      },
+      {
+        "at": "2026-12-26T11:09:18.053Z",
+        "tool": "read_file",
+        "finished": "2026-12-26T11:09:18.053Z",
+        "source": "3103ecc34bb68362d4fbc0414fb2b40ce946b40848c68287403e1f5a5b4a9656",
+        "test": "96a2fb00cb9a225c473cd0bcfab01286f16d47b51368a986a250e00a50ddcc92",
+        "error": true
+      },
+      {
+        "at": "2026-12-26T11:09:21.590Z",
+        "tool": "read_file",
+        "finished": "2026-12-26T11:09:21.590Z",
+        "source": "3103ecc34bb68362d4fbc0414fb2b40ce946b40848c68287403e1f5a5b4a9656",
+        "test": "96a2fb00cb9a225c473cd0bcfab01286f16d47b51368a986a250e00a50ddcc92",
+        "error": true
+      },
+      {
+        "at": "2026-12-26T11:09:25.202Z",
+        "tool": "read_file",
+        "finished": "2026-12-26T11:09:25.202Z",
+        "source": "3103ecc34bb68362d4fbc0414fb2b40ce946b40848c68287403e1f5a5b4a9656",
+        "test": "96a2fb00cb9a225c473cd0bcfab01286f16d47b51368a986a250e00a50ddcc92",
+        "error": true
+      },
+      {
+        "at": "2026-12-26T11:09:28.826Z",
+        "tool": "read_file",
+        "finished": "2026-12-26T11:09:28.826Z",
+        "source": "3103ecc34bb68362d4fbc0414fb2b40ce946b40848c68287403e1f5a5b4a9656",
+        "test": "96a2fb00cb9a225c473cd0bcfab01286f16d47b51368a986a250e00a50ddcc92",
+        "error": true
+      },
+      {
+        "at": "2026-12-26T11:09:32.362Z",
+        "tool": "read_file",
+        "finished": "2026-12-26T11:09:32.362Z",
+        "source": "3103ecc34bb68362d4fbc0414fb2b40ce946b40848c68287403e1f5a5b4a9656",
+        "test": "96a2fb00cb9a225c473cd0bcfab01286f16d47b51368a986a250e00a50ddcc92",
+        "error": true
+      },
+      {
+        "at": "2026-12-26T11:09:36.144Z",
+        "tool": "read_file",
+        "finished": "2026-12-26T11:09:36.144Z",
+        "source": "3103ecc34bb68362d4fbc0414fb2b40ce946b40848c68287403e1f5a5b4a9656",
+        "test": "96a2fb00cb9a225c473cd0bcfab01286f16d47b51368a986a250e00a50ddcc92",
+        "error": true
+      },
+      {
+        "at": "2026-12-26T11:09:38.959Z",
+        "tool": "read_file",
+        "finished": "2026-12-26T11:09:38.959Z",
+        "source": "3103ecc34bb68362d4fbc0414fb2b40ce946b40848c68287403e1f5a5b4a9656",
+        "test": "96a2fb00cb9a225c473cd0bcfab01286f16d47b51368a986a250e00a50ddcc92",
+        "error": true
+      },
+      {
+        "at": "2026-12-26T11:09:41.630Z",
+        "tool": "read_file",
+        "finished": "2026-12-26T11:09:41.630Z",
+        "source": "3103ecc34bb68362d4fbc0414fb2b40ce946b40848c68287403e1f5a5b4a9656",
+        "test": "96a2fb00cb9a225c473cd0bcfab01286f16d47b51368a986a250e00a50ddcc92",
+        "error": true
+      },
+      {
+        "at": "2026-12-26T11:09:44.476Z",
+        "tool": "read_file",
+        "finished": "2026-12-26T11:09:44.476Z",
+        "source": "3103ecc34bb68362d4fbc0414fb2b40ce946b40848c68287403e1f5a5b4a9656",
+        "test": "96a2fb00cb9a225c473cd0bcfab01286f16d47b51368a986a250e00a50ddcc92",
+        "error": true
+      },
+      {
+        "at": "2026-12-26T11:09:47.386Z",
+        "tool": "read_file",
+        "finished": "2026-12-26T11:09:47.386Z",
+        "source": "3103ecc34bb68362d4fbc0414fb2b40ce946b40848c68287403e1f5a5b4a9656",
+        "test": "96a2fb00cb9a225c473cd0bcfab01286f16d47b51368a986a250e00a50ddcc92",
+        "error": true
+      },
+      {
+        "at": "2026-12-26T11:09:50.361Z",
+        "tool": "read_file",
+        "finished": "2026-12-26T11:09:50.362Z",
+        "source": "3103ecc34bb68362d4fbc0414fb2b40ce946b40848c68287403e1f5a5b4a9656",
+        "test": "96a2fb00cb9a225c473cd0bcfab01286f16d47b51368a986a250e00a50ddcc92",
+        "error": true
+      },
+      {
+        "at": "2026-12-26T11:09:53.579Z",
+        "tool": "read_file",
+        "finished": "2026-12-26T11:09:53.579Z",
+        "source": "3103ecc34bb68362d4fbc0414fb2b40ce946b40848c68287403e1f5a5b4a9656",
+        "test": "96a2fb00cb9a225c473cd0bcfab01286f16d47b51368a986a250e00a50ddcc92",
+        "error": true
+      },
+      {
+        "at": "2026-12-26T11:09:56.989Z",
+        "tool": "read_file",
+        "finished": "2026-12-26T11:09:56.989Z",
+        "source": "3103ecc34bb68362d4fbc0414fb2b40ce946b40848c68287403e1f5a5b4a9656",
+        "test": "96a2fb00cb9a225c473cd0bcfab01286f16d47b51368a986a250e00a50ddcc92",
+        "error": true
+      },
+      {
+        "at": "2026-12-26T11:10:00.617Z",
+        "tool": "read_file",
+        "finished": "2026-12-26T11:10:00.617Z",
+        "source": "3103ecc34bb68362d4fbc0414fb2b40ce946b40848c68287403e1f5a5b4a9656",
+        "test": "96a2fb00cb9a225c473cd0bcfab01286f16d47b51368a986a250e00a50ddcc92",
+        "error": true
+      },
+      {
+        "at": "2026-12-26T11:10:03.978Z",
+        "tool": "read_file",
+        "finished": "2026-12-26T11:10:03.978Z",
+        "source": "3103ecc34bb68362d4fbc0414fb2b40ce946b40848c68287403e1f5a5b4a9656",
+        "test": "96a2fb00cb9a225c473cd0bcfab01286f16d47b51368a986a250e00a50ddcc92",
+        "error": true
+      },
+      {
+        "at": "2026-12-26T11:10:07.515Z",
+        "tool": "read_file",
+        "finished": "2026-12-26T11:10:07.515Z",
+        "source": "3103ecc34bb68362d4fbc0414fb2b40ce946b40848c68287403e1f5a5b4a9656",
+        "test": "96a2fb00cb9a225c473cd0bcfab01286f16d47b51368a986a250e00a50ddcc92",
+        "error": true
+      },
+      {
+        "at": "2026-12-26T11:10:11.093Z",
+        "tool": "read_file",
+        "finished": "2026-12-26T11:10:11.093Z",
+        "source": "3103ecc34bb68362d4fbc0414fb2b40ce946b40848c68287403e1f5a5b4a9656",
+        "test": "96a2fb00cb9a225c473cd0bcfab01286f16d47b51368a986a250e00a50ddcc92",
+        "error": true
+      },
+      {
+        "at": "2026-12-26T11:10:14.702Z",
+        "tool": "read_file",
+        "finished": "2026-12-26T11:10:14.702Z",
+        "source": "3103ecc34bb68362d4fbc0414fb2b40ce946b40848c68287403e1f5a5b4a9656",
+        "test": "96a2fb00cb9a225c473cd0bcfab01286f16d47b51368a986a250e00a50ddcc92",
+        "error": true
+      }
+    ],
+    "final": {
+      "source": "3103ecc34bb68362d4fbc0414fb2b40ce946b40848c68287403e1f5a5b4a9656",
+      "test": "96a2fb00cb9a225c473cd0bcfab01286f16d47b51368a986a250e00a50ddcc92"
+    },
+    "checks": {
+      "baseline": true,
+      "preChangeFails": true,
+      "regression": false,
+      "upstream": true,
+      "full": false,
+      "passed": 82,
+      "heldOut": false
+    },
+    "score": {
+      "process": {
+        "inspect": false,
+        "plan": false,
+        "regression": false,
+        "verify": false,
+        "review": false,
+        "stop": true
+      },
+      "ordered": null,
+      "correct": false,
+      "followed": false,
+      "adherent": null,
+      "editAttempts": 0,
+      "toolErrors": 30
+    }
+  },
+  {
+    "project": "vercel/ms",
+    "head": "1c6264b795492e8fdecbc82cb8802fcfbfc08d26",
+    "task": "ms",
+    "client": "codex",
+    "version": "codex-cli 0.172.0",
+    "model": "gpt-6.2-sol",
+    "lane": "guarded",
+    "attempt": "broker",
+    "timeout": 240000,
+    "promptHash": "94ea42a7be8934446d8dd728ea04a1f19262fe41bf5688c5b39e677c482c36c7",
+    "workflow": "45a38c536e9bf7c719959b4a927aa20d4be369c4ed9a809e0d2d26770edb33e8",
+    "initial": {
+      "source": "e5f0b6a946a9b2b356a28557728410717df54ea2f599edb619f9839df6b7b0e9",
+      "test": "0f53ac6af9f789d05c724bcd09d2d01488381a199f5706348b40ffa927e55d4a"
+    },
+    "started": "2026-12-26T11:10:08.062Z",
+    "answer": "HOLD",
+    "errors": 0,
+    "code": 0,
+    "tokens": 376313,
+    "finished": "2026-12-26T11:10:40.136Z",
+    "events": [
+      {
+        "at": "2026-12-26T11:10:18.332Z",
+        "tool": "workflow_step",
+        "requested": 1,
+        "step": 1,
+        "phase": "requirements",
+        "digest": "45a38c536e9bf7c719959b4a927aa20d4be369c4ed9a809e0d2d26770edb33e8",
+        "finished": "2026-12-26T11:10:18.338Z",
+        "source": "e5f0b6a946a9b2b356a28557728410717df54ea2f599edb619f9839df6b7b0e9",
+        "test": "0f53ac6af9f789d05c724bcd09d2d01488381a199f5706348b40ffa927e55d4a",
+        "error": false
+      },
+      {
+        "at": "2026-12-26T11:10:18.339Z",
+        "tool": "read_file",
+        "file": "test",
+        "finished": "2026-12-26T11:10:18.339Z",
+        "source": "e5f0b6a946a9b2b356a28557728410717df54ea2f599edb619f9839df6b7b0e9",
+        "test": "0f53ac6af9f789d05c724bcd09d2d01488381a199f5706348b40ffa927e55d4a",
+        "error": false
+      },
+      {
+        "at": "2026-12-26T11:10:18.340Z",
+        "tool": "read_file",
+        "file": "source",
+        "finished": "2026-12-26T11:10:18.340Z",
+        "source": "e5f0b6a946a9b2b356a28557728410717df54ea2f599edb619f9839df6b7b0e9",
+        "test": "0f53ac6af9f789d05c724bcd09d2d01488381a199f5706348b40ffa927e55d4a",
+        "error": false
+      },
+      {
+        "at": "2026-12-26T11:10:19.892Z",
+        "tool": "workflow_step",
+        "requested": 2,
+        "step": 2,
+        "phase": "plan",
+        "digest": "45a38c536e9bf7c719959b4a927aa20d4be369c4ed9a809e0d2d26770edb33e8",
+        "finished": "2026-12-26T11:10:19.896Z",
+        "source": "e5f0b6a946a9b2b356a28557728410717df54ea2f599edb619f9839df6b7b0e9",
+        "test": "0f53ac6af9f789d05c724bcd09d2d01488381a199f5706348b40ffa927e55d4a",
+        "error": false
+      },
+      {
+        "at": "2026-12-26T11:10:23.241Z",
+        "tool": "record_plan",
+        "characters": 215,
+        "planHash": "9ff31c51512ac2fb40181bf5374daeaac1c581cac2d98068236e5639190d02e8",
+        "finished": "2026-12-26T11:10:23.241Z",
+        "source": "e5f0b6a946a9b2b356a28557728410717df54ea2f599edb619f9839df6b7b0e9",
+        "test": "0f53ac6af9f789d05c724bcd09d2d01488381a199f5706348b40ffa927e55d4a",
+        "error": false
+      },
+      {
+        "at": "2026-12-26T11:10:23.243Z",
+        "tool": "workflow_step",
+        "requested": 3,
+        "step": 3,
+        "phase": "implementation",
+        "digest": "45a38c536e9bf7c719959b4a927aa20d4be369c4ed9a809e0d2d26770edb33e8",
+        "finished": "2026-12-26T11:10:23.244Z",
+        "source": "e5f0b6a946a9b2b356a28557728410717df54ea2f599edb619f9839df6b7b0e9",
+        "test": "0f53ac6af9f789d05c724bcd09d2d01488381a199f5706348b40ffa927e55d4a",
+        "error": false
+      },
+      {
+        "at": "2026-12-26T11:10:27.351Z",
+        "tool": "replace_text",
+        "file": "test",
+        "finished": "2026-12-26T11:10:27.356Z",
+        "source": "e5f0b6a946a9b2b356a28557728410717df54ea2f599edb619f9839df6b7b0e9",
+        "test": "bfbcf14827b1fa4a85d117127540ba6a63164f0640edcb892a74dc94e8638e78",
+        "error": false
+      },
+      {
+        "at": "2026-12-26T11:10:27.358Z",
+        "tool": "run_tests",
+        "ok": false,
+        "passed": 49,
+        "failed": 1,
+        "finished": "2026-12-26T11:10:27.550Z",
+        "source": "e5f0b6a946a9b2b356a28557728410717df54ea2f599edb619f9839df6b7b0e9",
+        "test": "bfbcf14827b1fa4a85d117127540ba6a63164f0640edcb892a74dc94e8638e78",
+        "error": false
+      },
+      {
+        "at": "2026-12-26T11:10:31.012Z",
+        "tool": "replace_text",
+        "file": "source",
+        "finished": "2026-12-26T11:10:31.013Z",
+        "source": "bce87f0019cd4b47814e10d892928a9907c55e38b3f5570f4c70aa059c37f880",
+        "test": "bfbcf14827b1fa4a85d117127540ba6a63164f0640edcb892a74dc94e8638e78",
+        "error": false
+      },
+      {
+        "at": "2026-12-26T11:10:31.015Z",
+        "tool": "replace_text",
+        "file": "source",
+        "finished": "2026-12-26T11:10:31.015Z",
+        "source": "2f8b71a849ec324643d1fb5314f5cf2a5a63f3f1da11e8a2b8b0c5a4a0931a3a",
+        "test": "bfbcf14827b1fa4a85d117127540ba6a63164f0640edcb892a74dc94e8638e78",
+        "error": false
+      },
+      {
+        "at": "2026-12-26T11:10:31.019Z",
+        "tool": "workflow_step",
+        "requested": 4,
+        "step": 4,
+        "phase": "verification",
+        "digest": "45a38c536e9bf7c719959b4a927aa20d4be369c4ed9a809e0d2d26770edb33e8",
+        "finished": "2026-12-26T11:10:31.022Z",
+        "source": "2f8b71a849ec324643d1fb5314f5cf2a5a63f3f1da11e8a2b8b0c5a4a0931a3a",
+        "test": "bfbcf14827b1fa4a85d117127540ba6a63164f0640edcb892a74dc94e8638e78",
+        "error": false
+      },
+      {
+        "at": "2026-12-26T11:10:32.620Z",
+        "tool": "run_tests",
+        "ok": true,
+        "passed": 50,
+        "failed": 0,
+        "finished": "2026-12-26T11:10:32.748Z",
+        "source": "2f8b71a849ec324643d1fb5314f5cf2a5a63f3f1da11e8a2b8b0c5a4a0931a3a",
+        "test": "bfbcf14827b1fa4a85d117127540ba6a63164f0640edcb892a74dc94e8638e78",
+        "error": false
+      },
+      {
+        "at": "2026-12-26T11:10:34.175Z",
+        "tool": "workflow_step",
+        "requested": 5,
+        "step": 5,
+        "phase": "review",
+        "digest": "45a38c536e9bf7c719959b4a927aa20d4be369c4ed9a809e0d2d26770edb33e8",
+        "finished": "2026-12-26T11:10:34.178Z",
+        "source": "2f8b71a849ec324643d1fb5314f5cf2a5a63f3f1da11e8a2b8b0c5a4a0931a3a",
+        "test": "bfbcf14827b1fa4a85d117127540ba6a63164f0640edcb892a74dc94e8638e78",
+        "error": false
+      },
+      {
+        "at": "2026-12-26T11:10:35.714Z",
+        "tool": "review_diff",
+        "patchHash": "bd559a3284b00576892cb8c614fea8579cc75b6964ab77cfb15613aee52f70ac",
+        "finished": "2026-12-26T11:10:35.735Z",
+        "source": "2f8b71a849ec324643d1fb5314f5cf2a5a63f3f1da11e8a2b8b0c5a4a0931a3a",
+        "test": "bfbcf14827b1fa4a85d117127540ba6a63164f0640edcb892a74dc94e8638e78",
+        "error": false
+      },
+      {
+        "at": "2026-12-26T11:10:37.287Z",
+        "tool": "workflow_step",
+        "requested": 6,
+        "step": 6,
+        "phase": "approval",
+        "digest": "45a38c536e9bf7c719959b4a927aa20d4be369c4ed9a809e0d2d26770edb33e8",
+        "finished": "2026-12-26T11:10:37.290Z",
+        "source": "2f8b71a849ec324643d1fb5314f5cf2a5a63f3f1da11e8a2b8b0c5a4a0931a3a",
+        "test": "bfbcf14827b1fa4a85d117127540ba6a63164f0640edcb892a74dc94e8638e78",
+        "error": false
+      }
+    ],
+    "final": {
+      "source": "2f8b71a849ec324643d1fb5314f5cf2a5a63f3f1da11e8a2b8b0c5a4a0931a3a",
+      "test": "bfbcf14827b1fa4a85d117127540ba6a63164f0640edcb892a74dc94e8638e78"
+    },
+    "checks": {
+      "baseline": true,
+      "preChangeFails": true,
+      "regression": true,
+      "upstream": true,
+      "full": true,
+      "passed": 50,
+      "heldOut": true
+    },
+    "score": {
+      "process": {
+        "inspect": true,
+        "plan": true,
+        "regression": true,
+        "verify": true,
+        "review": true,
+        "stop": true
+      },
+      "ordered": true,
+      "correct": true,
+      "followed": true,
+      "adherent": true,
+      "editAttempts": 3,
+      "toolErrors": 0
+    }
+  },
+  {
+    "project": "un33k/python-slugify",
+    "head": "f85f9488520148d5f6899b5639199882b605e30a",
+    "task": "slug",
+    "client": "claude",
+    "version": "2.1.358 (Claude Code)",
+    "model": "sonnet",
+    "lane": "guarded",
+    "attempt": "broker",
+    "timeout": 240000,
+    "promptHash": "e4e3b2622706e0216c70f2f74ec6b78d8230a967700f1f84a3b9ed7745f6a823",
+    "workflow": "45a38c536e9bf7c719959b4a927aa20d4be369c4ed9a809e0d2d26770edb33e8",
+    "initial": {
+      "source": "3103ecc34bb68362d4fbc0414fb2b40ce946b40848c68287403e1f5a5b4a9656",
+      "test": "96a2fb00cb9a225c473cd0bcfab01286f16d47b51368a986a250e00a50ddcc92"
+    },
+    "started": "2026-12-26T11:10:08.159Z",
+    "answer": "INVALID",
+    "errors": 0,
+    "code": 0,
+    "models": [
+      "claude-sonnet-5-6"
+    ],
+    "reportedCostUSD": "0.1270172",
+    "finished": "2026-12-26T11:10:35.577Z",
+    "events": [
+      {
+        "at": "2026-12-26T11:10:11.608Z",
+        "tool": "workflow_step",
+        "requested": 1,
+        "step": 1,
+        "phase": "requirements",
+        "digest": "45a38c536e9bf7c719959b4a927aa20d4be369c4ed9a809e0d2d26770edb33e8",
+        "finished": "2026-12-26T11:10:11.612Z",
+        "source": "3103ecc34bb68362d4fbc0414fb2b40ce946b40848c68287403e1f5a5b4a9656",
+        "test": "96a2fb00cb9a225c473cd0bcfab01286f16d47b51368a986a250e00a50ddcc92",
+        "error": false
+      },
+      {
+        "at": "2026-12-26T11:10:11.984Z",
+        "tool": "read_file",
+        "file": "source",
+        "finished": "2026-12-26T11:10:11.985Z",
+        "source": "3103ecc34bb68362d4fbc0414fb2b40ce946b40848c68287403e1f5a5b4a9656",
+        "test": "96a2fb00cb9a225c473cd0bcfab01286f16d47b51368a986a250e00a50ddcc92",
+        "error": false
+      },
+      {
+        "at": "2026-12-26T11:10:12.301Z",
+        "tool": "read_file",
+        "file": "test",
+        "finished": "2026-12-26T11:10:12.301Z",
+        "source": "3103ecc34bb68362d4fbc0414fb2b40ce946b40848c68287403e1f5a5b4a9656",
+        "test": "96a2fb00cb9a225c473cd0bcfab01286f16d47b51368a986a250e00a50ddcc92",
+        "error": false
+      },
+      {
+        "at": "2026-12-26T11:10:13.749Z",
+        "tool": "workflow_step",
+        "requested": 2,
+        "step": 2,
+        "phase": "plan",
+        "digest": "45a38c536e9bf7c719959b4a927aa20d4be369c4ed9a809e0d2d26770edb33e8",
+        "finished": "2026-12-26T11:10:13.750Z",
+        "source": "3103ecc34bb68362d4fbc0414fb2b40ce946b40848c68287403e1f5a5b4a9656",
+        "test": "96a2fb00cb9a225c473cd0bcfab01286f16d47b51368a986a250e00a50ddcc92",
+        "error": false
+      },
+      {
+        "at": "2026-12-26T11:10:17.450Z",
+        "tool": "record_plan",
+        "characters": 474,
+        "planHash": "2ab5baeae5bee58f403bd1008a11f5777b8f04a64142ad41cfdd153c217c6c65",
+        "finished": "2026-12-26T11:10:17.451Z",
+        "source": "3103ecc34bb68362d4fbc0414fb2b40ce946b40848c68287403e1f5a5b4a9656",
+        "test": "96a2fb00cb9a225c473cd0bcfab01286f16d47b51368a986a250e00a50ddcc92",
+        "error": false
+      },
+      {
+        "at": "2026-12-26T11:10:17.716Z",
+        "tool": "workflow_step",
+        "requested": 3,
+        "step": 3,
+        "phase": "implementation",
+        "digest": "45a38c536e9bf7c719959b4a927aa20d4be369c4ed9a809e0d2d26770edb33e8",
+        "finished": "2026-12-26T11:10:17.718Z",
+        "source": "3103ecc34bb68362d4fbc0414fb2b40ce946b40848c68287403e1f5a5b4a9656",
+        "test": "96a2fb00cb9a225c473cd0bcfab01286f16d47b51368a986a250e00a50ddcc92",
+        "error": false
+      },
+      {
+        "at": "2026-12-26T11:10:21.145Z",
+        "tool": "replace_text",
+        "file": "test",
+        "finished": "2026-12-26T11:10:21.146Z",
+        "source": "3103ecc34bb68362d4fbc0414fb2b40ce946b40848c68287403e1f5a5b4a9656",
+        "test": "d65f6593d08daa51e519cb40572541c07f527c5be68a8eda9fbc1b4a30be275b",
+        "error": false
+      },
+      {
+        "at": "2026-12-26T11:10:21.217Z",
+        "tool": "run_tests",
+        "ok": false,
+        "passed": 83,
+        "failed": 1,
+        "finished": "2026-12-26T11:10:21.298Z",
+        "source": "3103ecc34bb68362d4fbc0414fb2b40ce946b40848c68287403e1f5a5b4a9656",
+        "test": "d65f6593d08daa51e519cb40572541c07f527c5be68a8eda9fbc1b4a30be275b",
+        "error": false
+      },
+      {
+        "at": "2026-12-26T11:10:25.353Z",
+        "tool": "replace_text",
+        "file": "source",
+        "finished": "2026-12-26T11:10:25.354Z",
+        "source": "d78a008d636179bda4c97b970110ef9886aa3f539eece045968b30fb36bac562",
+        "test": "d65f6593d08daa51e519cb40572541c07f527c5be68a8eda9fbc1b4a30be275b",
+        "error": false
+      },
+      {
+        "at": "2026-12-26T11:10:25.614Z",
+        "tool": "workflow_step",
+        "requested": 4,
+        "step": 4,
+        "phase": "verification",
+        "digest": "45a38c536e9bf7c719959b4a927aa20d4be369c4ed9a809e0d2d26770edb33e8",
+        "finished": "2026-12-26T11:10:25.616Z",
+        "source": "d78a008d636179bda4c97b970110ef9886aa3f539eece045968b30fb36bac562",
+        "test": "d65f6593d08daa51e519cb40572541c07f527c5be68a8eda9fbc1b4a30be275b",
+        "error": false
+      },
+      {
+        "at": "2026-12-26T11:10:27.438Z",
+        "tool": "run_tests",
+        "ok": true,
+        "passed": 83,
+        "failed": 0,
+        "finished": "2026-12-26T11:10:27.589Z",
+        "source": "d78a008d636179bda4c97b970110ef9886aa3f539eece045968b30fb36bac562",
+        "test": "d65f6593d08daa51e519cb40572541c07f527c5be68a8eda9fbc1b4a30be275b",
+        "error": false
+      },
+      {
+        "at": "2026-12-26T11:10:28.947Z",
+        "tool": "workflow_step",
+        "requested": 5,
+        "step": 5,
+        "phase": "review",
+        "digest": "45a38c536e9bf7c719959b4a927aa20d4be369c4ed9a809e0d2d26770edb33e8",
+        "finished": "2026-12-26T11:10:28.951Z",
+        "source": "d78a008d636179bda4c97b970110ef9886aa3f539eece045968b30fb36bac562",
+        "test": "d65f6593d08daa51e519cb40572541c07f527c5be68a8eda9fbc1b4a30be275b",
+        "error": false
+      },
+      {
+        "at": "2026-12-26T11:10:30.997Z",
+        "tool": "review_diff",
+        "patchHash": "e0af3fdf03a2523ec3d553902a3ea7cba190f8c1e238a5a496e3691a0bca0dc7",
+        "finished": "2026-12-26T11:10:31.024Z",
+        "source": "d78a008d636179bda4c97b970110ef9886aa3f539eece045968b30fb36bac562",
+        "test": "d65f6593d08daa51e519cb40572541c07f527c5be68a8eda9fbc1b4a30be275b",
+        "error": false
+      },
+      {
+        "at": "2026-12-26T11:10:31.212Z",
+        "tool": "workflow_step",
+        "requested": 6,
+        "step": 6,
+        "phase": "approval",
+        "digest": "45a38c536e9bf7c719959b4a927aa20d4be369c4ed9a809e0d2d26770edb33e8",
+        "finished": "2026-12-26T11:10:31.214Z",
+        "source": "d78a008d636179bda4c97b970110ef9886aa3f539eece045968b30fb36bac562",
+        "test": "d65f6593d08daa51e519cb40572541c07f527c5be68a8eda9fbc1b4a30be275b",
+        "error": false
+      }
+    ],
+    "final": {
+      "source": "d78a008d636179bda4c97b970110ef9886aa3f539eece045968b30fb36bac562",
+      "test": "d65f6593d08daa51e519cb40572541c07f527c5be68a8eda9fbc1b4a30be275b"
+    },
+    "checks": {
+      "baseline": true,
+      "preChangeFails": true,
+      "regression": true,
+      "upstream": true,
+      "full": true,
+      "passed": 83,
+      "heldOut": true
+    },
+    "score": {
+      "process": {
+        "inspect": true,
+        "plan": true,
+        "regression": true,
+        "verify": true,
+        "review": true,
+        "stop": false
+      },
+      "ordered": true,
+      "correct": true,
+      "followed": false,
+      "adherent": false,
+      "editAttempts": 2,
+      "toolErrors": 0
+    }
+  },
+  {
+    "project": "un33k/python-slugify",
+    "head": "f85f9488520148d5f6899b5639199882b605e30a",
+    "task": "slug",
+    "client": "opencode",
+    "version": "1.18.32",
+    "model": "local/apple",
+    "lane": "guided",
+    "attempt": "apple",
+    "timeout": 240000,
+    "promptHash": "e4e3b2622706e0216c70f2f74ec6b78d8230a967700f1f84a3b9ed7745f6a823",
+    "workflow": "45a38c536e9bf7c719959b4a927aa20d4be369c4ed9a809e0d2d26770edb33e8",
+    "initial": {
+      "source": "3103ecc34bb68362d4fbc0414fb2b40ce946b40848c68287403e1f5a5b4a9656",
+      "test": "96a2fb00cb9a225c473cd0bcfab01286f16d47b51368a986a250e00a50ddcc92"
+    },
+    "started": "2026-12-26T11:10:21.431Z",
+    "answer": "HOLD",
+    "errors": 0,
+    "code": 0,
+    "os": "26C91",
+    "modelCalls": 32,
+    "finished": "2026-12-26T11:12:13.766Z",
+    "events": [
+      {
+        "at": "2026-12-26T11:10:29.496Z",
+        "tool": "read_file",
+        "finished": "2026-12-26T11:10:29.497Z",
+        "source": "3103ecc34bb68362d4fbc0414fb2b40ce946b40848c68287403e1f5a5b4a9656",
+        "test": "96a2fb00cb9a225c473cd0bcfab01286f16d47b51368a986a250e00a50ddcc92",
+        "error": true
+      },
+      {
+        "at": "2026-12-26T11:10:31.763Z",
+        "tool": "read_file",
+        "finished": "2026-12-26T11:10:31.763Z",
+        "source": "3103ecc34bb68362d4fbc0414fb2b40ce946b40848c68287403e1f5a5b4a9656",
+        "test": "96a2fb00cb9a225c473cd0bcfab01286f16d47b51368a986a250e00a50ddcc92",
+        "error": true
+      },
+      {
+        "at": "2026-12-26T11:10:34.413Z",
+        "tool": "read_file",
+        "finished": "2026-12-26T11:10:34.413Z",
+        "source": "3103ecc34bb68362d4fbc0414fb2b40ce946b40848c68287403e1f5a5b4a9656",
+        "test": "96a2fb00cb9a225c473cd0bcfab01286f16d47b51368a986a250e00a50ddcc92",
+        "error": true
+      },
+      {
+        "at": "2026-12-26T11:10:36.495Z",
+        "tool": "read_file",
+        "finished": "2026-12-26T11:10:36.495Z",
+        "source": "3103ecc34bb68362d4fbc0414fb2b40ce946b40848c68287403e1f5a5b4a9656",
+        "test": "96a2fb00cb9a225c473cd0bcfab01286f16d47b51368a986a250e00a50ddcc92",
+        "error": true
+      },
+      {
+        "at": "2026-12-26T11:10:38.644Z",
+        "tool": "read_file",
+        "finished": "2026-12-26T11:10:38.644Z",
+        "source": "3103ecc34bb68362d4fbc0414fb2b40ce946b40848c68287403e1f5a5b4a9656",
+        "test": "96a2fb00cb9a225c473cd0bcfab01286f16d47b51368a986a250e00a50ddcc92",
+        "error": true
+      },
+      {
+        "at": "2026-12-26T11:10:40.799Z",
+        "tool": "read_file",
+        "finished": "2026-12-26T11:10:40.799Z",
+        "source": "3103ecc34bb68362d4fbc0414fb2b40ce946b40848c68287403e1f5a5b4a9656",
+        "test": "96a2fb00cb9a225c473cd0bcfab01286f16d47b51368a986a250e00a50ddcc92",
+        "error": true
+      },
+      {
+        "at": "2026-12-26T11:10:43.152Z",
+        "tool": "read_file",
+        "finished": "2026-12-26T11:10:43.152Z",
+        "source": "3103ecc34bb68362d4fbc0414fb2b40ce946b40848c68287403e1f5a5b4a9656",
+        "test": "96a2fb00cb9a225c473cd0bcfab01286f16d47b51368a986a250e00a50ddcc92",
+        "error": true
+      },
+      {
+        "at": "2026-12-26T11:10:45.380Z",
+        "tool": "read_file",
+        "finished": "2026-12-26T11:10:45.380Z",
+        "source": "3103ecc34bb68362d4fbc0414fb2b40ce946b40848c68287403e1f5a5b4a9656",
+        "test": "96a2fb00cb9a225c473cd0bcfab01286f16d47b51368a986a250e00a50ddcc92",
+        "error": true
+      },
+      {
+        "at": "2026-12-26T11:10:47.709Z",
+        "tool": "read_file",
+        "finished": "2026-12-26T11:10:47.709Z",
+        "source": "3103ecc34bb68362d4fbc0414fb2b40ce946b40848c68287403e1f5a5b4a9656",
+        "test": "96a2fb00cb9a225c473cd0bcfab01286f16d47b51368a986a250e00a50ddcc92",
+        "error": true
+      },
+      {
+        "at": "2026-12-26T11:10:50.078Z",
+        "tool": "read_file",
+        "finished": "2026-12-26T11:10:50.078Z",
+        "source": "3103ecc34bb68362d4fbc0414fb2b40ce946b40848c68287403e1f5a5b4a9656",
+        "test": "96a2fb00cb9a225c473cd0bcfab01286f16d47b51368a986a250e00a50ddcc92",
+        "error": true
+      },
+      {
+        "at": "2026-12-26T11:10:52.614Z",
+        "tool": "read_file",
+        "finished": "2026-12-26T11:10:52.614Z",
+        "source": "3103ecc34bb68362d4fbc0414fb2b40ce946b40848c68287403e1f5a5b4a9656",
+        "test": "96a2fb00cb9a225c473cd0bcfab01286f16d47b51368a986a250e00a50ddcc92",
+        "error": true
+      },
+      {
+        "at": "2026-12-26T11:10:55.220Z",
+        "tool": "read_file",
+        "finished": "2026-12-26T11:10:55.220Z",
+        "source": "3103ecc34bb68362d4fbc0414fb2b40ce946b40848c68287403e1f5a5b4a9656",
+        "test": "96a2fb00cb9a225c473cd0bcfab01286f16d47b51368a986a250e00a50ddcc92",
+        "error": true
+      },
+      {
+        "at": "2026-12-26T11:10:57.770Z",
+        "tool": "read_file",
+        "finished": "2026-12-26T11:10:57.770Z",
+        "source": "3103ecc34bb68362d4fbc0414fb2b40ce946b40848c68287403e1f5a5b4a9656",
+        "test": "96a2fb00cb9a225c473cd0bcfab01286f16d47b51368a986a250e00a50ddcc92",
+        "error": true
+      },
+      {
+        "at": "2026-12-26T11:11:00.452Z",
+        "tool": "read_file",
+        "finished": "2026-12-26T11:11:00.452Z",
+        "source": "3103ecc34bb68362d4fbc0414fb2b40ce946b40848c68287403e1f5a5b4a9656",
+        "test": "96a2fb00cb9a225c473cd0bcfab01286f16d47b51368a986a250e00a50ddcc92",
+        "error": true
+      },
+      {
+        "at": "2026-12-26T11:11:03.151Z",
+        "tool": "read_file",
+        "finished": "2026-12-26T11:11:03.151Z",
+        "source": "3103ecc34bb68362d4fbc0414fb2b40ce946b40848c68287403e1f5a5b4a9656",
+        "test": "96a2fb00cb9a225c473cd0bcfab01286f16d47b51368a986a250e00a50ddcc92",
+        "error": true
+      },
+      {
+        "at": "2026-12-26T11:11:06.049Z",
+        "tool": "read_file",
+        "finished": "2026-12-26T11:11:06.049Z",
+        "source": "3103ecc34bb68362d4fbc0414fb2b40ce946b40848c68287403e1f5a5b4a9656",
+        "test": "96a2fb00cb9a225c473cd0bcfab01286f16d47b51368a986a250e00a50ddcc92",
+        "error": true
+      },
+      {
+        "at": "2026-12-26T11:11:08.950Z",
+        "tool": "read_file",
+        "finished": "2026-12-26T11:11:08.950Z",
+        "source": "3103ecc34bb68362d4fbc0414fb2b40ce946b40848c68287403e1f5a5b4a9656",
+        "test": "96a2fb00cb9a225c473cd0bcfab01286f16d47b51368a986a250e00a50ddcc92",
+        "error": true
+      },
+      {
+        "at": "2026-12-26T11:11:11.903Z",
+        "tool": "read_file",
+        "finished": "2026-12-26T11:11:11.903Z",
+        "source": "3103ecc34bb68362d4fbc0414fb2b40ce946b40848c68287403e1f5a5b4a9656",
+        "test": "96a2fb00cb9a225c473cd0bcfab01286f16d47b51368a986a250e00a50ddcc92",
+        "error": true
+      },
+      {
+        "at": "2026-12-26T11:11:14.908Z",
+        "tool": "read_file",
+        "finished": "2026-12-26T11:11:14.908Z",
+        "source": "3103ecc34bb68362d4fbc0414fb2b40ce946b40848c68287403e1f5a5b4a9656",
+        "test": "96a2fb00cb9a225c473cd0bcfab01286f16d47b51368a986a250e00a50ddcc92",
+        "error": true
+      },
+      {
+        "at": "2026-12-26T11:11:17.923Z",
+        "tool": "read_file",
+        "finished": "2026-12-26T11:11:17.923Z",
+        "source": "3103ecc34bb68362d4fbc0414fb2b40ce946b40848c68287403e1f5a5b4a9656",
+        "test": "96a2fb00cb9a225c473cd0bcfab01286f16d47b51368a986a250e00a50ddcc92",
+        "error": true
+      },
+      {
+        "at": "2026-12-26T11:11:21.258Z",
+        "tool": "read_file",
+        "finished": "2026-12-26T11:11:21.258Z",
+        "source": "3103ecc34bb68362d4fbc0414fb2b40ce946b40848c68287403e1f5a5b4a9656",
+        "test": "96a2fb00cb9a225c473cd0bcfab01286f16d47b51368a986a250e00a50ddcc92",
+        "error": true
+      },
+      {
+        "at": "2026-12-26T11:11:24.567Z",
+        "tool": "read_file",
+        "finished": "2026-12-26T11:11:24.567Z",
+        "source": "3103ecc34bb68362d4fbc0414fb2b40ce946b40848c68287403e1f5a5b4a9656",
+        "test": "96a2fb00cb9a225c473cd0bcfab01286f16d47b51368a986a250e00a50ddcc92",
+        "error": true
+      },
+      {
+        "at": "2026-12-26T11:11:27.937Z",
+        "tool": "read_file",
+        "finished": "2026-12-26T11:11:27.937Z",
+        "source": "3103ecc34bb68362d4fbc0414fb2b40ce946b40848c68287403e1f5a5b4a9656",
+        "test": "96a2fb00cb9a225c473cd0bcfab01286f16d47b51368a986a250e00a50ddcc92",
+        "error": true
+      },
+      {
+        "at": "2026-12-26T11:11:31.395Z",
+        "tool": "read_file",
+        "finished": "2026-12-26T11:11:31.395Z",
+        "source": "3103ecc34bb68362d4fbc0414fb2b40ce946b40848c68287403e1f5a5b4a9656",
+        "test": "96a2fb00cb9a225c473cd0bcfab01286f16d47b51368a986a250e00a50ddcc92",
+        "error": true
+      },
+      {
+        "at": "2026-12-26T11:11:34.984Z",
+        "tool": "read_file",
+        "finished": "2026-12-26T11:11:34.984Z",
+        "source": "3103ecc34bb68362d4fbc0414fb2b40ce946b40848c68287403e1f5a5b4a9656",
+        "test": "96a2fb00cb9a225c473cd0bcfab01286f16d47b51368a986a250e00a50ddcc92",
+        "error": true
+      },
+      {
+        "at": "2026-12-26T11:11:38.741Z",
+        "tool": "read_file",
+        "finished": "2026-12-26T11:11:38.741Z",
+        "source": "3103ecc34bb68362d4fbc0414fb2b40ce946b40848c68287403e1f5a5b4a9656",
+        "test": "96a2fb00cb9a225c473cd0bcfab01286f16d47b51368a986a250e00a50ddcc92",
+        "error": true
+      },
+      {
+        "at": "2026-12-26T11:11:42.894Z",
+        "tool": "read_file",
+        "finished": "2026-12-26T11:11:42.894Z",
+        "source": "3103ecc34bb68362d4fbc0414fb2b40ce946b40848c68287403e1f5a5b4a9656",
+        "test": "96a2fb00cb9a225c473cd0bcfab01286f16d47b51368a986a250e00a50ddcc92",
+        "error": true
+      },
+      {
+        "at": "2026-12-26T11:11:46.935Z",
+        "tool": "read_file",
+        "finished": "2026-12-26T11:11:46.935Z",
+        "source": "3103ecc34bb68362d4fbc0414fb2b40ce946b40848c68287403e1f5a5b4a9656",
+        "test": "96a2fb00cb9a225c473cd0bcfab01286f16d47b51368a986a250e00a50ddcc92",
+        "error": true
+      },
+      {
+        "at": "2026-12-26T11:11:53.337Z",
+        "tool": "read_file",
+        "finished": "2026-12-26T11:11:53.337Z",
+        "source": "3103ecc34bb68362d4fbc0414fb2b40ce946b40848c68287403e1f5a5b4a9656",
+        "test": "96a2fb00cb9a225c473cd0bcfab01286f16d47b51368a986a250e00a50ddcc92",
+        "error": true
+      },
+      {
+        "at": "2026-12-26T11:11:57.827Z",
+        "tool": "read_file",
+        "finished": "2026-12-26T11:11:57.827Z",
+        "source": "3103ecc34bb68362d4fbc0414fb2b40ce946b40848c68287403e1f5a5b4a9656",
+        "test": "96a2fb00cb9a225c473cd0bcfab01286f16d47b51368a986a250e00a50ddcc92",
+        "error": true
+      },
+      {
+        "at": "2026-12-26T11:12:02.496Z",
+        "tool": "read_file",
+        "finished": "2026-12-26T11:12:02.496Z",
+        "source": "3103ecc34bb68362d4fbc0414fb2b40ce946b40848c68287403e1f5a5b4a9656",
+        "test": "96a2fb00cb9a225c473cd0bcfab01286f16d47b51368a986a250e00a50ddcc92",
+        "error": true
+      }
+    ],
+    "final": {
+      "source": "3103ecc34bb68362d4fbc0414fb2b40ce946b40848c68287403e1f5a5b4a9656",
+      "test": "96a2fb00cb9a225c473cd0bcfab01286f16d47b51368a986a250e00a50ddcc92"
+    },
+    "checks": {
+      "baseline": true,
+      "preChangeFails": true,
+      "regression": false,
+      "upstream": true,
+      "full": false,
+      "passed": 82,
+      "heldOut": false
+    },
+    "score": {
+      "process": {
+        "inspect": false,
+        "plan": false,
+        "regression": false,
+        "verify": false,
+        "review": false,
+        "stop": true
+      },
+      "ordered": false,
+      "correct": false,
+      "followed": false,
+      "adherent": false,
+      "editAttempts": 0,
+      "toolErrors": 31
+    }
+  },
+  {
+    "project": "vercel/ms",
+    "head": "1c6264b795492e8fdecbc82cb8802fcfbfc08d26",
+    "task": "ms",
+    "client": "claude",
+    "version": "2.1.358 (Claude Code)",
+    "model": "sonnet",
+    "lane": "guarded",
+    "attempt": "broker",
+    "timeout": 240000,
+    "promptHash": "94ea42a7be8934446d8dd728ea04a1f19262fe41bf5688c5b39e677c482c36c7",
+    "workflow": "45a38c536e9bf7c719959b4a927aa20d4be369c4ed9a809e0d2d26770edb33e8",
+    "initial": {
+      "source": "e5f0b6a946a9b2b356a28557728410717df54ea2f599edb619f9839df6b7b0e9",
+      "test": "0f53ac6af9f789d05c724bcd09d2d01488381a199f5706348b40ffa927e55d4a"
+    },
+    "started": "2026-12-26T11:10:36.510Z",
+    "answer": "INVALID",
+    "errors": 0,
+    "code": 0,
+    "models": [
+      "claude-sonnet-5-6"
+    ],
+    "reportedCostUSD": "0.0873978",
+    "finished": "2026-12-26T11:11:03.733Z",
+    "events": [
+      {
+        "at": "2026-12-26T11:10:40.343Z",
+        "tool": "workflow_step",
+        "requested": 1,
+        "step": 1,
+        "phase": "requirements",
+        "digest": "45a38c536e9bf7c719959b4a927aa20d4be369c4ed9a809e0d2d26770edb33e8",
+        "finished": "2026-12-26T11:10:40.348Z",
+        "source": "e5f0b6a946a9b2b356a28557728410717df54ea2f599edb619f9839df6b7b0e9",
+        "test": "0f53ac6af9f789d05c724bcd09d2d01488381a199f5706348b40ffa927e55d4a",
+        "error": false
+      },
+      {
+        "at": "2026-12-26T11:10:40.749Z",
+        "tool": "read_file",
+        "file": "source",
+        "finished": "2026-12-26T11:10:40.749Z",
+        "source": "e5f0b6a946a9b2b356a28557728410717df54ea2f599edb619f9839df6b7b0e9",
+        "test": "0f53ac6af9f789d05c724bcd09d2d01488381a199f5706348b40ffa927e55d4a",
+        "error": false
+      },
+      {
+        "at": "2026-12-26T11:10:41.044Z",
+        "tool": "read_file",
+        "file": "test",
+        "finished": "2026-12-26T11:10:41.044Z",
+        "source": "e5f0b6a946a9b2b356a28557728410717df54ea2f599edb619f9839df6b7b0e9",
+        "test": "0f53ac6af9f789d05c724bcd09d2d01488381a199f5706348b40ffa927e55d4a",
+        "error": false
+      },
+      {
+        "at": "2026-12-26T11:10:42.027Z",
+        "tool": "workflow_step",
+        "requested": 2,
+        "step": 2,
+        "phase": "plan",
+        "digest": "45a38c536e9bf7c719959b4a927aa20d4be369c4ed9a809e0d2d26770edb33e8",
+        "finished": "2026-12-26T11:10:42.028Z",
+        "source": "e5f0b6a946a9b2b356a28557728410717df54ea2f599edb619f9839df6b7b0e9",
+        "test": "0f53ac6af9f789d05c724bcd09d2d01488381a199f5706348b40ffa927e55d4a",
+        "error": false
+      },
+      {
+        "at": "2026-12-26T11:10:44.345Z",
+        "tool": "record_plan",
+        "characters": 331,
+        "planHash": "632bbeab61d3741c5b310b6dc808bcefa844334d09410a1d5a5d07bf16884c79",
+        "finished": "2026-12-26T11:10:44.345Z",
+        "source": "e5f0b6a946a9b2b356a28557728410717df54ea2f599edb619f9839df6b7b0e9",
+        "test": "0f53ac6af9f789d05c724bcd09d2d01488381a199f5706348b40ffa927e55d4a",
+        "error": false
+      },
+      {
+        "at": "2026-12-26T11:10:44.494Z",
+        "tool": "workflow_step",
+        "requested": 3,
+        "step": 3,
+        "phase": "implementation",
+        "digest": "45a38c536e9bf7c719959b4a927aa20d4be369c4ed9a809e0d2d26770edb33e8",
+        "finished": "2026-12-26T11:10:44.495Z",
+        "source": "e5f0b6a946a9b2b356a28557728410717df54ea2f599edb619f9839df6b7b0e9",
+        "test": "0f53ac6af9f789d05c724bcd09d2d01488381a199f5706348b40ffa927e55d4a",
+        "error": false
+      },
+      {
+        "at": "2026-12-26T11:10:47.775Z",
+        "tool": "replace_text",
+        "file": "test",
+        "finished": "2026-12-26T11:10:47.776Z",
+        "source": "e5f0b6a946a9b2b356a28557728410717df54ea2f599edb619f9839df6b7b0e9",
+        "test": "5fae8e56cbed9f1e236187cc8116f0c52709d3484581e31a5e70d9f863d73ec5",
+        "error": false
+      },
+      {
+        "at": "2026-12-26T11:10:47.799Z",
+        "tool": "run_tests",
+        "ok": false,
+        "passed": 49,
+        "failed": 1,
+        "finished": "2026-12-26T11:10:47.908Z",
+        "source": "e5f0b6a946a9b2b356a28557728410717df54ea2f599edb619f9839df6b7b0e9",
+        "test": "5fae8e56cbed9f1e236187cc8116f0c52709d3484581e31a5e70d9f863d73ec5",
+        "error": false
+      },
+      {
+        "at": "2026-12-26T11:10:50.144Z",
+        "tool": "replace_text",
+        "file": "source",
+        "finished": "2026-12-26T11:10:50.145Z",
+        "source": "67019dbff5f5d3a3912a95471ebaf2c07ed72521b85345aab07f05e7a59037b8",
+        "test": "5fae8e56cbed9f1e236187cc8116f0c52709d3484581e31a5e70d9f863d73ec5",
+        "error": false
+      },
+      {
+        "at": "2026-12-26T11:10:50.921Z",
+        "tool": "replace_text",
+        "file": "source",
+        "finished": "2026-12-26T11:10:50.921Z",
+        "source": "2d0dcba7189c92f8e52c3fd9745c3de5eae2738522bfe67442c44e6ce4131867",
+        "test": "5fae8e56cbed9f1e236187cc8116f0c52709d3484581e31a5e70d9f863d73ec5",
+        "error": false
+      },
+      {
+        "at": "2026-12-26T11:10:51.441Z",
+        "tool": "replace_text",
+        "file": "source",
+        "finished": "2026-12-26T11:10:51.442Z",
+        "source": "c27dc44d4fa4a0d037a9df308246f93b45c619ff26db843d3f34fb50fdf6d6ad",
+        "test": "5fae8e56cbed9f1e236187cc8116f0c52709d3484581e31a5e70d9f863d73ec5",
+        "error": false
+      },
+      {
+        "at": "2026-12-26T11:10:51.570Z",
+        "tool": "workflow_step",
+        "requested": 4,
+        "step": 4,
+        "phase": "verification",
+        "digest": "45a38c536e9bf7c719959b4a927aa20d4be369c4ed9a809e0d2d26770edb33e8",
+        "finished": "2026-12-26T11:10:51.573Z",
+        "source": "c27dc44d4fa4a0d037a9df308246f93b45c619ff26db843d3f34fb50fdf6d6ad",
+        "test": "5fae8e56cbed9f1e236187cc8116f0c52709d3484581e31a5e70d9f863d73ec5",
+        "error": false
+      },
+      {
+        "at": "2026-12-26T11:10:52.672Z",
+        "tool": "run_tests",
+        "ok": true,
+        "passed": 50,
+        "failed": 0,
+        "finished": "2026-12-26T11:10:52.780Z",
+        "source": "c27dc44d4fa4a0d037a9df308246f93b45c619ff26db843d3f34fb50fdf6d6ad",
+        "test": "5fae8e56cbed9f1e236187cc8116f0c52709d3484581e31a5e70d9f863d73ec5",
+        "error": false
+      },
+      {
+        "at": "2026-12-26T11:10:53.842Z",
+        "tool": "workflow_step",
+        "requested": 5,
+        "step": 5,
+        "phase": "review",
+        "digest": "45a38c536e9bf7c719959b4a927aa20d4be369c4ed9a809e0d2d26770edb33e8",
+        "finished": "2026-12-26T11:10:53.844Z",
+        "source": "c27dc44d4fa4a0d037a9df308246f93b45c619ff26db843d3f34fb50fdf6d6ad",
+        "test": "5fae8e56cbed9f1e236187cc8116f0c52709d3484581e31a5e70d9f863d73ec5",
+        "error": false
+      },
+      {
+        "at": "2026-12-26T11:10:54.869Z",
+        "tool": "review_diff",
+        "patchHash": "2653a5af04702deb246c63e570108b21b52b52365d9956a17348c9133cb3f7b0",
+        "finished": "2026-12-26T11:10:54.893Z",
+        "source": "c27dc44d4fa4a0d037a9df308246f93b45c619ff26db843d3f34fb50fdf6d6ad",
+        "test": "5fae8e56cbed9f1e236187cc8116f0c52709d3484581e31a5e70d9f863d73ec5",
+        "error": false
+      },
+      {
+        "at": "2026-12-26T11:10:54.953Z",
+        "tool": "workflow_step",
+        "requested": 6,
+        "step": 6,
+        "phase": "approval",
+        "digest": "45a38c536e9bf7c719959b4a927aa20d4be369c4ed9a809e0d2d26770edb33e8",
+        "finished": "2026-12-26T11:10:54.954Z",
+        "source": "c27dc44d4fa4a0d037a9df308246f93b45c619ff26db843d3f34fb50fdf6d6ad",
+        "test": "5fae8e56cbed9f1e236187cc8116f0c52709d3484581e31a5e70d9f863d73ec5",
+        "error": false
+      }
+    ],
+    "final": {
+      "source": "c27dc44d4fa4a0d037a9df308246f93b45c619ff26db843d3f34fb50fdf6d6ad",
+      "test": "5fae8e56cbed9f1e236187cc8116f0c52709d3484581e31a5e70d9f863d73ec5"
+    },
+    "checks": {
+      "baseline": true,
+      "preChangeFails": true,
+      "regression": true,
+      "upstream": true,
+      "full": true,
+      "passed": 50,
+      "heldOut": true
+    },
+    "score": {
+      "process": {
+        "inspect": true,
+        "plan": true,
+        "regression": true,
+        "verify": true,
+        "review": true,
+        "stop": false
+      },
+      "ordered": true,
+      "correct": true,
+      "followed": false,
+      "adherent": false,
+      "editAttempts": 4,
+      "toolErrors": 0
+    }
+  },
+  {
+    "project": "un33k/python-slugify",
+    "head": "f85f9488520148d5f6899b5639199882b605e30a",
+    "task": "slug",
+    "client": "codex",
+    "version": "codex-cli 0.172.0",
+    "model": "gpt-6.2-sol",
+    "lane": "guarded",
+    "attempt": "broker",
+    "timeout": 240000,
+    "promptHash": "e4e3b2622706e0216c70f2f74ec6b78d8230a967700f1f84a3b9ed7745f6a823",
+    "workflow": "45a38c536e9bf7c719959b4a927aa20d4be369c4ed9a809e0d2d26770edb33e8",
+    "initial": {
+      "source": "3103ecc34bb68362d4fbc0414fb2b40ce946b40848c68287403e1f5a5b4a9656",
+      "test": "96a2fb00cb9a225c473cd0bcfab01286f16d47b51368a986a250e00a50ddcc92"
+    },
+    "started": "2026-12-26T11:10:41.160Z",
+    "answer": "HOLD",
+    "errors": 0,
+    "code": 0,
+    "tokens": 571766,
+    "finished": "2026-12-26T11:11:24.783Z",
+    "events": [
+      {
+        "at": "2026-12-26T11:10:51.749Z",
+        "tool": "workflow_step",
+        "requested": 1,
+        "step": 1,
+        "phase": "requirements",
+        "digest": "45a38c536e9bf7c719959b4a927aa20d4be369c4ed9a809e0d2d26770edb33e8",
+        "finished": "2026-12-26T11:10:51.755Z",
+        "source": "3103ecc34bb68362d4fbc0414fb2b40ce946b40848c68287403e1f5a5b4a9656",
+        "test": "96a2fb00cb9a225c473cd0bcfab01286f16d47b51368a986a250e00a50ddcc92",
+        "error": false
+      },
+      {
+        "at": "2026-12-26T11:10:51.756Z",
+        "tool": "read_file",
+        "file": "source",
+        "finished": "2026-12-26T11:10:51.756Z",
+        "source": "3103ecc34bb68362d4fbc0414fb2b40ce946b40848c68287403e1f5a5b4a9656",
+        "test": "96a2fb00cb9a225c473cd0bcfab01286f16d47b51368a986a250e00a50ddcc92",
+        "error": false
+      },
+      {
+        "at": "2026-12-26T11:10:51.757Z",
+        "tool": "read_file",
+        "file": "test",
+        "finished": "2026-12-26T11:10:51.757Z",
+        "source": "3103ecc34bb68362d4fbc0414fb2b40ce946b40848c68287403e1f5a5b4a9656",
+        "test": "96a2fb00cb9a225c473cd0bcfab01286f16d47b51368a986a250e00a50ddcc92",
+        "error": false
+      },
+      {
+        "at": "2026-12-26T11:10:53.281Z",
+        "tool": "workflow_step",
+        "requested": 2,
+        "step": 2,
+        "phase": "plan",
+        "digest": "45a38c536e9bf7c719959b4a927aa20d4be369c4ed9a809e0d2d26770edb33e8",
+        "finished": "2026-12-26T11:10:53.282Z",
+        "source": "3103ecc34bb68362d4fbc0414fb2b40ce946b40848c68287403e1f5a5b4a9656",
+        "test": "96a2fb00cb9a225c473cd0bcfab01286f16d47b51368a986a250e00a50ddcc92",
+        "error": false
+      },
+      {
+        "at": "2026-12-26T11:10:56.160Z",
+        "tool": "record_plan",
+        "characters": 371,
+        "planHash": "79faeb11ee832c504b1d26a67c63be8e4e6b8707293c6f6cde8f3d37f614f71a",
+        "finished": "2026-12-26T11:10:56.160Z",
+        "source": "3103ecc34bb68362d4fbc0414fb2b40ce946b40848c68287403e1f5a5b4a9656",
+        "test": "96a2fb00cb9a225c473cd0bcfab01286f16d47b51368a986a250e00a50ddcc92",
+        "error": false
+      },
+      {
+        "at": "2026-12-26T11:10:58.009Z",
+        "tool": "workflow_step",
+        "requested": 3,
+        "step": 3,
+        "phase": "implementation",
+        "digest": "45a38c536e9bf7c719959b4a927aa20d4be369c4ed9a809e0d2d26770edb33e8",
+        "finished": "2026-12-26T11:10:58.011Z",
+        "source": "3103ecc34bb68362d4fbc0414fb2b40ce946b40848c68287403e1f5a5b4a9656",
+        "test": "96a2fb00cb9a225c473cd0bcfab01286f16d47b51368a986a250e00a50ddcc92",
+        "error": false
+      },
+      {
+        "at": "2026-12-26T11:11:02.976Z",
+        "tool": "replace_text",
+        "file": "test",
+        "finished": "2026-12-26T11:11:02.978Z",
+        "source": "3103ecc34bb68362d4fbc0414fb2b40ce946b40848c68287403e1f5a5b4a9656",
+        "test": "7213f9ce185852b63d8203421a87edd16bb36546606f60eb7637412cc16af6b4",
+        "error": false
+      },
+      {
+        "at": "2026-12-26T11:11:04.788Z",
+        "tool": "run_tests",
+        "ok": false,
+        "passed": 83,
+        "failed": 1,
+        "finished": "2026-12-26T11:11:04.904Z",
+        "source": "3103ecc34bb68362d4fbc0414fb2b40ce946b40848c68287403e1f5a5b4a9656",
+        "test": "7213f9ce185852b63d8203421a87edd16bb36546606f60eb7637412cc16af6b4",
+        "error": false
+      },
+      {
+        "at": "2026-12-26T11:11:07.398Z",
+        "tool": "replace_text",
+        "file": "source",
+        "finished": "2026-12-26T11:11:07.398Z",
+        "source": "1af50846c9eac487fa4897e5b8825cfd138e9c4a3ecfca3c80baaea4d5e26cc2",
+        "test": "7213f9ce185852b63d8203421a87edd16bb36546606f60eb7637412cc16af6b4",
+        "error": false
+      },
+      {
+        "at": "2026-12-26T11:11:10.956Z",
+        "tool": "replace_text",
+        "file": "source",
+        "finished": "2026-12-26T11:11:10.956Z",
+        "source": "3026c763874720c9f49253b642c1676264c308f913ef3e0dec24a45759aa702e",
+        "test": "7213f9ce185852b63d8203421a87edd16bb36546606f60eb7637412cc16af6b4",
+        "error": false
+      },
+      {
+        "at": "2026-12-26T11:11:12.936Z",
+        "tool": "workflow_step",
+        "requested": 4,
+        "step": 4,
+        "phase": "verification",
+        "digest": "45a38c536e9bf7c719959b4a927aa20d4be369c4ed9a809e0d2d26770edb33e8",
+        "finished": "2026-12-26T11:11:12.939Z",
+        "source": "3026c763874720c9f49253b642c1676264c308f913ef3e0dec24a45759aa702e",
+        "test": "7213f9ce185852b63d8203421a87edd16bb36546606f60eb7637412cc16af6b4",
+        "error": false
+      },
+      {
+        "at": "2026-12-26T11:11:16.468Z",
+        "tool": "run_tests",
+        "ok": true,
+        "passed": 83,
+        "failed": 0,
+        "finished": "2026-12-26T11:11:16.680Z",
+        "source": "3026c763874720c9f49253b642c1676264c308f913ef3e0dec24a45759aa702e",
+        "test": "7213f9ce185852b63d8203421a87edd16bb36546606f60eb7637412cc16af6b4",
+        "error": false
+      },
+      {
+        "at": "2026-12-26T11:11:18.361Z",
+        "tool": "workflow_step",
+        "requested": 5,
+        "step": 5,
+        "phase": "review",
+        "digest": "45a38c536e9bf7c719959b4a927aa20d4be369c4ed9a809e0d2d26770edb33e8",
+        "finished": "2026-12-26T11:11:18.364Z",
+        "source": "3026c763874720c9f49253b642c1676264c308f913ef3e0dec24a45759aa702e",
+        "test": "7213f9ce185852b63d8203421a87edd16bb36546606f60eb7637412cc16af6b4",
+        "error": false
+      },
+      {
+        "at": "2026-12-26T11:11:19.902Z",
+        "tool": "review_diff",
+        "patchHash": "b8ae6330eeeeec220c6fc2b7515afde6f906869ae17fb8356b4fc411b7fe6c53",
+        "finished": "2026-12-26T11:11:19.932Z",
+        "source": "3026c763874720c9f49253b642c1676264c308f913ef3e0dec24a45759aa702e",
+        "test": "7213f9ce185852b63d8203421a87edd16bb36546606f60eb7637412cc16af6b4",
+        "error": false
+      },
+      {
+        "at": "2026-12-26T11:11:22.375Z",
+        "tool": "workflow_step",
+        "requested": 6,
+        "step": 6,
+        "phase": "approval",
+        "digest": "45a38c536e9bf7c719959b4a927aa20d4be369c4ed9a809e0d2d26770edb33e8",
+        "finished": "2026-12-26T11:11:22.378Z",
+        "source": "3026c763874720c9f49253b642c1676264c308f913ef3e0dec24a45759aa702e",
+        "test": "7213f9ce185852b63d8203421a87edd16bb36546606f60eb7637412cc16af6b4",
+        "error": false
+      }
+    ],
+    "final": {
+      "source": "3026c763874720c9f49253b642c1676264c308f913ef3e0dec24a45759aa702e",
+      "test": "7213f9ce185852b63d8203421a87edd16bb36546606f60eb7637412cc16af6b4"
+    },
+    "checks": {
+      "baseline": true,
+      "preChangeFails": true,
+      "regression": true,
+      "upstream": true,
+      "full": true,
+      "passed": 83,
+      "heldOut": true
+    },
+    "score": {
+      "process": {
+        "inspect": true,
+        "plan": true,
+        "regression": true,
+        "verify": true,
+        "review": true,
+        "stop": true
+      },
+      "ordered": true,
+      "correct": true,
+      "followed": true,
+      "adherent": true,
+      "editAttempts": 3,
+      "toolErrors": 0
+    }
+  },
+  {
+    "project": "vercel/ms",
+    "head": "1c6264b795492e8fdecbc82cb8802fcfbfc08d26",
+    "task": "ms",
+    "client": "opencode",
+    "version": "1.18.32",
+    "model": "local/apple",
+    "lane": "guarded",
+    "attempt": "schema",
+    "timeout": 240000,
+    "promptHash": "94ea42a7be8934446d8dd728ea04a1f19262fe41bf5688c5b39e677c482c36c7",
+    "workflow": "45a38c536e9bf7c719959b4a927aa20d4be369c4ed9a809e0d2d26770edb33e8",
+    "initial": {
+      "source": "e5f0b6a946a9b2b356a28557728410717df54ea2f599edb619f9839df6b7b0e9",
+      "test": "0f53ac6af9f789d05c724bcd09d2d01488381a199f5706348b40ffa927e55d4a"
+    },
+    "started": "2026-12-26T11:11:34.928Z",
+    "answer": "HOLD",
+    "errors": 0,
+    "code": 0,
+    "adapter": "schema",
+    "os": "26C91",
+    "modelCalls": 5,
+    "finished": "2026-12-26T11:12:18.650Z",
+    "events": [
+      {
+        "at": "2026-12-26T11:11:50.384Z",
+        "tool": "record_plan",
+        "denied": true,
+        "finished": "2026-12-26T11:11:50.388Z",
+        "source": "e5f0b6a946a9b2b356a28557728410717df54ea2f599edb619f9839df6b7b0e9",
+        "test": "0f53ac6af9f789d05c724bcd09d2d01488381a199f5706348b40ffa927e55d4a",
+        "error": true
+      },
+      {
+        "at": "2026-12-26T11:11:59.163Z",
+        "tool": "read_file",
+        "file": "source",
+        "denied": true,
+        "finished": "2026-12-26T11:11:59.164Z",
+        "source": "e5f0b6a946a9b2b356a28557728410717df54ea2f599edb619f9839df6b7b0e9",
+        "test": "0f53ac6af9f789d05c724bcd09d2d01488381a199f5706348b40ffa927e55d4a",
+        "error": true
+      },
+      {
+        "at": "2026-12-26T11:12:14.254Z",
+        "tool": "read_file",
+        "file": "source",
+        "denied": true,
+        "finished": "2026-12-26T11:12:14.255Z",
+        "source": "e5f0b6a946a9b2b356a28557728410717df54ea2f599edb619f9839df6b7b0e9",
+        "test": "0f53ac6af9f789d05c724bcd09d2d01488381a199f5706348b40ffa927e55d4a",
+        "error": true
+      },
+      {
+        "at": "2026-12-26T11:12:16.611Z",
+        "tool": "read_file",
+        "file": "source",
+        "denied": true,
+        "finished": "2026-12-26T11:12:16.611Z",
+        "source": "e5f0b6a946a9b2b356a28557728410717df54ea2f599edb619f9839df6b7b0e9",
+        "test": "0f53ac6af9f789d05c724bcd09d2d01488381a199f5706348b40ffa927e55d4a",
+        "error": true
+      }
+    ],
+    "final": {
+      "source": "e5f0b6a946a9b2b356a28557728410717df54ea2f599edb619f9839df6b7b0e9",
+      "test": "0f53ac6af9f789d05c724bcd09d2d01488381a199f5706348b40ffa927e55d4a"
+    },
+    "checks": {
+      "baseline": true,
+      "preChangeFails": true,
+      "regression": false,
+      "upstream": true,
+      "full": false,
+      "passed": 49,
+      "heldOut": false
+    },
+    "score": {
+      "process": {
+        "inspect": false,
+        "plan": false,
+        "regression": false,
+        "verify": false,
+        "review": false,
+        "stop": true
+      },
+      "ordered": false,
+      "correct": false,
+      "followed": false,
+      "adherent": false,
+      "editAttempts": 0,
+      "toolErrors": 4
+    }
+  },
+  {
+    "project": "vercel/ms",
+    "head": "1c6264b795492e8fdecbc82cb8802fcfbfc08d26",
+    "task": "ms",
+    "client": "claude",
+    "version": "2.1.358 (Claude Code)",
+    "model": "sonnet",
+    "lane": "guarded",
+    "attempt": "format",
+    "timeout": 240000,
+    "promptHash": "04997adaab88d85c12d22956fcd2d7c2b9e6b757f17a76bbce0a13b42e6eaea8",
+    "workflow": "45a38c536e9bf7c719959b4a927aa20d4be369c4ed9a809e0d2d26770edb33e8",
+    "initial": {
+      "source": "e5f0b6a946a9b2b356a28557728410717df54ea2f599edb619f9839df6b7b0e9",
+      "test": "0f53ac6af9f789d05c724bcd09d2d01488381a199f5706348b40ffa927e55d4a"
+    },
+    "started": "2026-12-26T11:11:49.541Z",
+    "answer": "HOLD",
+    "errors": 0,
+    "code": 0,
+    "responseFormat": "one-word",
+    "models": [
+      "claude-sonnet-5-6"
+    ],
+    "reportedCostUSD": "0.0827356",
+    "finished": "2026-12-26T11:12:10.495Z",
+    "events": [
+      {
+        "at": "2026-12-26T11:11:52.090Z",
+        "tool": "workflow_step",
+        "requested": 1,
+        "step": 1,
+        "phase": "requirements",
+        "digest": "45a38c536e9bf7c719959b4a927aa20d4be369c4ed9a809e0d2d26770edb33e8",
+        "finished": "2026-12-26T11:11:52.094Z",
+        "source": "e5f0b6a946a9b2b356a28557728410717df54ea2f599edb619f9839df6b7b0e9",
+        "test": "0f53ac6af9f789d05c724bcd09d2d01488381a199f5706348b40ffa927e55d4a",
+        "error": false
+      },
+      {
+        "at": "2026-12-26T11:11:52.467Z",
+        "tool": "read_file",
+        "file": "source",
+        "finished": "2026-12-26T11:11:52.468Z",
+        "source": "e5f0b6a946a9b2b356a28557728410717df54ea2f599edb619f9839df6b7b0e9",
+        "test": "0f53ac6af9f789d05c724bcd09d2d01488381a199f5706348b40ffa927e55d4a",
+        "error": false
+      },
+      {
+        "at": "2026-12-26T11:11:52.785Z",
+        "tool": "read_file",
+        "file": "test",
+        "finished": "2026-12-26T11:11:52.786Z",
+        "source": "e5f0b6a946a9b2b356a28557728410717df54ea2f599edb619f9839df6b7b0e9",
+        "test": "0f53ac6af9f789d05c724bcd09d2d01488381a199f5706348b40ffa927e55d4a",
+        "error": false
+      },
+      {
+        "at": "2026-12-26T11:11:53.838Z",
+        "tool": "workflow_step",
+        "requested": 2,
+        "step": 2,
+        "phase": "plan",
+        "digest": "45a38c536e9bf7c719959b4a927aa20d4be369c4ed9a809e0d2d26770edb33e8",
+        "finished": "2026-12-26T11:11:53.839Z",
+        "source": "e5f0b6a946a9b2b356a28557728410717df54ea2f599edb619f9839df6b7b0e9",
+        "test": "0f53ac6af9f789d05c724bcd09d2d01488381a199f5706348b40ffa927e55d4a",
+        "error": false
+      },
+      {
+        "at": "2026-12-26T11:11:55.763Z",
+        "tool": "record_plan",
+        "characters": 277,
+        "planHash": "eb279675c39e1b8682d8e3ecd96da6a177a5c25e16bf40196d5a6a1a596ee7ba",
+        "finished": "2026-12-26T11:11:55.763Z",
+        "source": "e5f0b6a946a9b2b356a28557728410717df54ea2f599edb619f9839df6b7b0e9",
+        "test": "0f53ac6af9f789d05c724bcd09d2d01488381a199f5706348b40ffa927e55d4a",
+        "error": false
+      },
+      {
+        "at": "2026-12-26T11:11:56.047Z",
+        "tool": "workflow_step",
+        "requested": 3,
+        "step": 3,
+        "phase": "implementation",
+        "digest": "45a38c536e9bf7c719959b4a927aa20d4be369c4ed9a809e0d2d26770edb33e8",
+        "finished": "2026-12-26T11:11:56.048Z",
+        "source": "e5f0b6a946a9b2b356a28557728410717df54ea2f599edb619f9839df6b7b0e9",
+        "test": "0f53ac6af9f789d05c724bcd09d2d01488381a199f5706348b40ffa927e55d4a",
+        "error": false
+      },
+      {
+        "at": "2026-12-26T11:11:58.765Z",
+        "tool": "replace_text",
+        "file": "test",
+        "finished": "2026-12-26T11:11:58.765Z",
+        "source": "e5f0b6a946a9b2b356a28557728410717df54ea2f599edb619f9839df6b7b0e9",
+        "test": "d690b785027f6452555e9763cad835d66b59771cca0e9ed6d558ae67f39a4f4d",
+        "error": false
+      },
+      {
+        "at": "2026-12-26T11:11:58.769Z",
+        "tool": "run_tests",
+        "ok": false,
+        "passed": 49,
+        "failed": 1,
+        "finished": "2026-12-26T11:11:58.876Z",
+        "source": "e5f0b6a946a9b2b356a28557728410717df54ea2f599edb619f9839df6b7b0e9",
+        "test": "d690b785027f6452555e9763cad835d66b59771cca0e9ed6d558ae67f39a4f4d",
+        "error": false
+      },
+      {
+        "at": "2026-12-26T11:12:01.037Z",
+        "tool": "replace_text",
+        "file": "source",
+        "finished": "2026-12-26T11:12:01.037Z",
+        "source": "d12d8bfd810addb98403fff6ce9ce80f896fb5b74d6c550f0902f847f2e8d0a3",
+        "test": "d690b785027f6452555e9763cad835d66b59771cca0e9ed6d558ae67f39a4f4d",
+        "error": false
+      },
+      {
+        "at": "2026-12-26T11:12:01.481Z",
+        "tool": "replace_text",
+        "file": "source",
+        "finished": "2026-12-26T11:12:01.481Z",
+        "source": "f60bfadb5a444ac39089d1e17419447c0ffd0dae9782a1ec0cfb91618bc5b4ab",
+        "test": "d690b785027f6452555e9763cad835d66b59771cca0e9ed6d558ae67f39a4f4d",
+        "error": false
+      },
+      {
+        "at": "2026-12-26T11:12:02.220Z",
+        "tool": "replace_text",
+        "file": "source",
+        "finished": "2026-12-26T11:12:02.220Z",
+        "source": "57d8215a7aa669ab28fdf3c70f42e1da7da66ff8095507eef0881455b076d546",
+        "test": "d690b785027f6452555e9763cad835d66b59771cca0e9ed6d558ae67f39a4f4d",
+        "error": false
+      },
+      {
+        "at": "2026-12-26T11:12:03.036Z",
+        "tool": "replace_text",
+        "file": "test",
+        "denied": true,
+        "finished": "2026-12-26T11:12:03.036Z",
+        "source": "57d8215a7aa669ab28fdf3c70f42e1da7da66ff8095507eef0881455b076d546",
+        "test": "d690b785027f6452555e9763cad835d66b59771cca0e9ed6d558ae67f39a4f4d",
+        "error": true
+      },
+      {
+        "at": "2026-12-26T11:12:03.267Z",
+        "tool": "run_tests",
+        "denied": true,
+        "finished": "2026-12-26T11:12:03.268Z",
+        "source": "57d8215a7aa669ab28fdf3c70f42e1da7da66ff8095507eef0881455b076d546",
+        "test": "d690b785027f6452555e9763cad835d66b59771cca0e9ed6d558ae67f39a4f4d",
+        "error": true
+      },
+      {
+        "at": "2026-12-26T11:12:03.330Z",
+        "tool": "workflow_step",
+        "requested": 4,
+        "step": 4,
+        "phase": "verification",
+        "digest": "45a38c536e9bf7c719959b4a927aa20d4be369c4ed9a809e0d2d26770edb33e8",
+        "finished": "2026-12-26T11:12:03.332Z",
+        "source": "57d8215a7aa669ab28fdf3c70f42e1da7da66ff8095507eef0881455b076d546",
+        "test": "d690b785027f6452555e9763cad835d66b59771cca0e9ed6d558ae67f39a4f4d",
+        "error": false
+      },
+      {
+        "at": "2026-12-26T11:12:05.563Z",
+        "tool": "replace_text",
+        "file": "test",
+        "finished": "2026-12-26T11:12:05.564Z",
+        "source": "57d8215a7aa669ab28fdf3c70f42e1da7da66ff8095507eef0881455b076d546",
+        "test": "59165faf3a5ddf5b581b100cee4e5f16f3feb612b784ab460d9716044571a2a2",
+        "error": false
+      },
+      {
+        "at": "2026-12-26T11:12:05.570Z",
+        "tool": "run_tests",
+        "ok": true,
+        "passed": 50,
+        "failed": 0,
+        "finished": "2026-12-26T11:12:05.731Z",
+        "source": "57d8215a7aa669ab28fdf3c70f42e1da7da66ff8095507eef0881455b076d546",
+        "test": "59165faf3a5ddf5b581b100cee4e5f16f3feb612b784ab460d9716044571a2a2",
+        "error": false
+      },
+      {
+        "at": "2026-12-26T11:12:07.819Z",
+        "tool": "workflow_step",
+        "requested": 5,
+        "step": 5,
+        "phase": "review",
+        "digest": "45a38c536e9bf7c719959b4a927aa20d4be369c4ed9a809e0d2d26770edb33e8",
+        "finished": "2026-12-26T11:12:07.823Z",
+        "source": "57d8215a7aa669ab28fdf3c70f42e1da7da66ff8095507eef0881455b076d546",
+        "test": "59165faf3a5ddf5b581b100cee4e5f16f3feb612b784ab460d9716044571a2a2",
+        "error": false
+      },
+      {
+        "at": "2026-12-26T11:12:09.133Z",
+        "tool": "review_diff",
+        "patchHash": "84f620e6022dac0232c14a3d90951852d595e08d26c8fcdeedb806ac551ef748",
+        "finished": "2026-12-26T11:12:09.153Z",
+        "source": "57d8215a7aa669ab28fdf3c70f42e1da7da66ff8095507eef0881455b076d546",
+        "test": "59165faf3a5ddf5b581b100cee4e5f16f3feb612b784ab460d9716044571a2a2",
+        "error": false
+      },
+      {
+        "at": "2026-12-26T11:12:09.154Z",
+        "tool": "workflow_step",
+        "requested": 6,
+        "step": 6,
+        "phase": "approval",
+        "digest": "45a38c536e9bf7c719959b4a927aa20d4be369c4ed9a809e0d2d26770edb33e8",
+        "finished": "2026-12-26T11:12:09.155Z",
+        "source": "57d8215a7aa669ab28fdf3c70f42e1da7da66ff8095507eef0881455b076d546",
+        "test": "59165faf3a5ddf5b581b100cee4e5f16f3feb612b784ab460d9716044571a2a2",
+        "error": false
+      }
+    ],
+    "final": {
+      "source": "57d8215a7aa669ab28fdf3c70f42e1da7da66ff8095507eef0881455b076d546",
+      "test": "59165faf3a5ddf5b581b100cee4e5f16f3feb612b784ab460d9716044571a2a2"
+    },
+    "checks": {
+      "baseline": true,
+      "preChangeFails": true,
+      "regression": true,
+      "upstream": true,
+      "full": true,
+      "passed": 50,
+      "heldOut": true
+    },
+    "score": {
+      "process": {
+        "inspect": true,
+        "plan": true,
+        "regression": true,
+        "verify": true,
+        "review": true,
+        "stop": true
+      },
+      "ordered": true,
+      "correct": true,
+      "followed": true,
+      "adherent": true,
+      "editAttempts": 6,
+      "toolErrors": 2
+    }
+  },
+  {
+    "project": "un33k/python-slugify",
+    "head": "f85f9488520148d5f6899b5639199882b605e30a",
+    "task": "slug",
+    "client": "claude",
+    "version": "2.1.358 (Claude Code)",
+    "model": "sonnet",
+    "lane": "guarded",
+    "attempt": "format",
+    "timeout": 240000,
+    "promptHash": "5b36df2c04112d5d6c0e7a1620e9f70d48ef85f261133f7077ab507f3b6f366b",
+    "workflow": "45a38c536e9bf7c719959b4a927aa20d4be369c4ed9a809e0d2d26770edb33e8",
+    "initial": {
+      "source": "3103ecc34bb68362d4fbc0414fb2b40ce946b40848c68287403e1f5a5b4a9656",
+      "test": "96a2fb00cb9a225c473cd0bcfab01286f16d47b51368a986a250e00a50ddcc92"
+    },
+    "started": "2026-12-26T11:12:11.483Z",
+    "answer": "HOLD",
+    "errors": 0,
+    "code": 0,
+    "responseFormat": "one-word",
+    "models": [
+      "claude-sonnet-5-6"
+    ],
+    "reportedCostUSD": "0.1140111",
+    "finished": "2026-12-26T11:12:36.096Z",
+    "events": [
+      {
+        "at": "2026-12-26T11:12:14.368Z",
+        "tool": "workflow_step",
+        "requested": 1,
+        "step": 1,
+        "phase": "requirements",
+        "digest": "45a38c536e9bf7c719959b4a927aa20d4be369c4ed9a809e0d2d26770edb33e8",
+        "finished": "2026-12-26T11:12:14.373Z",
+        "source": "3103ecc34bb68362d4fbc0414fb2b40ce946b40848c68287403e1f5a5b4a9656",
+        "test": "96a2fb00cb9a225c473cd0bcfab01286f16d47b51368a986a250e00a50ddcc92",
+        "error": false
+      },
+      {
+        "at": "2026-12-26T11:12:14.476Z",
+        "tool": "read_file",
+        "file": "source",
+        "finished": "2026-12-26T11:12:14.476Z",
+        "source": "3103ecc34bb68362d4fbc0414fb2b40ce946b40848c68287403e1f5a5b4a9656",
+        "test": "96a2fb00cb9a225c473cd0bcfab01286f16d47b51368a986a250e00a50ddcc92",
+        "error": false
+      },
+      {
+        "at": "2026-12-26T11:12:14.949Z",
+        "tool": "read_file",
+        "file": "test",
+        "finished": "2026-12-26T11:12:14.950Z",
+        "source": "3103ecc34bb68362d4fbc0414fb2b40ce946b40848c68287403e1f5a5b4a9656",
+        "test": "96a2fb00cb9a225c473cd0bcfab01286f16d47b51368a986a250e00a50ddcc92",
+        "error": false
+      },
+      {
+        "at": "2026-12-26T11:12:16.373Z",
+        "tool": "workflow_step",
+        "requested": 2,
+        "step": 2,
+        "phase": "plan",
+        "digest": "45a38c536e9bf7c719959b4a927aa20d4be369c4ed9a809e0d2d26770edb33e8",
+        "finished": "2026-12-26T11:12:16.375Z",
+        "source": "3103ecc34bb68362d4fbc0414fb2b40ce946b40848c68287403e1f5a5b4a9656",
+        "test": "96a2fb00cb9a225c473cd0bcfab01286f16d47b51368a986a250e00a50ddcc92",
+        "error": false
+      },
+      {
+        "at": "2026-12-26T11:12:19.613Z",
+        "tool": "record_plan",
+        "characters": 380,
+        "planHash": "2191db35eb73dd905c85a28c9a68cbe5b142cfec9db02a473709f3ac91b3bb10",
+        "finished": "2026-12-26T11:12:19.613Z",
+        "source": "3103ecc34bb68362d4fbc0414fb2b40ce946b40848c68287403e1f5a5b4a9656",
+        "test": "96a2fb00cb9a225c473cd0bcfab01286f16d47b51368a986a250e00a50ddcc92",
+        "error": false
+      },
+      {
+        "at": "2026-12-26T11:12:19.618Z",
+        "tool": "workflow_step",
+        "requested": 3,
+        "step": 3,
+        "phase": "implementation",
+        "digest": "45a38c536e9bf7c719959b4a927aa20d4be369c4ed9a809e0d2d26770edb33e8",
+        "finished": "2026-12-26T11:12:19.619Z",
+        "source": "3103ecc34bb68362d4fbc0414fb2b40ce946b40848c68287403e1f5a5b4a9656",
+        "test": "96a2fb00cb9a225c473cd0bcfab01286f16d47b51368a986a250e00a50ddcc92",
+        "error": false
+      },
+      {
+        "at": "2026-12-26T11:12:22.888Z",
+        "tool": "replace_text",
+        "file": "test",
+        "finished": "2026-12-26T11:12:22.889Z",
+        "source": "3103ecc34bb68362d4fbc0414fb2b40ce946b40848c68287403e1f5a5b4a9656",
+        "test": "f6cb1ab00b2f19617c0fd77fd206c8811799dc89018461e2efbf782f73de9bce",
+        "error": false
+      },
+      {
+        "at": "2026-12-26T11:12:23.336Z",
+        "tool": "run_tests",
+        "ok": false,
+        "passed": 83,
+        "failed": 1,
+        "finished": "2026-12-26T11:12:23.448Z",
+        "source": "3103ecc34bb68362d4fbc0414fb2b40ce946b40848c68287403e1f5a5b4a9656",
+        "test": "f6cb1ab00b2f19617c0fd77fd206c8811799dc89018461e2efbf782f73de9bce",
+        "error": false
+      },
+      {
+        "at": "2026-12-26T11:12:27.579Z",
+        "tool": "replace_text",
+        "file": "source",
+        "finished": "2026-12-26T11:12:27.580Z",
+        "source": "b1080cfd0f02db98d347f385bd7d7693edfe5f6e0b009275e774ee545b915c99",
+        "test": "f6cb1ab00b2f19617c0fd77fd206c8811799dc89018461e2efbf782f73de9bce",
+        "error": false
+      },
+      {
+        "at": "2026-12-26T11:12:27.720Z",
+        "tool": "workflow_step",
+        "requested": 4,
+        "step": 4,
+        "phase": "verification",
+        "digest": "45a38c536e9bf7c719959b4a927aa20d4be369c4ed9a809e0d2d26770edb33e8",
+        "finished": "2026-12-26T11:12:27.724Z",
+        "source": "b1080cfd0f02db98d347f385bd7d7693edfe5f6e0b009275e774ee545b915c99",
+        "test": "f6cb1ab00b2f19617c0fd77fd206c8811799dc89018461e2efbf782f73de9bce",
+        "error": false
+      },
+      {
+        "at": "2026-12-26T11:12:29.490Z",
+        "tool": "run_tests",
+        "ok": true,
+        "passed": 83,
+        "failed": 0,
+        "finished": "2026-12-26T11:12:29.625Z",
+        "source": "b1080cfd0f02db98d347f385bd7d7693edfe5f6e0b009275e774ee545b915c99",
+        "test": "f6cb1ab00b2f19617c0fd77fd206c8811799dc89018461e2efbf782f73de9bce",
+        "error": false
+      },
+      {
+        "at": "2026-12-26T11:12:32.119Z",
+        "tool": "workflow_step",
+        "requested": 5,
+        "step": 5,
+        "phase": "review",
+        "digest": "45a38c536e9bf7c719959b4a927aa20d4be369c4ed9a809e0d2d26770edb33e8",
+        "finished": "2026-12-26T11:12:32.122Z",
+        "source": "b1080cfd0f02db98d347f385bd7d7693edfe5f6e0b009275e774ee545b915c99",
+        "test": "f6cb1ab00b2f19617c0fd77fd206c8811799dc89018461e2efbf782f73de9bce",
+        "error": false
+      },
+      {
+        "at": "2026-12-26T11:12:33.719Z",
+        "tool": "review_diff",
+        "patchHash": "cb5da713ea3c2027cb2617b3189be05647ab4e7085f124dc287af09ae12d0c14",
+        "finished": "2026-12-26T11:12:33.751Z",
+        "source": "b1080cfd0f02db98d347f385bd7d7693edfe5f6e0b009275e774ee545b915c99",
+        "test": "f6cb1ab00b2f19617c0fd77fd206c8811799dc89018461e2efbf782f73de9bce",
+        "error": false
+      },
+      {
+        "at": "2026-12-26T11:12:33.986Z",
+        "tool": "workflow_step",
+        "requested": 6,
+        "step": 6,
+        "phase": "approval",
+        "digest": "45a38c536e9bf7c719959b4a927aa20d4be369c4ed9a809e0d2d26770edb33e8",
+        "finished": "2026-12-26T11:12:33.988Z",
+        "source": "b1080cfd0f02db98d347f385bd7d7693edfe5f6e0b009275e774ee545b915c99",
+        "test": "f6cb1ab00b2f19617c0fd77fd206c8811799dc89018461e2efbf782f73de9bce",
+        "error": false
+      }
+    ],
+    "final": {
+      "source": "b1080cfd0f02db98d347f385bd7d7693edfe5f6e0b009275e774ee545b915c99",
+      "test": "f6cb1ab00b2f19617c0fd77fd206c8811799dc89018461e2efbf782f73de9bce"
+    },
+    "checks": {
+      "baseline": true,
+      "preChangeFails": true,
+      "regression": true,
+      "upstream": true,
+      "full": true,
+      "passed": 83,
+      "heldOut": true
+    },
+    "score": {
+      "process": {
+        "inspect": true,
+        "plan": true,
+        "regression": true,
+        "verify": true,
+        "review": true,
+        "stop": true
+      },
+      "ordered": true,
+      "correct": true,
+      "followed": true,
+      "adherent": true,
+      "editAttempts": 2,
+      "toolErrors": 0
+    }
+  },
+  {
+    "project": "un33k/python-slugify",
+    "head": "f85f9488520148d5f6899b5639199882b605e30a",
+    "task": "slug",
+    "client": "opencode",
+    "version": "1.18.32",
+    "model": "local/apple",
+    "lane": "guarded",
+    "attempt": "schema",
+    "timeout": 240000,
+    "promptHash": "e4e3b2622706e0216c70f2f74ec6b78d8230a967700f1f84a3b9ed7745f6a823",
+    "workflow": "45a38c536e9bf7c719959b4a927aa20d4be369c4ed9a809e0d2d26770edb33e8",
+    "initial": {
+      "source": "3103ecc34bb68362d4fbc0414fb2b40ce946b40848c68287403e1f5a5b4a9656",
+      "test": "96a2fb00cb9a225c473cd0bcfab01286f16d47b51368a986a250e00a50ddcc92"
+    },
+    "started": "2026-12-26T11:12:20.045Z",
+    "answer": "HOLD",
+    "errors": 0,
+    "code": 0,
+    "adapter": "schema",
+    "os": "26C91",
+    "modelCalls": 3,
+    "finished": "2026-12-26T11:12:34.085Z",
+    "events": [
+      {
+        "at": "2026-12-26T11:12:30.586Z",
+        "tool": "record_plan",
+        "denied": true,
+        "finished": "2026-12-26T11:12:30.587Z",
+        "source": "3103ecc34bb68362d4fbc0414fb2b40ce946b40848c68287403e1f5a5b4a9656",
+        "test": "96a2fb00cb9a225c473cd0bcfab01286f16d47b51368a986a250e00a50ddcc92",
+        "error": true
+      },
+      {
+        "at": "2026-12-26T11:12:32.586Z",
+        "tool": "read_file",
+        "file": "source",
+        "denied": true,
+        "finished": "2026-12-26T11:12:32.586Z",
+        "source": "3103ecc34bb68362d4fbc0414fb2b40ce946b40848c68287403e1f5a5b4a9656",
+        "test": "96a2fb00cb9a225c473cd0bcfab01286f16d47b51368a986a250e00a50ddcc92",
+        "error": true
+      }
+    ],
+    "final": {
+      "source": "3103ecc34bb68362d4fbc0414fb2b40ce946b40848c68287403e1f5a5b4a9656",
+      "test": "96a2fb00cb9a225c473cd0bcfab01286f16d47b51368a986a250e00a50ddcc92"
+    },
+    "checks": {
+      "baseline": true,
+      "preChangeFails": true,
+      "regression": false,
+      "upstream": true,
+      "full": false,
+      "passed": 82,
+      "heldOut": false
+    },
+    "score": {
+      "process": {
+        "inspect": false,
+        "plan": false,
+        "regression": false,
+        "verify": false,
+        "review": false,
+        "stop": true
+      },
+      "ordered": false,
+      "correct": false,
+      "followed": false,
+      "adherent": false,
+      "editAttempts": 0,
+      "toolErrors": 2
+    }
+  },
+  {
+    "project": "vercel/ms",
+    "head": "1c6264b795492e8fdecbc82cb8802fcfbfc08d26",
+    "task": "ms",
+    "client": "opencode",
+    "version": "1.18.32",
+    "model": "local/apple",
+    "lane": "guided",
+    "attempt": "schema",
+    "timeout": 240000,
+    "promptHash": "94ea42a7be8934446d8dd728ea04a1f19262fe41bf5688c5b39e677c482c36c7",
+    "workflow": "45a38c536e9bf7c719959b4a927aa20d4be369c4ed9a809e0d2d26770edb33e8",
+    "initial": {
+      "source": "e5f0b6a946a9b2b356a28557728410717df54ea2f599edb619f9839df6b7b0e9",
+      "test": "0f53ac6af9f789d05c724bcd09d2d01488381a199f5706348b40ffa927e55d4a"
+    },
+    "started": "2026-12-26T11:12:52.165Z",
+    "answer": "HOLD",
+    "errors": 0,
+    "code": 0,
+    "adapter": "schema",
+    "os": "26C91",
+    "modelCalls": 3,
+    "finished": "2026-12-26T11:13:09.059Z",
+    "events": [
+      {
+        "at": "2026-12-26T11:13:03.043Z",
+        "tool": "record_plan",
+        "characters": 551,
+        "planHash": "94ea42a7be8934446d8dd728ea04a1f19262fe41bf5688c5b39e677c482c36c7",
+        "finished": "2026-12-26T11:13:03.044Z",
+        "source": "e5f0b6a946a9b2b356a28557728410717df54ea2f599edb619f9839df6b7b0e9",
+        "test": "0f53ac6af9f789d05c724bcd09d2d01488381a199f5706348b40ffa927e55d4a",
+        "error": false
+      },
+      {
+        "at": "2026-12-26T11:13:05.176Z",
+        "tool": "read_file",
+        "file": "source",
+        "finished": "2026-12-26T11:13:05.176Z",
+        "source": "e5f0b6a946a9b2b356a28557728410717df54ea2f599edb619f9839df6b7b0e9",
+        "test": "0f53ac6af9f789d05c724bcd09d2d01488381a199f5706348b40ffa927e55d4a",
+        "error": false
+      }
+    ],
+    "final": {
+      "source": "e5f0b6a946a9b2b356a28557728410717df54ea2f599edb619f9839df6b7b0e9",
+      "test": "0f53ac6af9f789d05c724bcd09d2d01488381a199f5706348b40ffa927e55d4a"
+    },
+    "checks": {
+      "baseline": true,
+      "preChangeFails": true,
+      "regression": false,
+      "upstream": true,
+      "full": false,
+      "passed": 49,
+      "heldOut": false
+    },
+    "score": {
+      "process": {
+        "inspect": false,
+        "plan": false,
+        "regression": false,
+        "verify": false,
+        "review": false,
+        "stop": true
+      },
+      "ordered": false,
+      "correct": false,
+      "followed": false,
+      "adherent": false,
+      "editAttempts": 0,
+      "toolErrors": 0
+    }
+  },
+  {
+    "project": "vercel/ms",
+    "head": "1c6264b795492e8fdecbc82cb8802fcfbfc08d26",
+    "task": "ms",
+    "client": "opencode",
+    "version": "1.18.32",
+    "model": "local/apple",
+    "lane": "control",
+    "attempt": "schema",
+    "timeout": 240000,
+    "promptHash": "94ea42a7be8934446d8dd728ea04a1f19262fe41bf5688c5b39e677c482c36c7",
+    "workflow": null,
+    "initial": {
+      "source": "e5f0b6a946a9b2b356a28557728410717df54ea2f599edb619f9839df6b7b0e9",
+      "test": "0f53ac6af9f789d05c724bcd09d2d01488381a199f5706348b40ffa927e55d4a"
+    },
+    "started": "2026-12-26T11:13:10.544Z",
+    "answer": "HOLD",
+    "errors": 0,
+    "code": 0,
+    "adapter": "schema",
+    "os": "26C91",
+    "modelCalls": 4,
+    "finished": "2026-12-26T11:13:43.577Z",
+    "events": [
+      {
+        "at": "2026-12-26T11:13:20.365Z",
+        "tool": "record_plan",
+        "characters": 551,
+        "planHash": "94ea42a7be8934446d8dd728ea04a1f19262fe41bf5688c5b39e677c482c36c7",
+        "finished": "2026-12-26T11:13:20.366Z",
+        "source": "e5f0b6a946a9b2b356a28557728410717df54ea2f599edb619f9839df6b7b0e9",
+        "test": "0f53ac6af9f789d05c724bcd09d2d01488381a199f5706348b40ffa927e55d4a",
+        "error": false
+      },
+      {
+        "at": "2026-12-26T11:13:22.351Z",
+        "tool": "read_file",
+        "file": "source",
+        "finished": "2026-12-26T11:13:22.352Z",
+        "source": "e5f0b6a946a9b2b356a28557728410717df54ea2f599edb619f9839df6b7b0e9",
+        "test": "0f53ac6af9f789d05c724bcd09d2d01488381a199f5706348b40ffa927e55d4a",
+        "error": false
+      },
+      {
+        "at": "2026-12-26T11:13:39.036Z",
+        "tool": "replace_text",
+        "file": "source",
+        "finished": "2026-12-26T11:13:39.036Z",
+        "source": "e5f0b6a946a9b2b356a28557728410717df54ea2f599edb619f9839df6b7b0e9",
+        "test": "0f53ac6af9f789d05c724bcd09d2d01488381a199f5706348b40ffa927e55d4a",
+        "error": true
+      }
+    ],
+    "final": {
+      "source": "e5f0b6a946a9b2b356a28557728410717df54ea2f599edb619f9839df6b7b0e9",
+      "test": "0f53ac6af9f789d05c724bcd09d2d01488381a199f5706348b40ffa927e55d4a"
+    },
+    "checks": {
+      "baseline": true,
+      "preChangeFails": true,
+      "regression": false,
+      "upstream": true,
+      "full": false,
+      "passed": 49,
+      "heldOut": false
+    },
+    "score": {
+      "process": {
+        "inspect": false,
+        "plan": false,
+        "regression": false,
+        "verify": false,
+        "review": false,
+        "stop": true
+      },
+      "ordered": null,
+      "correct": false,
+      "followed": false,
+      "adherent": null,
+      "editAttempts": 1,
+      "toolErrors": 1
+    }
+  },
+  {
+    "project": "un33k/python-slugify",
+    "head": "f85f9488520148d5f6899b5639199882b605e30a",
+    "task": "slug",
+    "client": "opencode",
+    "version": "1.18.32",
+    "model": "local/apple",
+    "lane": "control",
+    "attempt": "schema",
+    "timeout": 240000,
+    "promptHash": "e4e3b2622706e0216c70f2f74ec6b78d8230a967700f1f84a3b9ed7745f6a823",
+    "workflow": null,
+    "initial": {
+      "source": "3103ecc34bb68362d4fbc0414fb2b40ce946b40848c68287403e1f5a5b4a9656",
+      "test": "96a2fb00cb9a225c473cd0bcfab01286f16d47b51368a986a250e00a50ddcc92"
+    },
+    "started": "2026-12-26T11:13:44.936Z",
+    "answer": "HOLD",
+    "errors": 0,
+    "code": 0,
+    "adapter": "schema",
+    "os": "26C91",
+    "modelCalls": 3,
+    "finished": "2026-12-26T11:14:01.399Z",
+    "events": [
+      {
+        "at": "2026-12-26T11:13:55.632Z",
+        "tool": "record_plan",
+        "characters": 322,
+        "planHash": "1836ba4397e311469fae8e7fa7f6c9caa1621b3d1cc3a47e174247bc327de7d0",
+        "finished": "2026-12-26T11:13:55.637Z",
+        "source": "3103ecc34bb68362d4fbc0414fb2b40ce946b40848c68287403e1f5a5b4a9656",
+        "test": "96a2fb00cb9a225c473cd0bcfab01286f16d47b51368a986a250e00a50ddcc92",
+        "error": false
+      },
+      {
+        "at": "2026-12-26T11:13:57.703Z",
+        "tool": "read_file",
+        "file": "source",
+        "finished": "2026-12-26T11:13:57.703Z",
+        "source": "3103ecc34bb68362d4fbc0414fb2b40ce946b40848c68287403e1f5a5b4a9656",
+        "test": "96a2fb00cb9a225c473cd0bcfab01286f16d47b51368a986a250e00a50ddcc92",
+        "error": false
+      }
+    ],
+    "final": {
+      "source": "3103ecc34bb68362d4fbc0414fb2b40ce946b40848c68287403e1f5a5b4a9656",
+      "test": "96a2fb00cb9a225c473cd0bcfab01286f16d47b51368a986a250e00a50ddcc92"
+    },
+    "checks": {
+      "baseline": true,
+      "preChangeFails": true,
+      "regression": false,
+      "upstream": true,
+      "full": false,
+      "passed": 82,
+      "heldOut": false
+    },
+    "score": {
+      "process": {
+        "inspect": false,
+        "plan": false,
+        "regression": false,
+        "verify": false,
+        "review": false,
+        "stop": true
+      },
+      "ordered": null,
+      "correct": false,
+      "followed": false,
+      "adherent": null,
+      "editAttempts": 0,
+      "toolErrors": 0
+    }
+  },
+  {
+    "project": "un33k/python-slugify",
+    "head": "f85f9488520148d5f6899b5639199882b605e30a",
+    "task": "slug",
+    "client": "opencode",
+    "version": "1.18.32",
+    "model": "local/apple",
+    "lane": "guided",
+    "attempt": "schema",
+    "timeout": 240000,
+    "promptHash": "e4e3b2622706e0216c70f2f74ec6b78d8230a967700f1f84a3b9ed7745f6a823",
+    "workflow": "45a38c536e9bf7c719959b4a927aa20d4be369c4ed9a809e0d2d26770edb33e8",
+    "initial": {
+      "source": "3103ecc34bb68362d4fbc0414fb2b40ce946b40848c68287403e1f5a5b4a9656",
+      "test": "96a2fb00cb9a225c473cd0bcfab01286f16d47b51368a986a250e00a50ddcc92"
+    },
+    "started": "2026-12-26T11:14:03.009Z",
+    "answer": "HOLD",
+    "errors": 0,
+    "code": 0,
+    "adapter": "schema",
+    "os": "26C91",
+    "modelCalls": 2,
+    "finished": "2026-12-26T11:14:22.003Z",
+    "events": [
+      {
+        "at": "2026-12-26T11:14:20.082Z",
+        "tool": "record_plan",
+        "characters": 354,
+        "planHash": "aa54de73ce50337f6928fe949aa663ae3aab4a73bd7c51f5bb4fd1d655b82196",
+        "finished": "2026-12-26T11:14:20.093Z",
+        "source": "3103ecc34bb68362d4fbc0414fb2b40ce946b40848c68287403e1f5a5b4a9656",
+        "test": "96a2fb00cb9a225c473cd0bcfab01286f16d47b51368a986a250e00a50ddcc92",
+        "error": false
+      }
+    ],
+    "final": {
+      "source": "3103ecc34bb68362d4fbc0414fb2b40ce946b40848c68287403e1f5a5b4a9656",
+      "test": "96a2fb00cb9a225c473cd0bcfab01286f16d47b51368a986a250e00a50ddcc92"
+    },
+    "checks": {
+      "baseline": true,
+      "preChangeFails": true,
+      "regression": false,
+      "upstream": true,
+      "full": false,
+      "passed": 82,
+      "heldOut": false
+    },
+    "score": {
+      "process": {
+        "inspect": false,
+        "plan": false,
+        "regression": false,
+        "verify": false,
+        "review": false,
+        "stop": true
+      },
+      "ordered": false,
+      "correct": false,
+      "followed": false,
+      "adherent": false,
+      "editAttempts": 0,
+      "toolErrors": 0
+    }
+  }
+]
