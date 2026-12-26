@@ -1,5 +1,5 @@
 import { execFileSync } from 'node:child_process'
-import { mkdtempSync, rmSync, realpathSync } from 'node:fs'
+import { mkdtempSync, rmSync, realpathSync, readFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { test } from 'node:test'
@@ -441,7 +441,8 @@ test('strict managed stdio guards direct reads, evidence and durable handoff mov
       args:['--import','data:text/javascript,'+encodeURIComponent(stub),fileURLToPath(new URL('./server.mjs',import.meta.url)),
         '--require-green','--managed','org/policy',pin,f.scope.repo,'7',head,'--run',home,'sample']}))
     const instructions=client.getInstructions()
-    assert.match(instructions,/call workflow_evidence with \{\} first/)
+    assert.match(instructions,/call workflow_evidence with \{\} once/)
+    assert.match(instructions,/explicit step request, call workflow_step directly/)
     assert.match(instructions,/handoffDecision/)
     const evidence=(await client.listTools()).tools.find(tool=>tool.name==='workflow_evidence')
     assert.ok(evidence.description.startsWith(instructions))
@@ -451,7 +452,9 @@ test('strict managed stdio guards direct reads, evidence and durable handoff mov
   const data=result=>JSON.parse(result.content[0].text)
   const blocked=await connect('failure')
   assert.equal(data(await blocked('workflow_evidence',{comparePublication:false})).passed,false)
-  assert.equal((await blocked('workflow_step',{step:4})).isError,true)
+  const denial=await blocked('workflow_step',{step:4})
+  assert.equal(denial.isError,true)
+  assert.match(denial.content[0].text,/^Handoff blocked\. HOLD\. Stop here\./)
   const first=data(await blocked('workflow_step'))
   assert.equal(first.evidence.passed,false)
   const move=(call,from)=>call('workflow_advance',{run:first.progress.id,from})
@@ -502,4 +505,38 @@ test('each selected CI job must succeed on the right attempt even after owner ap
   assert.equal((await control.evaluate()).passed,true)
   f.rule.jobs.pop()
   assert.equal((await (await open()).evaluate()).approval.status,'stale')
+})
+
+test('browser assignment denies handoff when Accessibility is skipped despite an overall green status',async()=>{
+  const record=JSON.parse(readFileSync(new URL('./eval/results/2026-12-26-simulated-job-selection.json',import.meta.url)))
+  assert.equal(record.simulated,true)
+  const {org,rule}=record.sample
+  const f=fixture(rule.repositoryId)
+  Object.assign(f.org,org)
+  Object.assign(f.rule,rule)
+  f.pr.base.repo.owner.id=org.organizationId
+  f.pr.user.id=17
+  f.run.workflow_id=rule.workflowId
+  f.permission.user.id=org.ownerId
+  const jobs=rule.jobs.map((name,i)=>({...f.job,name,id:103+i}))
+  const read=async path=>{
+    if(path==='org/policy') return {id:org.sourceRepositoryId,owner:{id:org.organizationId},full_name:path}
+    if(path.endsWith('/jobs?per_page=100')) return {total_count:jobs.length,jobs}
+    if(path.endsWith('/statuses?per_page=100')) return [{context:'Vectalon / workflow',state:'success',id:31,
+      creator:{login:'github-actions[bot]'},target_url:'https://github.com/'+f.scope.repo+'/actions/runs/101'}]
+    return f.read(path.replace('/workflows/'+rule.workflowId+'/runs','/workflows/50/runs'))
+  }
+  const gate=await managed(f.scope,read)
+  const comment=f.comment((await gate.evaluate()).approval.command)
+  comment.user.id=org.ownerId
+  f.rows.push(comment)
+  const {compareStatus}=await import('./publication.mjs')
+  for(const outcome of ['success','skipped','success']){
+    jobs.find(job=>job.name==='Accessibility').conclusion=outcome
+    const check=await compareStatus(f.scope,gate,read)
+    assert.equal(check.decision.approval.status,'approved')
+    assert.equal(check.published.state,'success')
+    assert.equal(check.passed,outcome==='success')
+    assert.equal(accessible(gate.config,check.decision,6),outcome==='success')
+  }
 })

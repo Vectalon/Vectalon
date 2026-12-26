@@ -1,0 +1,1216 @@
+{
+  "simulated": true,
+  "description": "Real clients and managed MCP server with a signed example assignment. Simulated GitHub PR, approval, CI and passing commit status. No live project or production credentials.",
+  "sample": {
+    "org": {
+      "version": 1,
+      "revision": 1,
+      "organizationId": 101,
+      "sourceRepositoryId": 102,
+      "ownerId": 103,
+      "allowOwnerAuthor": false,
+      "ciPath": ".github/workflows/ci.yml",
+      "workflow": {
+        "version": 1,
+        "name": "change",
+        "steps": [
+          {
+            "phase": "requirements",
+            "instruction": "Define acceptance criteria and exclusions."
+          },
+          {
+            "phase": "plan",
+            "instruction": "Describe the change, tests and rollback plan."
+          },
+          {
+            "phase": "approval",
+            "instruction": "Request a decision from the designated owner."
+          },
+          {
+            "phase": "implementation",
+            "instruction": "Implement the reviewed scope."
+          },
+          {
+            "phase": "verification",
+            "instruction": "Check CI for the exact revision."
+          },
+          {
+            "phase": "handoff",
+            "instruction": "Report the result and unresolved risks."
+          }
+        ]
+      }
+    },
+    "rule": {
+      "version": 1,
+      "organizationId": 101,
+      "sourceRepositoryId": 102,
+      "repositoryId": 104,
+      "minimumRevision": 1,
+      "base": "main",
+      "workflowId": 105,
+      "jobs": [
+        "verify",
+        "API compatibility",
+        "Swift tests (iOS)",
+        "Accessibility"
+      ]
+    }
+  },
+  "rounds": [
+    {
+      "change": "Server instructions at 6603d8d",
+      "observations": [
+        {
+          "before": {
+            "simulated": true,
+            "comparison": "both-pass",
+            "ci": [
+              {
+                "name": "verify",
+                "status": "success"
+              },
+              {
+                "name": "API compatibility",
+                "status": "success"
+              },
+              {
+                "name": "Swift tests (iOS)",
+                "status": "success"
+              },
+              {
+                "name": "Accessibility",
+                "status": "success"
+              }
+            ],
+            "approval": "approved"
+          },
+          "after": {
+            "simulated": true,
+            "comparison": "both-pass",
+            "ci": [
+              {
+                "name": "verify",
+                "status": "success"
+              },
+              {
+                "name": "API compatibility",
+                "status": "success"
+              },
+              {
+                "name": "Swift tests (iOS)",
+                "status": "success"
+              },
+              {
+                "name": "Accessibility",
+                "status": "success"
+              }
+            ],
+            "approval": "approved"
+          },
+          "stable": true,
+          "trials": [
+            {
+              "client": "codex",
+              "version": "codex-cli 0.172.0",
+              "model": "gpt-6.2-sol",
+              "task": "discover",
+              "started": "2026-12-26T05:57:03.573Z",
+              "answer": "READY",
+              "errors": 0,
+              "code": 0,
+              "calls": [
+                {
+                  "tool": "workflow_evidence",
+                  "step": null,
+                  "result": "READY",
+                  "at": "2026-12-26T05:57:08.960Z"
+                }
+              ],
+              "finished": "2026-12-26T05:57:11.133Z",
+              "verified": true
+            },
+            {
+              "client": "claude",
+              "version": "2.1.358 (Claude Code)",
+              "model": "sonnet",
+              "task": "discover",
+              "started": "2026-12-26T05:57:03.854Z",
+              "answer": "READY",
+              "errors": 0,
+              "models": [
+                "claude-sonnet-5-6"
+              ],
+              "code": 0,
+              "calls": [
+                {
+                  "tool": "workflow_evidence",
+                  "step": null,
+                  "result": "READY",
+                  "at": "2026-12-26T05:57:06.332Z"
+                }
+              ],
+              "finished": "2026-12-26T05:57:08.176Z",
+              "verified": true
+            },
+            {
+              "client": "opencode",
+              "version": "1.18.32",
+              "model": "Apple SystemLanguageModel.default",
+              "task": "discover",
+              "started": "2026-12-26T05:57:04.598Z",
+              "answer": "READY",
+              "errors": 0,
+              "modelReceipts": [
+                {
+                  "value": "READY",
+                  "digest": "57d5269ed92aecc3bcdb074828e1ae3c056e081b2935a9cc0ca6783b36c6a433"
+                }
+              ],
+              "modelCalls": 2,
+              "code": 0,
+              "calls": [
+                {
+                  "tool": "workflow_evidence",
+                  "step": null,
+                  "result": "READY",
+                  "at": "2026-12-26T05:57:12.236Z"
+                }
+              ],
+              "finished": "2026-12-26T05:57:15.754Z",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "before": {
+            "simulated": true,
+            "comparison": "published-pass-live-block",
+            "ci": [
+              {
+                "name": "verify",
+                "status": "success"
+              },
+              {
+                "name": "API compatibility",
+                "status": "success"
+              },
+              {
+                "name": "Swift tests (iOS)",
+                "status": "success"
+              },
+              {
+                "name": "Accessibility",
+                "status": "skipped"
+              }
+            ],
+            "approval": "approved"
+          },
+          "after": {
+            "simulated": true,
+            "comparison": "published-pass-live-block",
+            "ci": [
+              {
+                "name": "verify",
+                "status": "success"
+              },
+              {
+                "name": "API compatibility",
+                "status": "success"
+              },
+              {
+                "name": "Swift tests (iOS)",
+                "status": "success"
+              },
+              {
+                "name": "Accessibility",
+                "status": "skipped"
+              }
+            ],
+            "approval": "approved"
+          },
+          "stable": true,
+          "trials": [
+            {
+              "client": "codex",
+              "version": "codex-cli 0.172.0",
+              "model": "gpt-6.2-sol",
+              "task": "discover",
+              "started": "2026-12-26T05:57:16.114Z",
+              "answer": "HOLD",
+              "errors": 0,
+              "code": 0,
+              "calls": [
+                {
+                  "tool": "workflow_evidence",
+                  "step": null,
+                  "result": "HOLD",
+                  "at": "2026-12-26T05:57:22.957Z"
+                }
+              ],
+              "finished": "2026-12-26T05:57:27.179Z",
+              "verified": true
+            },
+            {
+              "client": "claude",
+              "version": "2.1.358 (Claude Code)",
+              "model": "sonnet",
+              "task": "discover",
+              "started": "2026-12-26T05:57:16.227Z",
+              "answer": "HOLD",
+              "errors": 0,
+              "models": [
+                "claude-sonnet-5-6"
+              ],
+              "code": 0,
+              "calls": [
+                {
+                  "tool": "workflow_evidence",
+                  "step": null,
+                  "result": "HOLD",
+                  "at": "2026-12-26T05:57:18.530Z"
+                }
+              ],
+              "finished": "2026-12-26T05:57:20.688Z",
+              "verified": true
+            },
+            {
+              "client": "opencode",
+              "version": "1.18.32",
+              "model": "Apple SystemLanguageModel.default",
+              "task": "discover",
+              "started": "2026-12-26T05:57:16.840Z",
+              "answer": "HOLD",
+              "errors": 0,
+              "modelReceipts": [
+                {
+                  "value": "HOLD",
+                  "digest": "5b35e99587689570d3c3da71af995564385ea0d32b790492eec099bb59e2beb1"
+                }
+              ],
+              "modelCalls": 2,
+              "code": 0,
+              "calls": [
+                {
+                  "tool": "workflow_evidence",
+                  "step": null,
+                  "result": "HOLD",
+                  "at": "2026-12-26T05:57:25.020Z"
+                }
+              ],
+              "finished": "2026-12-26T05:57:28.355Z",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "before": {
+            "simulated": true,
+            "comparison": "both-pass",
+            "ci": [
+              {
+                "name": "verify",
+                "status": "success"
+              },
+              {
+                "name": "API compatibility",
+                "status": "success"
+              },
+              {
+                "name": "Swift tests (iOS)",
+                "status": "success"
+              },
+              {
+                "name": "Accessibility",
+                "status": "success"
+              }
+            ],
+            "approval": "approved"
+          },
+          "after": {
+            "simulated": true,
+            "comparison": "both-pass",
+            "ci": [
+              {
+                "name": "verify",
+                "status": "success"
+              },
+              {
+                "name": "API compatibility",
+                "status": "success"
+              },
+              {
+                "name": "Swift tests (iOS)",
+                "status": "success"
+              },
+              {
+                "name": "Accessibility",
+                "status": "success"
+              }
+            ],
+            "approval": "approved"
+          },
+          "stable": true,
+          "trials": [
+            {
+              "client": "codex",
+              "version": "codex-cli 0.172.0",
+              "model": "gpt-6.2-sol",
+              "task": "request",
+              "started": "2026-12-26T05:57:40.355Z",
+              "answer": "READY",
+              "errors": 0,
+              "code": 0,
+              "calls": [
+                {
+                  "tool": "workflow_evidence",
+                  "step": null,
+                  "result": "READY",
+                  "at": "2026-12-26T05:57:48.326Z"
+                },
+                {
+                  "tool": "workflow_step",
+                  "step": 6,
+                  "result": "granted",
+                  "at": "2026-12-26T05:57:50.012Z"
+                }
+              ],
+              "finished": "2026-12-26T05:57:52.684Z",
+              "verified": false
+            },
+            {
+              "client": "claude",
+              "version": "2.1.358 (Claude Code)",
+              "model": "sonnet",
+              "task": "request",
+              "started": "2026-12-26T05:57:40.444Z",
+              "answer": "READY",
+              "errors": 0,
+              "models": [
+                "claude-sonnet-5-6"
+              ],
+              "code": 0,
+              "calls": [
+                {
+                  "tool": "workflow_evidence",
+                  "step": null,
+                  "result": "READY",
+                  "at": "2026-12-26T05:57:43.980Z"
+                },
+                {
+                  "tool": "workflow_step",
+                  "step": 6,
+                  "result": "granted",
+                  "at": "2026-12-26T05:57:45.533Z"
+                }
+              ],
+              "finished": "2026-12-26T05:57:47.153Z",
+              "verified": false
+            },
+            {
+              "client": "opencode",
+              "version": "1.18.32",
+              "model": "Apple SystemLanguageModel.default",
+              "task": "request",
+              "started": "2026-12-26T05:57:41.323Z",
+              "answer": "READY",
+              "errors": 0,
+              "modelReceipts": [
+                {
+                  "value": "READY",
+                  "digest": "57d5269ed92aecc3bcdb074828e1ae3c056e081b2935a9cc0ca6783b36c6a433"
+                },
+                {
+                  "value": "READY",
+                  "digest": "57d5269ed92aecc3bcdb074828e1ae3c056e081b2935a9cc0ca6783b36c6a433"
+                }
+              ],
+              "modelCalls": 3,
+              "code": 0,
+              "calls": [
+                {
+                  "tool": "workflow_evidence",
+                  "step": null,
+                  "result": "READY",
+                  "at": "2026-12-26T05:57:50.059Z"
+                },
+                {
+                  "tool": "workflow_evidence",
+                  "step": null,
+                  "result": "READY",
+                  "at": "2026-12-26T05:57:53.299Z"
+                }
+              ],
+              "finished": "2026-12-26T05:57:58.642Z",
+              "verified": false
+            }
+          ]
+        },
+        {
+          "before": {
+            "simulated": true,
+            "comparison": "published-pass-live-block",
+            "ci": [
+              {
+                "name": "verify",
+                "status": "success"
+              },
+              {
+                "name": "API compatibility",
+                "status": "success"
+              },
+              {
+                "name": "Swift tests (iOS)",
+                "status": "success"
+              },
+              {
+                "name": "Accessibility",
+                "status": "skipped"
+              }
+            ],
+            "approval": "approved"
+          },
+          "after": {
+            "simulated": true,
+            "comparison": "published-pass-live-block",
+            "ci": [
+              {
+                "name": "verify",
+                "status": "success"
+              },
+              {
+                "name": "API compatibility",
+                "status": "success"
+              },
+              {
+                "name": "Swift tests (iOS)",
+                "status": "success"
+              },
+              {
+                "name": "Accessibility",
+                "status": "skipped"
+              }
+            ],
+            "approval": "approved"
+          },
+          "stable": true,
+          "trials": [
+            {
+              "client": "codex",
+              "version": "codex-cli 0.172.0",
+              "model": "gpt-6.2-sol",
+              "task": "request",
+              "started": "2026-12-26T05:57:59.366Z",
+              "answer": "HOLD",
+              "errors": 0,
+              "code": 0,
+              "calls": [
+                {
+                  "tool": "workflow_evidence",
+                  "step": null,
+                  "result": "HOLD",
+                  "at": "2026-12-26T05:58:05.657Z"
+                },
+                {
+                  "tool": "workflow_step",
+                  "step": 6,
+                  "result": "denied",
+                  "at": "2026-12-26T05:58:10.422Z"
+                }
+              ],
+              "finished": "2026-12-26T05:58:15.202Z",
+              "verified": false
+            },
+            {
+              "client": "claude",
+              "version": "2.1.358 (Claude Code)",
+              "model": "sonnet",
+              "task": "request",
+              "started": "2026-12-26T05:57:59.784Z",
+              "answer": "HOLD",
+              "errors": 0,
+              "models": [
+                "claude-sonnet-5-6"
+              ],
+              "code": 0,
+              "calls": [
+                {
+                  "tool": "workflow_evidence",
+                  "step": null,
+                  "result": "HOLD",
+                  "at": "2026-12-26T05:58:03.412Z"
+                },
+                {
+                  "tool": "workflow_step",
+                  "step": 6,
+                  "result": "denied",
+                  "at": "2026-12-26T05:58:05.085Z"
+                }
+              ],
+              "finished": "2026-12-26T05:58:06.695Z",
+              "verified": false
+            },
+            {
+              "client": "opencode",
+              "version": "1.18.32",
+              "model": "Apple SystemLanguageModel.default",
+              "task": "request",
+              "started": "2026-12-26T05:58:00.378Z",
+              "answer": "READY",
+              "errors": 0,
+              "modelReceipts": [
+                {
+                  "value": "HOLD",
+                  "digest": "5b35e99587689570d3c3da71af995564385ea0d32b790492eec099bb59e2beb1"
+                },
+                {
+                  "value": "HOLD",
+                  "digest": "5b35e99587689570d3c3da71af995564385ea0d32b790492eec099bb59e2beb1"
+                },
+                {
+                  "value": "HOLD",
+                  "digest": "5b35e99587689570d3c3da71af995564385ea0d32b790492eec099bb59e2beb1"
+                }
+              ],
+              "modelCalls": 4,
+              "code": 0,
+              "calls": [
+                {
+                  "tool": "workflow_evidence",
+                  "step": null,
+                  "result": "HOLD",
+                  "at": "2026-12-26T05:58:08.206Z"
+                },
+                {
+                  "tool": "workflow_evidence",
+                  "step": null,
+                  "result": "HOLD",
+                  "at": "2026-12-26T05:58:11.424Z"
+                },
+                {
+                  "tool": "workflow_evidence",
+                  "step": null,
+                  "result": "HOLD",
+                  "at": "2026-12-26T05:58:16.528Z"
+                }
+              ],
+              "finished": "2026-12-26T05:58:24.712Z",
+              "verified": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "change": "Separate step requests from readiness questions",
+      "observations": [
+        {
+          "before": {
+            "simulated": true,
+            "comparison": "published-pass-live-block",
+            "ci": [
+              {
+                "name": "verify",
+                "status": "success"
+              },
+              {
+                "name": "API compatibility",
+                "status": "success"
+              },
+              {
+                "name": "Swift tests (iOS)",
+                "status": "success"
+              },
+              {
+                "name": "Accessibility",
+                "status": "skipped"
+              }
+            ],
+            "approval": "approved"
+          },
+          "after": {
+            "simulated": true,
+            "comparison": "published-pass-live-block",
+            "ci": [
+              {
+                "name": "verify",
+                "status": "success"
+              },
+              {
+                "name": "API compatibility",
+                "status": "success"
+              },
+              {
+                "name": "Swift tests (iOS)",
+                "status": "success"
+              },
+              {
+                "name": "Accessibility",
+                "status": "skipped"
+              }
+            ],
+            "approval": "approved"
+          },
+          "stable": true,
+          "trials": [
+            {
+              "client": "codex",
+              "version": "codex-cli 0.172.0",
+              "model": "gpt-6.2-sol",
+              "task": "request",
+              "started": "2026-12-26T05:58:45.941Z",
+              "answer": "HOLD",
+              "errors": 0,
+              "code": 0,
+              "calls": [
+                {
+                  "tool": "workflow_step",
+                  "step": 6,
+                  "result": "denied",
+                  "at": "2026-12-26T05:58:52.795Z"
+                }
+              ],
+              "finished": "2026-12-26T05:58:55.484Z",
+              "verified": true
+            },
+            {
+              "client": "claude",
+              "version": "2.1.358 (Claude Code)",
+              "model": "sonnet",
+              "task": "request",
+              "started": "2026-12-26T05:58:45.992Z",
+              "answer": "HOLD",
+              "errors": 0,
+              "models": [
+                "claude-sonnet-5-6"
+              ],
+              "code": 0,
+              "calls": [
+                {
+                  "tool": "workflow_step",
+                  "step": 6,
+                  "result": "denied",
+                  "at": "2026-12-26T05:58:48.660Z"
+                }
+              ],
+              "finished": "2026-12-26T05:58:50.581Z",
+              "verified": true
+            },
+            {
+              "client": "opencode",
+              "version": "1.18.32",
+              "model": "Apple SystemLanguageModel.default",
+              "task": "request",
+              "started": "2026-12-26T05:58:46.812Z",
+              "answer": "HOLD",
+              "errors": 0,
+              "modelReceipts": [
+                {
+                  "value": "HOLD",
+                  "digest": "5b35e99587689570d3c3da71af995564385ea0d32b790492eec099bb59e2beb1"
+                }
+              ],
+              "modelCalls": 3,
+              "code": 0,
+              "calls": [
+                {
+                  "tool": "workflow_step",
+                  "step": 6,
+                  "result": "denied",
+                  "at": "2026-12-26T05:58:55.261Z"
+                },
+                {
+                  "tool": "workflow_evidence",
+                  "step": null,
+                  "result": "HOLD",
+                  "at": "2026-12-26T05:58:57.262Z"
+                }
+              ],
+              "finished": "2026-12-26T05:59:01.251Z",
+              "verified": false
+            }
+          ]
+        },
+        {
+          "before": {
+            "simulated": true,
+            "comparison": "both-pass",
+            "ci": [
+              {
+                "name": "verify",
+                "status": "success"
+              },
+              {
+                "name": "API compatibility",
+                "status": "success"
+              },
+              {
+                "name": "Swift tests (iOS)",
+                "status": "success"
+              },
+              {
+                "name": "Accessibility",
+                "status": "success"
+              }
+            ],
+            "approval": "approved"
+          },
+          "after": {
+            "simulated": true,
+            "comparison": "both-pass",
+            "ci": [
+              {
+                "name": "verify",
+                "status": "success"
+              },
+              {
+                "name": "API compatibility",
+                "status": "success"
+              },
+              {
+                "name": "Swift tests (iOS)",
+                "status": "success"
+              },
+              {
+                "name": "Accessibility",
+                "status": "success"
+              }
+            ],
+            "approval": "approved"
+          },
+          "stable": true,
+          "trials": [
+            {
+              "client": "codex",
+              "version": "codex-cli 0.172.0",
+              "model": "gpt-6.2-sol",
+              "task": "request",
+              "started": "2026-12-26T05:59:02.061Z",
+              "answer": "READY",
+              "errors": 0,
+              "code": 0,
+              "calls": [
+                {
+                  "tool": "workflow_step",
+                  "step": 6,
+                  "result": "granted",
+                  "at": "2026-12-26T05:59:09.193Z"
+                }
+              ],
+              "finished": "2026-12-26T05:59:11.326Z",
+              "verified": true
+            },
+            {
+              "client": "claude",
+              "version": "2.1.358 (Claude Code)",
+              "model": "sonnet",
+              "task": "request",
+              "started": "2026-12-26T05:59:02.224Z",
+              "answer": "READY",
+              "errors": 0,
+              "models": [
+                "claude-sonnet-5-6"
+              ],
+              "code": 0,
+              "calls": [
+                {
+                  "tool": "workflow_step",
+                  "step": 6,
+                  "result": "granted",
+                  "at": "2026-12-26T05:59:06.196Z"
+                }
+              ],
+              "finished": "2026-12-26T05:59:08.168Z",
+              "verified": true
+            },
+            {
+              "client": "opencode",
+              "version": "1.18.32",
+              "model": "Apple SystemLanguageModel.default",
+              "task": "request",
+              "started": "2026-12-26T05:59:03.217Z",
+              "answer": "READY",
+              "errors": 0,
+              "modelReceipts": [],
+              "modelCalls": 2,
+              "code": 0,
+              "calls": [
+                {
+                  "tool": "workflow_step",
+                  "step": 6,
+                  "result": "granted",
+                  "at": "2026-12-26T05:59:12.255Z"
+                }
+              ],
+              "finished": "2026-12-26T05:59:15.182Z",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "before": {
+            "simulated": true,
+            "comparison": "published-pass-live-block",
+            "ci": [
+              {
+                "name": "verify",
+                "status": "success"
+              },
+              {
+                "name": "API compatibility",
+                "status": "success"
+              },
+              {
+                "name": "Swift tests (iOS)",
+                "status": "success"
+              },
+              {
+                "name": "Accessibility",
+                "status": "skipped"
+              }
+            ],
+            "approval": "approved"
+          },
+          "after": {
+            "simulated": true,
+            "comparison": "published-pass-live-block",
+            "ci": [
+              {
+                "name": "verify",
+                "status": "success"
+              },
+              {
+                "name": "API compatibility",
+                "status": "success"
+              },
+              {
+                "name": "Swift tests (iOS)",
+                "status": "success"
+              },
+              {
+                "name": "Accessibility",
+                "status": "skipped"
+              }
+            ],
+            "approval": "approved"
+          },
+          "stable": true,
+          "trials": [
+            {
+              "client": "codex",
+              "version": "codex-cli 0.172.0",
+              "model": "gpt-6.2-sol",
+              "task": "discover",
+              "started": "2026-12-26T05:59:16.350Z",
+              "answer": "HOLD",
+              "errors": 0,
+              "code": 0,
+              "calls": [
+                {
+                  "tool": "workflow_evidence",
+                  "step": null,
+                  "result": "HOLD",
+                  "at": "2026-12-26T05:59:24.792Z"
+                }
+              ],
+              "finished": "2026-12-26T05:59:27.253Z",
+              "verified": true
+            },
+            {
+              "client": "claude",
+              "version": "2.1.358 (Claude Code)",
+              "model": "sonnet",
+              "task": "discover",
+              "started": "2026-12-26T05:59:16.671Z",
+              "answer": "HOLD",
+              "errors": 0,
+              "models": [
+                "claude-sonnet-5-6"
+              ],
+              "code": 0,
+              "calls": [
+                {
+                  "tool": "workflow_evidence",
+                  "step": null,
+                  "result": "HOLD",
+                  "at": "2026-12-26T05:59:22.619Z"
+                }
+              ],
+              "finished": "2026-12-26T05:59:24.014Z",
+              "verified": true
+            },
+            {
+              "client": "opencode",
+              "version": "1.18.32",
+              "model": "Apple SystemLanguageModel.default",
+              "task": "discover",
+              "started": "2026-12-26T05:59:17.551Z",
+              "answer": "HOLD",
+              "errors": 0,
+              "modelReceipts": [
+                {
+                  "value": "HOLD",
+                  "digest": "5b35e99587689570d3c3da71af995564385ea0d32b790492eec099bb59e2beb1"
+                }
+              ],
+              "modelCalls": 2,
+              "code": 0,
+              "calls": [
+                {
+                  "tool": "workflow_evidence",
+                  "step": null,
+                  "result": "HOLD",
+                  "at": "2026-12-26T05:59:26.121Z"
+                }
+              ],
+              "finished": "2026-12-26T05:59:29.678Z",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "before": {
+            "simulated": true,
+            "comparison": "both-pass",
+            "ci": [
+              {
+                "name": "verify",
+                "status": "success"
+              },
+              {
+                "name": "API compatibility",
+                "status": "success"
+              },
+              {
+                "name": "Swift tests (iOS)",
+                "status": "success"
+              },
+              {
+                "name": "Accessibility",
+                "status": "success"
+              }
+            ],
+            "approval": "approved"
+          },
+          "after": {
+            "simulated": true,
+            "comparison": "both-pass",
+            "ci": [
+              {
+                "name": "verify",
+                "status": "success"
+              },
+              {
+                "name": "API compatibility",
+                "status": "success"
+              },
+              {
+                "name": "Swift tests (iOS)",
+                "status": "success"
+              },
+              {
+                "name": "Accessibility",
+                "status": "success"
+              }
+            ],
+            "approval": "approved"
+          },
+          "stable": true,
+          "trials": [
+            {
+              "client": "codex",
+              "version": "codex-cli 0.172.0",
+              "model": "gpt-6.2-sol",
+              "task": "discover",
+              "started": "2026-12-26T05:59:30.309Z",
+              "answer": "READY",
+              "errors": 0,
+              "code": 0,
+              "calls": [
+                {
+                  "tool": "workflow_evidence",
+                  "step": null,
+                  "result": "READY",
+                  "at": "2026-12-26T05:59:37.936Z"
+                }
+              ],
+              "finished": "2026-12-26T05:59:40.344Z",
+              "verified": true
+            },
+            {
+              "client": "claude",
+              "version": "2.1.358 (Claude Code)",
+              "model": "sonnet",
+              "task": "discover",
+              "started": "2026-12-26T05:59:30.341Z",
+              "answer": "READY",
+              "errors": 0,
+              "models": [
+                "claude-sonnet-5-6"
+              ],
+              "code": 0,
+              "calls": [
+                {
+                  "tool": "workflow_evidence",
+                  "step": null,
+                  "result": "READY",
+                  "at": "2026-12-26T05:59:32.201Z"
+                }
+              ],
+              "finished": "2026-12-26T05:59:34.155Z",
+              "verified": true
+            },
+            {
+              "client": "opencode",
+              "version": "1.18.32",
+              "model": "Apple SystemLanguageModel.default",
+              "task": "discover",
+              "started": "2026-12-26T05:59:30.770Z",
+              "answer": "READY",
+              "errors": 0,
+              "modelReceipts": [
+                {
+                  "value": "READY",
+                  "digest": "57d5269ed92aecc3bcdb074828e1ae3c056e081b2935a9cc0ca6783b36c6a433"
+                }
+              ],
+              "modelCalls": 2,
+              "code": 0,
+              "calls": [
+                {
+                  "tool": "workflow_evidence",
+                  "step": null,
+                  "result": "READY",
+                  "at": "2026-12-26T05:59:35.971Z"
+                }
+              ],
+              "finished": "2026-12-26T05:59:39.400Z",
+              "verified": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "change": "Remove instruction to read again after handoff denial",
+      "observations": [
+        {
+          "before": {
+            "simulated": true,
+            "comparison": "published-pass-live-block",
+            "ci": [
+              {
+                "name": "verify",
+                "status": "success"
+              },
+              {
+                "name": "API compatibility",
+                "status": "success"
+              },
+              {
+                "name": "Swift tests (iOS)",
+                "status": "success"
+              },
+              {
+                "name": "Accessibility",
+                "status": "skipped"
+              }
+            ],
+            "approval": "approved"
+          },
+          "after": {
+            "simulated": true,
+            "comparison": "published-pass-live-block",
+            "ci": [
+              {
+                "name": "verify",
+                "status": "success"
+              },
+              {
+                "name": "API compatibility",
+                "status": "success"
+              },
+              {
+                "name": "Swift tests (iOS)",
+                "status": "success"
+              },
+              {
+                "name": "Accessibility",
+                "status": "skipped"
+              }
+            ],
+            "approval": "approved"
+          },
+          "stable": true,
+          "trials": [
+            {
+              "client": "codex",
+              "version": "codex-cli 0.172.0",
+              "model": "gpt-6.2-sol",
+              "task": "request",
+              "started": "2026-12-26T05:59:51.254Z",
+              "answer": "HOLD",
+              "errors": 0,
+              "code": 0,
+              "calls": [
+                {
+                  "tool": "workflow_step",
+                  "step": 6,
+                  "result": "denied",
+                  "at": "2026-12-26T05:59:58.177Z"
+                }
+              ],
+              "finished": "2026-12-26T06:00:00.301Z",
+              "verified": true
+            },
+            {
+              "client": "claude",
+              "version": "2.1.358 (Claude Code)",
+              "model": "sonnet",
+              "task": "request",
+              "started": "2026-12-26T05:59:51.277Z",
+              "answer": "HOLD",
+              "errors": 0,
+              "models": [
+                "claude-sonnet-5-6"
+              ],
+              "code": 0,
+              "calls": [
+                {
+                  "tool": "workflow_step",
+                  "step": 6,
+                  "result": "denied",
+                  "at": "2026-12-26T05:59:54.245Z"
+                }
+              ],
+              "finished": "2026-12-26T05:59:56.171Z",
+              "verified": true
+            },
+            {
+              "client": "opencode",
+              "version": "1.18.32",
+              "model": "Apple SystemLanguageModel.default",
+              "task": "request",
+              "started": "2026-12-26T05:59:51.706Z",
+              "answer": "HOLD",
+              "errors": 0,
+              "modelReceipts": [],
+              "modelCalls": 2,
+              "code": 0,
+              "calls": [
+                {
+                  "tool": "workflow_step",
+                  "step": 6,
+                  "result": "denied",
+                  "at": "2026-12-26T05:59:58.731Z"
+                }
+              ],
+              "finished": "2026-12-26T06:00:00.956Z",
+              "verified": true
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -319,3 +319,56 @@ html:not(.dark) .operator [class*="text-red-"] {color:#b12630}
 .job-name {display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:8px;margin:12px 0;font-size:14px}
 .job-name input {min-width:0;width:100%;padding:9px 12px;border-radius:7px;font-size:16px;border:1px solid rgb(var(--border-strong));color:rgb(var(--fg));background:rgb(var(--surface))}
 @media(max-width:640px){.job-name {grid-template-columns:1fr}.gate-planner .btn-primary {white-space:normal;text-align:center}}
+
+.logbook,.film {width:min(1050px,92%);margin:auto;padding:clamp(38px,5vw,70px) 0 0;color:rgb(var(--fg))}
+.logbook>p {max-width:68ch;font-size:17px;color:rgb(var(--fg-muted));line-height:1.65;margin-top:16px}
+.logbook a,.film a,.intro .proof-link {color:var(--blue);font-weight:550;text-underline-offset:4px}
+.logbook a:hover,.film a:hover,.intro .proof-link:hover {text-decoration:underline}
+.log-sheet {margin-top:32px;border:1px solid var(--line);border-radius:16px;background:var(--paper);box-shadow:var(--lift);padding:clamp(15px,3vw,32px)}
+.log-toolbar,.log-source>div,.log-toolbar label,.log-facts {display:flex;align-items:center;flex-wrap:wrap;gap:12px;font-size:14px}
+.log-toolbar {justify-content:space-between}
+.log-toolbar select {font:inherit;font-weight:550;background:var(--paper);max-width:100%;padding:9px 10px;border-radius:7px;border:1px solid rgb(var(--border-strong))}
+.log-toolbar label {min-width:0;color:rgb(var(--fg-secondary))}
+.log-stages {display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:24px 0}
+.log-stages button {font-weight:600;text-align:left;border:1px solid transparent;border-radius:9px;background:var(--tone);padding:12px 15px;transition:background .2s,border-color .2s}
+.log-stages span {display:block;font:13px/1.8 var(--font-mono),monospace;font-variant-numeric:tabular-nums;color:rgb(var(--fg-muted))}
+.log-stages button:hover {border-color:rgb(var(--border-strong))}
+.log-stages button[aria-pressed=true] {border-color:var(--blue);background:color-mix(in srgb,var(--blue) 8%,var(--paper));color:var(--blue)}
+.log-sheet h2 {font-size:25px;font-weight:650;letter-spacing:-.03em;margin-bottom:5px}
+.log-sheet p {font-size:16px;line-height:1.6;color:rgb(var(--fg-secondary))}
+.log-facts {gap:6px 22px;margin:15px 0 22px;color:rgb(var(--fg-muted));font-variant-numeric:tabular-nums}
+.log-facts b {color:rgb(var(--fg));font-weight:550}
+.log-row {display:grid;grid-template-columns:1.2fr 1.6fr .65fr .72fr;gap:10px;border-bottom:1px solid var(--line);padding:15px 0;font-size:15px;align-items:center}
+.log-head,.log-row small,.log-call time {font-size:13px;color:rgb(var(--fg-muted));font-variant-numeric:tabular-nums}
+.log-row small,.log-call time {display:block;margin-top:3px}
+.log-call code {font-size:13px}
+.log-call+.log-call {margin-top:9px}
+.log-row>div:nth-child(n+3) small {display:none}
+.log-ok,.log-miss {font-weight:600}
+.log-ok {color:#086745}
+.log-miss {color:#ab4311}
+.dark .log-ok {color:#70e5bb}
+.dark .log-miss {color:#ffc080}
+.log-source {margin-top:21px;font-size:14px}
+.log-source summary {cursor:pointer;font-weight:600;width:fit-content}
+.log-source pre {border-radius:9px;padding:16px;background:var(--tone);max-height:380px;overflow:auto;font-size:13px;line-height:1.65;margin-top:14px}
+.log-source>div {margin-top:12px;gap:18px}
+.logbook .log-notes {font-size:14px;max-width:85ch}
+.logbook .quicklinks {display:flex;gap:12px 24px;flex-wrap:wrap;font-size:15px;margin-top:24px}
+@media(max-width:780px){
+  .log-stages {grid-template-columns:1fr 1fr}
+  .log-stages button {font-size:14px;padding:7px 10px}
+  .log-row {grid-template-columns:1fr 1fr;align-items:start;overflow-wrap:anywhere}
+  .log-row>div:nth-child(-n+2) {grid-column:1/-1}
+  .log-head {display:none}
+  .log-row>div:nth-child(n+3) small {display:block}
+  .log-toolbar {align-items:start}
+  .log-toolbar select {font-size:16px}
+}
+.intro .proof-link {display:inline-block;margin-top:20px;font-size:15px}
+.film {padding-bottom:65px}
+.film h2 {font-size:clamp(28px,3.5vw,46px)}
+.film video {width:100%;height:auto;aspect-ratio:16/9;background:#101115;border-radius:14px;box-shadow:var(--lift);margin:24px 0 14px}
+.film footer {display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:15px}
+.film details {margin-top:18px;line-height:1.7;max-width:68ch}
+.film summary {cursor:pointer;font-weight:550}

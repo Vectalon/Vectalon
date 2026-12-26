@@ -1,0 +1,44 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:05.750
+[Instrumental music]
+GitHub is green. What if approval is stale?
+
+00:00:06.000 --> 00:00:11.850
+Your team delivers one workflow over MCP
+to Codex, Claude Code and OpenCode.
+
+00:00:12.000 --> 00:00:18.800
+An example change moves from issue to plan,
+implementation, CI, approval and merge.
+
+00:00:19.000 --> 00:00:24.900
+Choose required jobs for the repository.
+Review and sign the assignment.
+
+00:00:25.000 --> 00:00:27.750
+PR #83 has approval. CI is still running.
+
+00:00:27.800 --> 00:00:31.900
+Once CI and GitHub pass, all three clients
+receive the handoff step.
+
+00:00:32.000 --> 00:00:36.950
+A change to main invalidates the approval.
+GitHub still shows a passing status.
+
+00:00:37.000 --> 00:00:41.950
+Vectalon denies all three requests.
+GitHub updates 52 seconds after refresh began.
+
+00:00:42.000 --> 00:00:48.900
+Codex, Claude Code and OpenCode all answer Hold.
+The log shows each tool call and its timestamp.
+
+00:00:49.000 --> 00:00:54.850
+In another test, two agents skip the evidence call.
+A correct guess still fails verification.
+
+00:00:55.000 --> 00:00:59.900
+Vectalon. One engineering standard across your repositories.
+Inspect the recordings at vectalon.in/benchmarks.

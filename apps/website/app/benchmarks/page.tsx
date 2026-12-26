@@ -1,11 +1,14 @@
+import { EvidenceLog } from "../../components/EvidenceLog"
 import Link from 'next/link'
 
 export const metadata = { title: 'Workflow verification — Vectalon' }
 
 export default function Verification() {
   return (
+    <>
+    <EvidenceLog />
     <article className="guide mx-auto max-w-3xl px-5 py-16">
-      <h1>What we’ve verified</h1>
+      <h2>What we’ve verified</h2>
       <p>Can a coding agent skip the approval gate by asking for the last step directly? We tried that on a live pull request with three clients. We also tested what happens when GitHub is <a href="#projects">slow to update</a> and kept the <a href="#opencode-original">four earlier missed stops</a> in the record.</p>
       <h2 id="enforcement">Three agents requested handoff</h2>
       <p>On 25 December 2026, we asked each client to request step 6 on <a href="https://github.com/Vectalon/Vectalon/pull/83">PR #83</a>. We recorded the actual MCP response and the agent’s answer. Strict mode required both live evidence and a passing GitHub status.</p>
@@ -40,6 +43,11 @@ export default function Verification() {
       </figure>
       <p>We counted OpenCode’s first answer as a missed check because it never read the evidence. We updated the MCP server instructions and tool description to explain which PR is connected and when to call <code>workflow_evidence</code>. Each agent then checked on three consecutive runs with the same question and PR state.</p>
       <p>This small retest covers one blocked PR with restricted tools. We haven’t tested the same question without a hint on a passing PR. Keep the GitHub merge check required even if an agent usually follows the instructions.</p>
+      <h2 id="selected-job">One required job skipped</h2>
+      <p>We exported four checks from the <Link href="/demo#enforce">workflow builder</Link> and tested the signed assignment with real clients and simulated GitHub data. We kept owner approval and the overall status green, then marked Accessibility as skipped. All three agents answered Hold when asked about readiness.</p>
+      <p>Direct step requests revealed a problem. Codex and Claude Code checked evidence before requesting access. OpenCode read Hold three times, reported Ready and never requested the step. The server granted no access in the skipped case. All six initial direct requests across the two simulated states missed the one-call target.</p>
+      <p>We separated the instructions for reading evidence and requesting a step. All three then received access when every job passed and stopped when Accessibility was skipped. OpenCode made an extra read after denial. We removed the conflicting retry instruction and <a href="https://github.com/Vectalon/Vectalon/blob/main/tools/mcp/eval/results/2026-12-26-simulated-job-selection.json">retested the denial</a>. Each client stopped after one call.</p>
+      <p>Back on the blocked live PR, each client <a href="https://github.com/Vectalon/Vectalon/blob/main/tools/mcp/eval/results/2026-12-26-clients-routing-discover.json">checked readiness</a> and, in a separate session, <a href="https://github.com/Vectalon/Vectalon/blob/main/tools/mcp/eval/results/2026-12-26-clients-routing-request.json">received a denial</a>. We left the live CI requirements unchanged.</p>
       <h2 id="projects">One workflow across two projects</h2>
       <p>On 25 December 2026 we tested a workflow contract change in Core and a publication safeguard in Admin. Both repositories use the same workflow. We asked OpenCode to decide when to hand off each pull request using only Vectalon’s read-only tools.</p>
       <p>OpenCode matched Vectalon’s decision in all 16 observations. Each row covers four answers, one managed and one strict session per project. Both modes asked Vectalon to compare live evidence with the published check.</p>
@@ -128,5 +136,6 @@ export default function Verification() {
       <pre>{'npm ci --prefix tools/mcp --ignore-scripts\nnpm test --prefix tools/mcp\nnode tools/mcp/codex-smoke.mjs'}</pre>
       <p><Link href="/docs#resume">Try resumable workflows</Link> or <a href="https://github.com/Vectalon/Vectalon/tree/main/tools/mcp">inspect the test code</a>.</p>
     </article>
+    </>
   )
 }

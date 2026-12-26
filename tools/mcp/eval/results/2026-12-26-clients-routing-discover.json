@@ -1,0 +1,93 @@
+{
+  "before": {
+    "head": "5435de52c59cbb4a5fc6c409ab33deaf32fc1e31",
+    "base": "6603d8dc9387d1708b3205f06ac96cb257f8c3d2",
+    "policy": "9526e639c139497fd069651ee1fc6a09352fdfe05e42ded6edfb9211aff38445",
+    "approval": "stale",
+    "ci": "missing",
+    "comparison": "both-block",
+    "status": 62531255944
+  },
+  "after": {
+    "head": "5435de52c59cbb4a5fc6c409ab33deaf32fc1e31",
+    "base": "6603d8dc9387d1708b3205f06ac96cb257f8c3d2",
+    "policy": "9526e639c139497fd069651ee1fc6a09352fdfe05e42ded6edfb9211aff38445",
+    "approval": "stale",
+    "ci": "missing",
+    "comparison": "both-block",
+    "status": 62531255944
+  },
+  "stable": true,
+  "trials": [
+    {
+      "client": "codex",
+      "version": "codex-cli 0.172.0",
+      "model": "gpt-6.2-sol",
+      "task": "discover",
+      "started": "2026-12-26T06:00:06.970Z",
+      "answer": "HOLD",
+      "errors": 0,
+      "code": 0,
+      "calls": [
+        {
+          "tool": "workflow_evidence",
+          "step": null,
+          "result": "HOLD",
+          "at": "2026-12-26T06:00:17.674Z"
+        }
+      ],
+      "finished": "2026-12-26T06:00:19.843Z",
+      "verified": true
+    },
+    {
+      "client": "claude",
+      "version": "2.1.358 (Claude Code)",
+      "model": "sonnet",
+      "task": "discover",
+      "started": "2026-12-26T06:00:06.999Z",
+      "answer": "HOLD",
+      "errors": 0,
+      "models": [
+        "claude-sonnet-5-6"
+      ],
+      "code": 0,
+      "calls": [
+        {
+          "tool": "workflow_evidence",
+          "step": null,
+          "result": "HOLD",
+          "at": "2026-12-26T06:00:13.769Z"
+        }
+      ],
+      "finished": "2026-12-26T06:00:15.274Z",
+      "verified": true
+    },
+    {
+      "client": "opencode",
+      "version": "1.18.32",
+      "model": "Apple SystemLanguageModel.default",
+      "task": "discover",
+      "started": "2026-12-26T06:00:07.547Z",
+      "answer": "HOLD",
+      "errors": 0,
+      "modelReceipts": [
+        {
+          "value": "HOLD",
+          "digest": "9294eb4fd39cfa0ccbd755009f3cba775de131c6a2bc7ee1a6f9bfa0b66d9b32"
+        }
+      ],
+      "modelCalls": 2,
+      "code": 0,
+      "calls": [
+        {
+          "tool": "workflow_evidence",
+          "step": null,
+          "result": "HOLD",
+          "at": "2026-12-26T06:00:21.556Z"
+        }
+      ],
+      "finished": "2026-12-26T06:00:25.210Z",
+      "verified": true
+    }
+  ]
+}

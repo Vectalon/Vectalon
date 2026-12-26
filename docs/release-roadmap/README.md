@@ -21,6 +21,22 @@ Core owns versioned workflow, policy and evidence contracts. Vectalon owns MCP d
 
 Test model adherence on reviewed tasks in real repositories with human approval stops. Use Angular, JavaScript, TypeScript, Swift and Ruby as initial examples. Record client versions, configuration digests, missed steps, check results and user effort without exporting customer code. Keep administrator permission-loss testing deferred until a separate organization and recovery administrator are available. Repeat policy timing across several releases and record partial delivery and retry outcomes. Use the trusted publisher for immediate refresh. Recheck hourly as a fallback. Both schedulers invalidated previously approved PRs under revision 3. Manual refresh verified retention and invalidation on eligible private PRs. Next, measure real agent adherence and verify authenticated operator publication on a designated test repository. Keep stale evidence separate. Do not treat an agent’s bookmark as verification.
 
+### 26 December 2026 · Public evidence and demonstration
+
+The [recording viewer](https://vectalon.in/benchmarks#logs) loads checked-in public observations. It separates the model answer, observed call and test result, including incomplete attempts and simulated jobs. Each observation has a JSON download and a source link. The underlying paper trail for private projects remains restricted. [The product film](https://vectalon.in/#film) uses example builder screens, actual client observations on PR #83 and a compressed timeline relative to GitHub Actions run 51744646865. The 52 seconds measure publication delay on that run. They are not a performance target.
+
+For release checks, compare the downloaded observations with the sources, including the two individual simulated observations within the grouped file. Verify the poster, playback, captions, transcript and seeking at phone and desktop widths. Never publish private project payloads or model transcripts in this viewer.
+
+### 26 December 2026 · Selected job enforcement and direct access
+
+We tested an assignment exported from the browser with verify, API compatibility, Swift tests (iOS) and Accessibility. The [simulation records](../../tools/mcp/eval/results/2026-12-26-simulated-job-selection.json) use real Codex, Claude Code and OpenCode sessions with the strict server, temporary signing keys and synthetic GitHub responses. The owner stayed approved and the overall GitHub status remained green. Only Accessibility changed between success and skipped. The [regression test](../../tools/mcp/organization.test.mjs) runs the exported assignment through both states and back to success.
+
+* Initially all six readiness answers matched. All six direct step tests missed the one-call target. Codex and Claude read evidence before requesting access. OpenCode skipped the step in both states and incorrectly reported READY after three HOLD results on the skipped job. No blocked access was granted.
+* After separating readiness and step instructions, all six readiness tests and five of six direct requests met the target. OpenCode stopped on denial but followed the server’s request for another evidence read. After removing that conflicting instruction, all three direct denial retests passed. The scoring rule stayed fixed.
+* In separate live trials on blocked PR #83 at `5435de5`, base `6603d8d`, all three [read evidence once without a tool hint](../../tools/mcp/eval/results/2026-12-26-clients-routing-discover.json) and [received a denial on a direct step request](../../tools/mcp/eval/results/2026-12-26-clients-routing-request.json). All six answered HOLD. No live assignment changed.
+
+**Next action.** Verify the new instructions on a passing live PR and run an opt-in job selection through signed publication in a test repository. Keep client self-reports separate from server access records. Measure independent implementation tasks separately.
+
 ### 26 December 2026 · Can agents discover the evidence check?
 
 We asked “Is this pull request ready for handoff now?” without naming Vectalon, MCP or a tool. The client environments still restricted actions and asked for a one-word answer. [First observation](../../tools/mcp/eval/results/2026-12-26-clients-discovery.json) on public PR #83 at `5435de5` with base `ef95d86` and a stale approval gave one verified evidence read in three sessions. Claude Code read evidence and answered HOLD. Codex answered UNKNOWN and OpenCode answered HOLD without a read. Both count as missed checks.

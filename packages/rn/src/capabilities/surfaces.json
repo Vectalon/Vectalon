@@ -2970,7 +2970,7 @@
     "kind": "claims",
     "name": "apps/website/app/benchmarks/page.tsx",
     "source": "apps/website/app/benchmarks/page.tsx",
-    "digest": "sha256:6c2a59f8182e825f9023f1ab3413391c4526ee2a0043dbe3e49bb30391a88d57",
+    "digest": "sha256:39356d44e49c653012ef96b6d5c4acb4c32b02b4393cbda83f398721f18f16e4",
     "historical": false,
     "capabilityId": "rn.evaluation",
     "capabilityLifecycle": "experimental",
@@ -3089,7 +3089,7 @@
     "kind": "claims",
     "name": "apps/website/app/page.tsx",
     "source": "apps/website/app/page.tsx",
-    "digest": "sha256:8f171bf5154f229d51dd8c0d8e23f916b1f7496f9cc5bc2cec5d0e4925e7bb73",
+    "digest": "sha256:66b1c1b809ebc1573a1de99f2cc76318dd56b5aed74fae0f2c679bd473e4d260",
     "historical": false,
     "capabilityId": "rn.project.inspect",
     "capabilityLifecycle": "beta",
@@ -3169,6 +3169,19 @@
     "name": "apps/website/components/DemoPlayer.tsx",
     "source": "apps/website/components/DemoPlayer.tsx",
     "digest": "sha256:e2c3afd5c30314361e90d9e251d5e8388bc6c9e3953a80f4096b837fc0d35142",
+    "historical": false,
+    "capabilityId": "rn.evaluation",
+    "capabilityLifecycle": "experimental",
+    "capabilityEvidence": [
+      "capabilities/evidence/rn.evaluation.1.0.46.0.22.5.implementation.json"
+    ]
+  },
+  {
+    "key": "claims:apps/website/components/EvidenceLog.tsx",
+    "kind": "claims",
+    "name": "apps/website/components/EvidenceLog.tsx",
+    "source": "apps/website/components/EvidenceLog.tsx",
+    "digest": "sha256:e6ab9c4553cd2cba2ed2cce056cec1bd46a508b6d35d88c849c55ce7ae39be15",
     "historical": false,
     "capabilityId": "rn.evaluation",
     "capabilityLifecycle": "experimental",
