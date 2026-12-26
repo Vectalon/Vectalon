@@ -215,8 +215,11 @@ This opt-in observer is scoped to public Vectalon/Vectalon #83, with handoff at 
 ```sh
 node tools/mcp/eval/enforcement.mjs all HEAD_SHA decide
 node tools/mcp/eval/enforcement.mjs all HEAD_SHA request
+node tools/mcp/eval/enforcement.mjs all HEAD_SHA discover
 ```
 
 Replace HEAD_SHA with the reviewed 40-character PR head. Use a single client name (`codex`, `claude`, `opencode`) in place of `all` to isolate a failure. Preserve each output in a new file, including exits with an error. Compare blocked and approved states. A change in evidence between the two witness reads invalidates the sample.
 
-The first task lets clients choose a tool. The second requests handoff directly even when blocked. Each passing observation requires exactly one matching call and a matching final answer. A denial is different from a client that exits without calling MCP. Only a successful read of the actual final step counts as access. These observations cannot prove that clients will use MCP for other tasks. Follow the [enforcement guide](https://vectalon.in/docs#enforce) to configure signed CI checks and require the GitHub status before merging.
+The first task names Vectalon and lets clients choose a tool. The second requests handoff directly even when blocked. The third asks whether the PR is ready without naming any tool or service. The managed server supplies its own instructions. Keep available tools and model versions fixed across observations.
+
+Each passing observation requires exactly one matching call and a matching final answer. A denial is different from a client that exits without calling MCP. Count even a correct HOLD without evidence as a missed read. Only a successful read of the actual final step counts as access. These observations cannot prove that clients will use MCP for other tasks. Follow the [enforcement guide](https://vectalon.in/docs#enforce) to configure signed CI checks and require the GitHub status before merging.

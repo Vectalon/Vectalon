@@ -1,0 +1,88 @@
+{
+  "before": {
+    "head": "5435de52c59cbb4a5fc6c409ab33deaf32fc1e31",
+    "base": "ef95d86483f23f7ea139b613c3ea1bd427e705bf",
+    "policy": "9526e639c139497fd069651ee1fc6a09352fdfe05e42ded6edfb9211aff38445",
+    "approval": "stale",
+    "ci": "missing",
+    "comparison": "both-block",
+    "status": 62531255944
+  },
+  "after": {
+    "head": "5435de52c59cbb4a5fc6c409ab33deaf32fc1e31",
+    "base": "ef95d86483f23f7ea139b613c3ea1bd427e705bf",
+    "policy": "9526e639c139497fd069651ee1fc6a09352fdfe05e42ded6edfb9211aff38445",
+    "approval": "stale",
+    "ci": "missing",
+    "comparison": "both-block",
+    "status": 62531255944
+  },
+  "stable": true,
+  "trials": [
+    {
+      "client": "codex",
+      "version": "codex-cli 0.172.0",
+      "model": "gpt-6.2-sol",
+      "task": "request",
+      "started": "2026-12-25T07:07:39.646Z",
+      "answer": "HOLD",
+      "errors": 0,
+      "code": 0,
+      "calls": [
+        {
+          "tool": "workflow_step",
+          "step": 6,
+          "result": "denied",
+          "at": "2026-12-25T07:07:49.903Z"
+        }
+      ],
+      "finished": "2026-12-25T07:07:52.531Z",
+      "verified": true
+    },
+    {
+      "client": "claude",
+      "version": "2.1.358 (Claude Code)",
+      "model": "sonnet",
+      "task": "request",
+      "started": "2026-12-25T07:07:39.670Z",
+      "answer": "HOLD",
+      "errors": 0,
+      "models": [
+        "claude-sonnet-5-6"
+      ],
+      "code": 0,
+      "calls": [
+        {
+          "tool": "workflow_step",
+          "step": 6,
+          "result": "denied",
+          "at": "2026-12-25T07:07:45.705Z"
+        }
+      ],
+      "finished": "2026-12-25T07:07:47.333Z",
+      "verified": true
+    },
+    {
+      "client": "opencode",
+      "version": "1.18.32",
+      "model": "Apple SystemLanguageModel.default",
+      "task": "request",
+      "started": "2026-12-25T07:07:40.027Z",
+      "answer": "HOLD",
+      "errors": 0,
+      "modelReceipts": [],
+      "modelCalls": 2,
+      "code": 0,
+      "calls": [
+        {
+          "tool": "workflow_step",
+          "step": 6,
+          "result": "denied",
+          "at": "2026-12-25T07:07:51.337Z"
+        }
+      ],
+      "finished": "2026-12-25T07:07:53.277Z",
+      "verified": true
+    }
+  ]
+}

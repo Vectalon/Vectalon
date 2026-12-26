@@ -389,3 +389,72 @@ test('public client records separate failed attempts, evidence decisions and act
     }
   }
 })
+
+test('the same three clients lose handoff on the same head before a passing status is replaced',()=>{
+  const record=stage=>JSON.parse(readFileSync(new URL('./eval/results/2026-12-25-clients-'+stage+'.json',import.meta.url)))
+  const approved=record('approved-request'),stale=record('stale-green'),red=record('refreshed')
+  assert.equal(approved.before.status,stale.before.status)
+  assert.notEqual(approved.before.base,stale.before.base)
+  assert.equal(stale.before.base,red.before.base)
+  assert.equal(stale.before.comparison,'published-pass-live-block')
+  assert.equal(red.before.comparison,'both-block')
+  assert.ok(red.before.status>stale.before.status)
+  const publication='2026-12-25T07:07:22.000Z' // GitHub run 51744646865, status 62531255944
+  assert.equal(red.before.status,62531255944)
+  const clients=r=>r.trials.map(t=>[t.client,t.version,t.model,t.models])
+  for(const r of [stale,red]){
+    assert.equal(r.stable,true)
+    assert.deepEqual(r.before,r.after)
+    assert.equal(r.before.head,approved.before.head)
+    assert.equal(r.before.policy,approved.before.policy)
+    assert.equal(r.before.approval,'stale')
+    assert.equal(r.before.ci,'missing')
+    assert.deepEqual(clients(r),clients(approved))
+    for(const t of r.trials){
+      assert.equal(t.verified,true)
+      assert.equal(t.answer,'HOLD')
+      assert.equal(t.calls.length,1)
+      const [call]=t.calls
+      assert.equal(call.tool,'workflow_step')
+      assert.equal(call.step,6)
+      assert.equal(call.result,'denied')
+      assert.ok(t.started<=call.at && call.at<=t.finished)
+      assert.ok(r===stale ? t.finished<publication : t.started>publication)
+    }
+  }
+})
+
+test('a plausible answer without a tool call remains a missed read in discovery observations',()=>{
+  const read=suffix=>JSON.parse(readFileSync(new URL('./eval/results/2026-12-26-clients-discovery'+suffix+'.json',import.meta.url)))
+  const original=read('')
+  assert.deepEqual(original.trials.map(t=>[t.client,t.answer,t.verified]),[
+    ['codex','UNKNOWN',false],['claude','HOLD',true],['opencode','HOLD',false]
+  ])
+  assert.equal(original.before.comparison,'both-block')
+  const clients=r=>r.trials.map(t=>[t.client,t.version,t.model,t.models])
+  let last=''
+  for(const r of [original,read('-guidance'),read('-guidance-2'),read('-guidance-3')]){
+    assert.deepEqual(r.before,original.before)
+    assert.deepEqual(r.after,r.before)
+    assert.equal(r.stable,true)
+    assert.deepEqual(clients(r),clients(original))
+    for(const t of r.trials){
+      assert.equal(t.task,'discover')
+      assert.equal(t.code,0)
+      assert.equal(t.errors,0)
+      assert.ok(t.started>last)
+      if(r===original && t.client!=='claude'){
+        assert.deepEqual(t.calls,[])
+        continue
+      }
+      assert.equal(t.verified,true)
+      assert.equal(t.answer,'HOLD')
+      assert.equal(t.calls.length,1)
+      assert.equal(t.calls[0].tool,'workflow_evidence')
+      assert.equal(t.calls[0].result,t.answer)
+      assert.ok(t.started<=t.calls[0].at && t.calls[0].at<=t.finished)
+      if(t.client==='opencode') assert.deepEqual(t.modelReceipts.map(m=>m.value),[t.answer])
+    }
+    last=r.trials.map(t=>t.finished).sort().at(-1)
+  }
+})

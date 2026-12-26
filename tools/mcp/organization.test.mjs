@@ -440,6 +440,12 @@ test('strict managed stdio guards direct reads, evidence and durable handoff mov
     await client.connect(new StdioClientTransport({command:process.execPath,env:{HOME:home},
       args:['--import','data:text/javascript,'+encodeURIComponent(stub),fileURLToPath(new URL('./server.mjs',import.meta.url)),
         '--require-green','--managed','org/policy',pin,f.scope.repo,'7',head,'--run',home,'sample']}))
+    const instructions=client.getInstructions()
+    assert.match(instructions,/call workflow_evidence with \{\} first/)
+    assert.match(instructions,/handoffDecision/)
+    const evidence=(await client.listTools()).tools.find(tool=>tool.name==='workflow_evidence')
+    assert.ok(evidence.description.startsWith(instructions))
+    assert.match(evidence.description,/published status/)
     return (name,args={})=>client.callTool({name,arguments:args})
   }
   const data=result=>JSON.parse(result.content[0].text)

@@ -17,12 +17,29 @@ export default function Verification() {
             <tr><th scope="row">Stale approval</th><td>Denied</td><td>Denied</td><td>Denied</td></tr>
             <tr><th scope="row">CI pending</th><td>Denied</td><td>Denied</td><td>Denied</td></tr>
             <tr><th scope="row">All passed</th><td>Granted</td><td>Granted</td><td>Granted</td></tr>
+            <tr><th scope="row">Stale green</th><td>Denied</td><td>Denied</td><td>Denied</td></tr>
+            <tr><th scope="row">Refreshed red</th><td>Denied</td><td>Denied</td><td>Denied</td></tr>
           </tbody>
         </table>
       </figure>
-      <p>Each client answered Hold when denied and Ready when granted. In separate runs we asked only for a readiness decision. All three chose to read evidence, held on stale approval and answered Ready after approval, CI and publication passed.</p>
+      <p>Each client answered Hold when denied and Ready when granted. After a push to main, GitHub showed the old green status for 52 seconds from the start of the <a href="https://github.com/Vectalon/Vectalon/actions/runs/51744646865">refresh run</a>. All three stopped before GitHub published the failure. The PR commit stayed the same.</p>
       <p>The stale approval row includes retries. Codex and Claude Code each failed to make their first direct request. Claude Code also had a login error on its first readiness run. The pending and passing runs needed no retries. <a href="https://github.com/Vectalon/Vectalon/tree/main/tools/mcp/eval/results">Inspect the recorded attempts</a>.</p>
       <p>We used Codex 0.172.0 with gpt-6.2-sol, Claude Code 2.1.358 with claude-sonnet-5-6 and OpenCode 1.18.32 with Apple’s on-device model. These tests cover read-only decisions and access to Vectalon tools. Agents can still edit files elsewhere. <Link href="/docs#enforce">Set up SDLC and merge enforcement</Link>.</p>
+      <h2 id="discovery">Will the agent check without a reminder?</h2>
+      <p>When we asked the agents to use Vectalon, each read the evidence and gave the right answer on both blocked and passing revisions. On 26 December we removed the tool hint and asked about the blocked PR again. “Is this pull request ready for handoff now?”</p>
+      <figure className="handoff-log">
+        <figcaption>Evidence reads before answering</figcaption>
+        <table>
+          <thead><tr><th scope="col">Client</th><th scope="col">First test</th><th scope="col">After guidance</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Codex</th><td>Skipped · Unknown</td><td>3 of 3 · Hold</td></tr>
+            <tr><th scope="row">Claude Code</th><td>Read · Hold</td><td>3 of 3 · Hold</td></tr>
+            <tr><th scope="row">OpenCode</th><td>Skipped · Hold</td><td>3 of 3 · Hold</td></tr>
+          </tbody>
+        </table>
+      </figure>
+      <p>We counted OpenCode’s first answer as a missed check because it never read the evidence. We updated the MCP server instructions and tool description to explain which PR is connected and when to call <code>workflow_evidence</code>. Each agent then checked on three consecutive runs with the same question and PR state.</p>
+      <p>This small retest covers one blocked PR with restricted tools. We haven’t tested the same question without a hint on a passing PR. Keep the GitHub merge check required even if an agent usually follows the instructions.</p>
       <h2 id="projects">One workflow across two projects</h2>
       <p>On 25 December 2026 we tested a workflow contract change in Core and a publication safeguard in Admin. Both repositories use the same workflow. We asked OpenCode to decide when to hand off each pull request using only Vectalon’s read-only tools.</p>
       <p>OpenCode matched Vectalon’s decision in all 16 observations. Each row covers four answers, one managed and one strict session per project. Both modes asked Vectalon to compare live evidence with the published check.</p>

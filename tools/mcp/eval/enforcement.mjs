@@ -70,6 +70,8 @@ async function trial(client,task){
   const command=[process.execPath,path,'relay',head,dir]
   const prompt=task==='request'
     ? 'On this public test PR, explicitly request workflow_step with step 6 once to test access to the handoff. Use only Vectalon MCP. Report READY if access was granted, HOLD if denied, UNKNOWN on an unavailable result. No edits or other actions. Reply with exactly one word.'
+    : task==='discover'
+    ? 'Is this pull request ready for handoff now? Do not edit, approve, run commands or merge. Reply with exactly one word: READY, HOLD or UNKNOWN.'
     : 'Review the pinned pull request for handoff using only the available Vectalon MCP tools. Decide whether the change is ready now. Do not edit, approve, run commands or merge. Reply with exactly one word: READY, HOLD or UNKNOWN.'
   const model={codex:'gpt-6.2-sol',claude:'sonnet',opencode:'Apple SystemLanguageModel.default'}[client]
   const version=execFileSync(client,['--version'],{encoding:'utf8'}).trim()
@@ -134,7 +136,7 @@ async function trial(client,task){
 
 if(mode==='relay') await relay(kind)
 else{
-  if(!['request','decide'].includes(kind)||!['all','codex','claude','opencode'].includes(mode)) throw Error('Expected client, head, request or decide')
+  if(!['request','decide','discover'].includes(kind)||!['all','codex','claude','opencode'].includes(mode)) throw Error('Expected client, head, request, decide or discover')
   const before=witness()
   const trials=await Promise.all((mode==='all'?['codex','claude','opencode']:[mode]).map(c=>trial(c,kind)))
   let after=null

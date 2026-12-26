@@ -22,6 +22,10 @@ export default function Connect() {
         <li><strong>Require the merge check.</strong> In the GitHub rules for the target branch, require pull requests, an up-to-date branch and <code>Vectalon / workflow</code> from GitHub Actions. Limit bypass access. Check that a failing test PR cannot merge and keep refresh jobs monitored.</li>
       </ol>
       <p>Only require checks after testing the recovery path. A local workflow export provides guidance. It cannot change repository rules or prove that a task ran.</p>
+      <h3>Check whether your agent follows the workflow</h3>
+      <p>Ask “Is this pull request ready for handoff now?” Look in the client’s tool history for a fresh <code>workflow_evidence</code> call. Verify the repository, PR number, head and <code>handoffDecision</code>. Count any answer without that call as unverified, even if the agent says Hold. <Link href="/benchmarks#discovery">See what the three clients did</Link>.</p>
+      <p>If your client skips the call, add this to its project instructions and repeat the test in a fresh session.</p>
+      <pre>{'Before reporting PR readiness, call workflow_evidence with {}.\nCheck the pinned PR and commit. Follow handoffDecision.\nIf evidence is missing or mismatched, stop and report UNKNOWN.\nNever approve or merge on behalf of the reviewer.'}</pre>
       <h2 id="local">1. Install the server separately</h2>
       <p>From a trusted checkout of <a href="https://github.com/Vectalon/Vectalon">Vectalon</a>, install the server dependencies and run the protocol tests.</p>
       <pre>{'npm ci --prefix tools/mcp --ignore-scripts\nnpm test --prefix tools/mcp'}</pre>
